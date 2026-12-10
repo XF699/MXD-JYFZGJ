@@ -166,14 +166,71 @@
     /* 经验卡标题已有底边线，Boss 标题不再额外绘制顶边线，避免出现两条不同颜色的线 */
     #bossTrackerFull>.header{border-top:0!important;margin-top:0!important}
   </style>
+  <style>
+
+    /* 2026-12-10 UI refinement */
+    .brand-tools{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+    .header-clock{display:flex;align-items:center;gap:10px;padding:9px 16px;background:linear-gradient(135deg,#fff,#eef7ff);border:1px solid #9fc8e9;border-radius:15px;box-shadow:0 4px 14px rgba(44,94,140,.12)}
+    .header-clock .clock-caption{font-size:12px;font-weight:900;color:#6685a4}
+    .header-clock .precision-clock-main{font-size:clamp(24px,2.8vw,32px);letter-spacing:1px;color:#164f88}
+    .header-clock .header-date{font-size:11px;font-weight:800;color:#7892aa}
+    .layout-mode-toggle{border:1px solid #b7cee2;background:#fff;color:#315d88;border-radius:10px;padding:8px 11px;font-weight:850;font-size:12px;cursor:pointer}
+    .container.layout-left-stack{grid-template-columns:minmax(0,1fr);max-width:920px;margin-left:0;margin-right:auto}
+    .container.layout-left-stack .left-stack,.container.layout-left-stack .exp-panel,.container.layout-left-stack .exp-table-panel{grid-column:1!important;grid-row:auto!important;width:100%}
+    .container.layout-left-stack .exp-panel{margin-top:0}
+    .boss-selected-name{margin:10px 14px 0;padding:8px 12px;border-radius:12px;background:linear-gradient(100deg,#f0eaff,#fff);border:1px solid #d8c8ef;text-align:center;color:#61418b;font-size:clamp(21px,2.2vw,28px);font-weight:950;letter-spacing:1px}
+    .boss-refresh-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+    .boss-channel-card{min-width:0}
+    .boss-channel-card .bat-state-label{font-size:13px}
+    .boss-channel-card .bat-countdown{font-size:clamp(29px,3.2vw,38px)}
+    .boss-channel-card .bat-window-note{font-size:11px;line-height:1.5}
+    #btfOtherNext{background:linear-gradient(145deg,#f8fbff,#edf4fc)}
+    #btfOtherNext.active{border-color:#e0a33b;background:linear-gradient(145deg,#fff2c9,#ffd98a)}
+    .exp-translator{margin-top:16px;padding:14px;border:1px solid #c8dced;border-radius:15px;background:linear-gradient(145deg,#f8fcff,#f2f8ff)}
+    .exp-translator-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+    .exp-translator-title{font-size:16px;font-weight:950;color:#245b8d}
+    .exp-translator-sub{font-size:11px;color:#7890a8;margin-top:4px}
+    .exp-translator-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .exp-translator-grid label{display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:850;color:#597895}
+    .exp-translator-grid input,.exp-translator-grid select{width:100%;min-width:0;min-height:36px;border:1px solid #c7dced;border-radius:9px;background:#fff;color:#284f76;padding:7px 9px;font:inherit;font-size:12px}
+    .exp-translator-results{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:11px}
+    .exp-translator-results>div{padding:10px 8px;border:1px solid #d7e5f0;border-radius:11px;background:#fff;min-width:0}
+    .exp-translator-results span{display:block;font-size:10px;color:#7790a8;font-weight:800}
+    .exp-translator-results strong{display:block;margin-top:5px;font-size:14px;color:#245b8d;font-weight:950;overflow-wrap:anywhere}
+    .exp-translator-kills{background:linear-gradient(135deg,#effff6,#e1f8ed)!important;border-color:#b8e5cb!important}
+    .exp-translator-kills strong{font-size:18px!important;color:#08764e!important}
+    .exp-translator-note{margin-top:9px;font-size:10px;line-height:1.5;color:#8396a9}
+    html.exp-window-mode body{background:#eef5fb}
+    html.exp-window-mode .python-help,html.exp-window-mode .brand,html.exp-window-mode .profile-panel,html.exp-window-mode .left-stack,html.exp-window-mode .exp-table-panel{display:none!important}
+    html.exp-window-mode .container{display:block;max-width:980px;margin:0 auto;padding:12px}
+    html.exp-window-mode .exp-panel{display:block!important;width:100%;margin:0!important}
+    html.exp-window-mode .exp-panel:before{display:none}
+    @media(max-width:850px){
+      .brand-tools{justify-content:flex-start}
+      .boss-refresh-grid{grid-template-columns:1fr!important}
+      .exp-translator-grid{grid-template-columns:1fr}
+      .exp-translator-results{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+  </style>\n<style>
+  .brand{position:relative;min-height:68px}
+  .header-clock{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1}
+  .brand-tools{margin-left:auto;position:relative;z-index:2}
+  .boss-channel-label{font-size:clamp(18px,2.1vw,24px);font-weight:1000;letter-spacing:.8px;color:#245b91;margin-bottom:3px}
+  #btfOtherNext .boss-channel-label{color:#55789a}
+  @media(max-width:850px){
+    .brand{min-height:0;flex-wrap:wrap}
+    .header-clock{position:static;transform:none;order:2;margin:6px auto}
+    .brand-tools{order:3;width:100%;justify-content:flex-start}
+  }
+</style>
 </head>
 <body>
 <details class="python-help" style="max-width:1240px;margin:0 auto 12px">
-  <summary>🚀 首次使用：双击“启动测速助手.bat”即可自动准备并打开</summary>
+  <summary>🚀 首次使用：双击“启动测速助手_UI优化版启动器.bat”即可自动准备并打开</summary>
   <div style="margin-top:8px">
     <ol style="padding-left:20px">
-      <li>将本 HTML 文件与 <code>启动测速助手.bat</code> 放在同一个文件夹。</li>
-      <li>双击 <code>启动测速助手.bat</code>。程序会自动检测 Python；若未安装，将尝试通过 Windows 包管理器（winget）安装 Python 3.13。</li>
+      <li>将本 HTML 文件与 <code>启动测速助手_UI优化版启动器.bat</code> 放在同一个文件夹。</li>
+      <li>双击 <code>启动测速助手_UI优化版启动器.bat</code>。程序会自动检测 Python；若未安装，将尝试通过 Windows 包管理器（winget）安装 Python 3.13。</li>
       <li>检测或安装完成后，自动启动本地网页服务，并打开 <code>http://localhost:8000/index.html</code>。之后直接在页面中捕获游戏窗口并测速。</li>
       <li>请保持弹出的本地服务窗口运行。关闭该窗口或按 <code>Ctrl+C</code> 即可停止服务。</li>
     </ol>
@@ -183,7 +240,15 @@
 <div class="container" id="mainWrap">
   <header class="brand">
     <div><div class="brand-title">🍁 冒险岛 · 经验效率助手 🍄</div><div class="brand-sub">角色状态、主界面死花计时与升级效率，一页掌握</div></div>
-    <div class="brand-tools"><div class="brand-status"><span class="status-dot" id="topStatusDot"></span><span id="topStatusText">等待捕获</span></div></div>
+    <div class="precision-clock header-clock" role="timer" aria-label="当前准确时间">
+      <span class="clock-caption">当前时间</span>
+      <span class="precision-clock-main" id="btfBatNow">--:--:--</span>
+      <span class="header-date" id="btfBatDate">----</span>
+    </div>
+    <div class="brand-tools">
+      <button type="button" id="layoutModeToggle" class="layout-mode-toggle" aria-pressed="false">布局：左右</button>
+      <div class="brand-status"><span class="status-dot" id="topStatusDot"></span><span id="topStatusText">等待捕获</span></div>
+    </div>
   </header>
   <section class="panel profile-panel">
     <div class="profile-top"><div class="section-title"><span class="emoji">🧙</span>角色属性</div><div style="font-size:11px;color:#7b91a7">职业首次识别一次；等级仅首次及升级时复核，可下拉手动校准</div></div>
@@ -225,17 +290,20 @@
             <button type="button" id="btfManageOpen">✎ 频道记录</button>
             <button type="button" id="btfRefresh">刷新</button>
           </div>
-          <div class="bat-timer-layout">
-            <div class="precision-clock bat-clock" role="timer" aria-label="当前精准时钟">
-              <span class="bat-clock-caption">当前时间</span>
-              <span class="precision-clock-main" id="btfBatNow">--:--:--</span>
-              <span class="bat-window-note" id="btfBatDate">----</span>
-            </div>
-            <div class="bat-window-card waiting" id="btfNext" aria-live="polite">
-              <div class="bat-state-label" id="btfNextState">距离 Boss 刷新还有</div>
+          <div class="boss-selected-name" id="btfSelectedBossName">红蜗牛王</div>
+          <div class="bat-timer-layout boss-refresh-grid">
+            <div class="bat-window-card waiting boss-channel-card" id="btfNext" aria-live="polite">
+              <div class="boss-channel-label" id="btfNextChannel">第 1 频道</div>
+              <div class="bat-state-label" id="btfNextState">当前选择频道刷新时间</div>
               <div class="bat-countdown" id="btfNextCount">--:--</div>
-              <div class="bat-window-note" id="btfNextMeta">选择 Boss 和频道后点击“记录击杀”</div>
+              <div class="bat-window-note" id="btfNextMeta">选择频道并记录击杀时间后开始倒计时</div>
               <span id="btfNextName" hidden></span>
+            </div>
+            <div class="bat-window-card waiting boss-channel-card" id="btfOtherNext" aria-live="polite">
+              <div class="boss-channel-label" id="btfOtherChannel">其他频道</div>
+              <div class="bat-state-label" id="btfOtherState">最近其他频道刷新时间</div>
+              <div class="bat-countdown" id="btfOtherCount">--:--</div>
+              <div class="bat-window-note" id="btfOtherMeta">显示其他频道中最近的一次刷新</div>
             </div>
           </div>
         </div>
@@ -268,7 +336,25 @@
     <div class="header"><div class="title">📊 经验效率分析</div><div class="status-dot" id="expStatusDot"></div></div>
     <div class="tip-text">捕获游戏窗口后自动识别。开始测速后显示效率分析，结束后保留本次成绩。</div>
     <div class="calc-info" id="calcText" aria-live="polite"></div>
-    <div class="button-row"><button class="captureBtn" id="captureToggle">▣ 捕获窗口 · 开始识别</button><button id="speedToggle" class="speed-toggle idle">▶ 开始测速</button><button type="button" id="manualAdjustBtn">✎ 人工校准</button><button type="button" id="ocrLogExportBtn">⇩ 导出识别日志</button><button type="button" id="historyOpenBtn" class="history-open-btn">📈 测速历史 <span id="historyCount">0</span></button></div>
+    <div class="button-row"><button class="captureBtn" id="captureToggle">▣ 捕获窗口 · 开始识别</button><button id="speedToggle" class="speed-toggle idle">▶ 开始测速</button><button type="button" id="expWindowBtn">↗ 窗口化测速</button><button type="button" id="manualAdjustBtn">✎ 人工校准</button><button type="button" id="ocrLogExportBtn">⇩ 导出识别日志</button><button type="button" id="historyOpenBtn" class="history-open-btn">📈 测速历史 <span id="historyCount">0</span></button></div>
+    <section class="exp-translator" id="expTranslator" aria-labelledby="expTranslatorTitle">
+      <div class="exp-translator-head">
+        <div><div class="exp-translator-title" id="expTranslatorTitle">🧮 经验翻译器</div><div class="exp-translator-sub">按当前每小时经验，估算每小时击杀数量，并换算不同经验卡倍率</div></div>
+      </div>
+      <div class="exp-translator-grid">
+        <label>每小时经验（EXP）<input id="expTransHourly" type="number" min="0" step="1000" placeholder="测速结束后自动填入，也可手动输入"></label>
+        <label>选择怪物<select id="expTransMonster"></select></label>
+        <label>单只怪物经验<input id="expTransMonsterExp" type="number" min="1" step="1" value="46"></label>
+        <label>当前经验卡状态<select id="expTransMultiplier"><option value="1">未开经验卡（1倍）</option><option value="1.5">已开 1.5 倍经验卡</option><option value="2">已开双倍经验卡（2倍）</option></select></label>
+      </div>
+      <div class="exp-translator-results">
+        <div class="exp-translator-kills"><span>估算每小时击杀</span><strong id="expTransKills">-- 只</strong></div>
+        <div><span>不开经验卡</span><strong id="expTransBase">-- EXP/h</strong></div>
+        <div><span>开 1.5 倍卡</span><strong id="expTrans15">-- EXP/h</strong></div>
+        <div><span>开双倍卡</span><strong id="expTrans2">-- EXP/h</strong></div>
+      </div>
+      <div class="exp-translator-note" id="expTransNote">估算假设经验全部来自所选怪物；组队、任务、活动加成或服务器自定义经验会影响结果。怪物经验可手动修改。</div>
+    </section>
     <dialog id="historyDialog" class="history-dialog" aria-labelledby="historyDialogTitle"><div class="history-dialog-shell"><div class="history-dialog-top"><div><div class="history-dialog-title" id="historyDialogTitle">📈 测速历史分析</div><div class="history-dialog-sub">完整记录 · 效率趋势 · 历史统计</div></div><button type="button" id="historyCloseBtn" class="history-close-btn" aria-label="关闭测速历史">✕</button></div><div class="runtime-log-controls" aria-label="控制台日志设置"><label class="runtime-log-switch"><input type="checkbox" id="runtimeLogEnabled"> <span>开启控制台日志</span></label><label class="runtime-log-level-label" for="runtimeLogLevel">最低等级</label><select id="runtimeLogLevel" disabled><option value="DEBUG">DEBUG · 详细</option><option value="INFO">INFO · 关键流程</option><option value="WARN">WARN · 警告</option><option value="ERROR">ERROR · 错误</option></select><span class="runtime-log-hint" id="runtimeLogHint">默认关闭，遇到问题时开启</span></div><div id="historyMount" class="history-dialog-content"></div></div></dialog>
     <div class="tip-text" style="padding-top:0;padding-bottom:15px">经验效率以实际识别到的 EXP 增量计算；标准 CMS079 经验表与部分自定义怀旧服可能不同，数据不匹配时会提示并避免错误套表。</div>
   </section>
@@ -722,7 +808,7 @@
   var lvVotes = [];
   var lvCurrent = null;
   // 等级只在首次捕获及经验值出现升级信号时识别；升级事件最多重试3帧。
-  var lastLevelExpForTrigger=null, levelRecheckRemaining=0, levelOcrAttempted=false, levelCheckReason='首次识别', levelThresholdTriggeredForLevel=null, lastDropTriggerExp=null;
+  var lastLevelExpForTrigger=null, levelRecheckRemaining=0, levelOcrAttempted=false, levelCheckReason='首次识别', levelThresholdTriggeredForLevel=null, lastDropTriggerExp=null, levelRecheckCooldown=0;
   // 职业每次捕获只识别一次；识别成功或用户手动选择后立即锁定。
   var jobOcrAttempted=false, jobLocked=false, jobSource='未识别';
   var ocrWorker=null, jobOcrWorker=null, ocrRunning=false, ocrLoopTimer=null;
@@ -1459,10 +1545,14 @@
       var required=CMS079_LEVEL_EXP[lvCurrent];
       var expDropped=lastLevelExpForTrigger!=null && currentExp < lastLevelExpForTrigger-Math.max(500,lastLevelExpForTrigger*0.05);
       var reachedCap=required!=null && currentExp>=required;
-      if(levelRecheckRemaining<=0&&((expDropped&&currentExp!==lastDropTriggerExp)||(reachedCap&&levelThresholdTriggeredForLevel!==lvCurrent))){
-        levelRecheckRemaining=3;levelCheckReason=expDropped?'EXP明显回落，疑似升级':'当前EXP达到本级升级经验阈值';lvVotes=[];
+      var expMatchedLevel=Number(lastExpParseDetail&&lastExpParseDetail.bestAttempt&&lastExpParseDetail.bestAttempt.matchedLevel)||null;
+      var tableSignalsHigherLevel=expMatchedLevel!=null&&expMatchedLevel>Number(lvCurrent);
+      if(levelRecheckCooldown>0)levelRecheckCooldown--;
+      if(levelRecheckRemaining<=0&&((expDropped&&currentExp!==lastDropTriggerExp)||(reachedCap&&levelThresholdTriggeredForLevel!==lvCurrent)||(tableSignalsHigherLevel&&levelRecheckCooldown<=0))){
+        levelRecheckRemaining=3;levelRecheckCooldown=15;
+        levelCheckReason=expDropped?'EXP明显回落，疑似升级':(tableSignalsHigherLevel?'EXP/百分比经验表提示等级已变化':'当前EXP达到本级升级经验阈值');lvVotes=[];
         if(expDropped)lastDropTriggerExp=currentExp;if(reachedCap)levelThresholdTriggeredForLevel=lvCurrent;
-        appLog('DEBUG', '[LV识别] 检测到升级信号，启动最多3帧等级复核：',levelCheckReason,'当前EXP=',currentExp,'上一EXP=',lastLevelExpForTrigger,'本级阈值=',required);
+        appLog('DEBUG', '[LV识别] 检测到升级信号，启动最多3帧等级复核：',levelCheckReason,'当前EXP=',currentExp,'上一EXP=',lastLevelExpForTrigger,'本级阈值=',required,'经验表等级=',expMatchedLevel);
       }
     }
     if(levelRecheckRemaining>0){
@@ -1473,9 +1563,11 @@
         var freq={},best=null,bestN=0;
         lvVotes.forEach(function(v){freq[v]=(freq[v]||0)+1;if(freq[v]>bestN){bestN=freq[v];best=v;}});
         voteSnapshot=lvVotes.slice();
-        if(bestN>=2 && (lvCurrent==null || best>lvCurrent)){
-          lv=best;lvCurrent=best;levelRecheckRemaining=0;lvVotes=[];levelThresholdTriggeredForLevel=null;lastDropTriggerExp=null;
-          appLog('DEBUG', '[LV识别] 升级后等级已确认并锁定：',lvCurrent);
+        var expEvidenceLevel=Number(lastExpParseDetail&&lastExpParseDetail.bestAttempt&&lastExpParseDetail.bestAttempt.matchedLevel)||null;
+        var levelEvidenceAgrees=(lvCurrent==null)||(best===Number(lvCurrent))||(expEvidenceLevel===best);
+        if(bestN>=2 && (lvCurrent==null || best>lvCurrent) && levelEvidenceAgrees){
+          lv=best;lvCurrent=best;levelRecheckRemaining=0;lvVotes=[];levelThresholdTriggeredForLevel=null;lastDropTriggerExp=null;levelRecheckCooldown=0;
+          appLog('DEBUG', '[LV识别] 升级后等级已通过等级OCR多票与EXP百分比经验表双重确认并锁定：',lvCurrent);
         }else if(lvCurrent==null && bestN>=2){
           lv=best;lvCurrent=best;levelRecheckRemaining=0;lvVotes=[];
           appLog('DEBUG', '[LV识别] 首次等级已确认并锁定：',lvCurrent);
@@ -1839,6 +1931,7 @@
     updateSpeedToggleState();
     try{addSpeedHistory(expState.speedTestSnapshot);}catch(historyError){appLog('ERROR','[测速] 历史归档异常',historyError);showInlineNotice('测速已结束，但历史记录保存时发生异常。请立即导出识别日志并检查浏览器存储。','error');}
     updateExpUI(endLv,endExp,endPct);
+    if(window.__updateExpTranslatorRate)window.__updateExpTranslatorRate(elapsed>0?gained/elapsed*3600:0);
     showInlineNotice('测速已结束：本次获得 '+Math.round(gained).toLocaleString()+' EXP。','');
     appLog('INFO', '[测速] 结束 | 时长='+elapsed.toFixed(1)+'秒 | 累计经验变化='+Math.round(gained)+' | 每小时经验='+Math.round(elapsed>0?gained/elapsed*3600:0));
   };
@@ -1921,14 +2014,15 @@
     function announceBossRefresh(next,now){
       if(!voiceEnabled||!next||next.start<=now||next.start-now>20000)return;
       if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined')return;
+      // 与死花语音共用浏览器语音队列：不打断、不覆盖正在播放的提醒，避免声音重叠。
+      if(window.speechSynthesis.speaking||window.speechSynthesis.pending)return;
       const noticeId=next.key+'|'+next.start;
       try{if(localStorage.getItem(voiceNoticeKey)===noticeId)return;}catch(e){}
       try{
-        localStorage.setItem(voiceNoticeKey,noticeId);
-        const utterance=new SpeechSynthesisUtterance(next.boss+'，预计二十秒后刷新');
+        const utterance=new SpeechSynthesisUtterance(next.boss+'，'+next.ch+'频道即将刷新');
         utterance.lang='zh-CN';utterance.rate=1;utterance.pitch=1;
-        window.speechSynthesis.cancel();
         window.speechSynthesis.speak(utterance);
+        try{localStorage.setItem(voiceNoticeKey,noticeId);}catch(e){}
       }catch(e){}
     }
     function getBatScheduleCandidate(now){
@@ -1950,20 +2044,40 @@
       if(btn){btn.textContent=hidden?'显示':'隐藏';btn.setAttribute('aria-expanded',hidden?'false':'true');btn.title=(hidden?'显示':'隐藏')+' Boss 倒计时';}
       try{localStorage.setItem(visibilityKey,hidden?'1':'0');}catch(e){}
     }
+    function paintBossCard(card,stateEl,countEl,metaEl,record,now,emptyText,channelEl,emptyChannel){
+      if(!record){
+        if(channelEl)channelEl.textContent=emptyChannel||'等待记录';
+        stateEl.textContent=emptyText;
+        countEl.textContent='--:--:--';
+        metaEl.textContent='暂无有效刷新记录';
+        card.classList.remove('active');card.classList.add('waiting');
+        return;
+      }
+      const active=now>=record.start&&now<=record.end;
+      const remain=active?Math.max(0,record.end-now):Math.max(0,record.start-now);
+      if(channelEl)channelEl.textContent='第 '+record.ch+' 频道';
+      stateEl.textContent=active?'已进入刷新窗口 · 窗口结束倒计时':remain<=10*60000?'即将刷新':'距离刷新还有';
+      countEl.textContent=fmt(remain);
+      metaEl.textContent=record.ch+' 频道 · 预计 '+new Date(record.start).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false})+' ～ '+new Date(record.end).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false})+(record.rec.note?' · '+record.rec.note:'');
+      card.classList.toggle('active',active);card.classList.toggle('waiting',!active);
+    }
     function render(){
       const now=Date.now(),filter=$('btfBossFilter').value,batMode=filter==='蝙蝠魔';
       if(!batMode)advanceMissedBossCycles(now);
       const d=new Date(now);
       $('btfBatNow').textContent=d.toLocaleTimeString('zh-CN',{hour12:false});
       $('btfBatDate').textContent=d.toLocaleDateString('zh-CN',{year:'numeric',month:'2-digit',day:'2-digit',weekday:'short'});
+      $('btfSelectedBossName').textContent=filter==='all'?'请选择具体 Boss':filter;
       const manageBtn=$('btfManageOpen'),refreshBtn=$('btfRefresh'),killBtn=$('btfKillNow'),channel=$('btfMainChannel'),voiceBtn=$('btfVoiceToggle');
       if(manageBtn)manageBtn.style.display=batMode?'none':'';
       if(refreshBtn)refreshBtn.style.display=batMode?'none':'';
-      if(killBtn)killBtn.style.display=batMode?'none':'';
-      if(channel)channel.style.display=batMode?'none':'';
-      if(voiceBtn)voiceBtn.style.display=batMode?'none':'';
-      const card=$('btfNext');
+      if(killBtn)killBtn.style.display=(batMode||filter==='all')?'none':'';
+      if(channel)channel.style.display=(batMode||filter==='all')?'none':'';
+      if(voiceBtn)voiceBtn.style.display=(batMode||filter==='all')?'none':'';
+      const card=$('btfNext'),otherCard=$('btfOtherNext');
       if(batMode){
+        otherCard.style.display='none';
+        $('btfNextChannel').textContent='蝙蝠魔固定时段';
         const candidate=getBatScheduleCandidate(now);
         if(candidate){
           const active=now>=candidate.start&&now<=candidate.end;
@@ -1971,36 +2085,32 @@
           $('btfNextState').textContent=active?'蝙蝠魔出现时段 · 本轮结束倒计时':'距离蝙蝠魔下个时段还有';
           $('btfNextCount').textContent=fmt(remaining);
           $('btfNextMeta').textContent='固定时段 '+new Date(candidate.start).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false})+'–'+new Date(candidate.end).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false})+' · 每小时 02–07、17–22、32–37、47–52 分';
-          card.classList.toggle('active',active);
-          card.classList.toggle('waiting',!active);
-          $('btfSummary').textContent=active?'出现时段':'等待时段';
+          card.classList.toggle('active',active);card.classList.toggle('waiting',!active);
+          $('btfSummary').textContent=active?'出现时段':'固定时段';
         }else{
           $('btfNextState').textContent='等待下一次蝙蝠魔出现';
-          $('btfNextCount').textContent='--:--';
+          $('btfNextCount').textContent='--:--:--';
           $('btfNextMeta').textContent='固定时段：每小时 02–07、17–22、32–37、47–52 分';
           card.classList.remove('active');card.classList.add('waiting');
           $('btfSummary').textContent='固定刷新';
         }
         return;
       }
+      otherCard.style.display='';
       const all=allRecords().filter(x=>x.end>=now);
-      const candidates=filter==='all'?all:all.filter(x=>x.boss===filter);
-      candidates.sort((a,b)=>a.start-b.start);
-      const next=candidates[0];
-      if(filter!=='all'&&next)announceBossRefresh(next,now);
-      $('btfSummary').textContent=filter==='all'?allRecords().length+' 条频道记录':allRecords().filter(x=>x.boss===filter).length+' 条频道记录';
-      if(!next){
-        $('btfNextState').textContent='尚未记录击杀时间';
-        $('btfNextCount').textContent='--:--';
-        $('btfNextMeta').textContent=filter==='all'?'选择 Boss 和频道后点击“记录击杀”，或通过“频道记录”补录历史':'选择频道后点击“记录击杀”，即可开始该 Boss 的刷新倒计时';
-        card.classList.remove('active');card.classList.add('waiting');
+      const bossRecords=filter==='all'?[]:all.filter(x=>x.boss===filter);
+      const selectedChannel=Number($('btfMainChannel').value);
+      const current=bossRecords.find(x=>x.ch===selectedChannel)||null;
+      const others=bossRecords.filter(x=>x.ch!==selectedChannel).sort((a,b)=>a.start-b.start);
+      const nearestOther=others[0]||null;
+      $('btfSummary').textContent=filter==='all'?'请选择 Boss':bossRecords.length+' 个频道有记录';
+      if(filter==='all'){
+        paintBossCard(card,$('btfNextState'),$('btfNextCount'),$('btfNextMeta'),null,now,'先在上方选择 Boss',$('btfNextChannel'),'未选择频道');
+        paintBossCard(otherCard,$('btfOtherState'),$('btfOtherCount'),$('btfOtherMeta'),null,now,'其他频道刷新',$('btfOtherChannel'),'其他频道');
       }else{
-        const active=now>=next.start&&now<=next.end,remain=Math.max(0,next.start-now);
-        $('btfNextState').textContent=active?'已进入 Boss 可能刷新窗口 · 窗口结束倒计时':remain<=10*60000?'即将刷新':'距离 Boss 刷新还有';
-        $('btfNextCount').textContent=fmt(active?next.end-now:remain);
-        $('btfNextMeta').textContent=next.boss+' · '+next.ch+' 频道 · 预计窗口 '+new Date(next.start).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false})+' ～ '+new Date(next.end).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false})+(next.rec.note?' · '+next.rec.note:'');
-        card.classList.toggle('active',active);
-        card.classList.toggle('waiting',!active);
+        paintBossCard(card,$('btfNextState'),$('btfNextCount'),$('btfNextMeta'),current,now,'当前 '+selectedChannel+' 频道尚未记录击杀',$('btfNextChannel'),'第 '+selectedChannel+' 频道');
+        paintBossCard(otherCard,$('btfOtherState'),$('btfOtherCount'),$('btfOtherMeta'),nearestOther,now,'其他频道暂无刷新记录',$('btfOtherChannel'),'其他频道');
+        if(current)announceBossRefresh(current,now);
       }
       renderRecords();
     }
@@ -2072,9 +2182,7 @@
       try{localStorage.setItem(voiceKey,voiceEnabled?'1':'0');}catch(e){}
       if(!voiceEnabled&&'speechSynthesis' in window)window.speechSynthesis.cancel();
       updateVoiceButton();
-      if(voiceEnabled&&'speechSynthesis' in window){
-        try{const u=new SpeechSynthesisUtterance('Boss 语音提醒已开启');u.lang='zh-CN';window.speechSynthesis.speak(u);}catch(e){}
-      }
+
     };
     updateVoiceButton();
     $('btfManageDialog').addEventListener('click',e=>{if(e.target===$('btfManageDialog'))$('btfManageDialog').close();});
@@ -2086,5 +2194,79 @@
     syncRule();save();render();setInterval(render,1000);
   })();
 </script>
+
+<script>
+  (function(){
+    const $=id=>document.getElementById(id);
+    const wrap=$('mainWrap'),layoutBtn=$('layoutModeToggle');
+    let vertical=false;
+    try{vertical=localStorage.getItem('maple_ui_layout_mode_v1')==='left-stack';}catch(e){}
+    function applyLayout(){
+      wrap.classList.toggle('layout-left-stack',vertical);
+      layoutBtn.textContent=vertical?'布局：左侧上下':'布局：左右';
+      layoutBtn.setAttribute('aria-pressed',vertical?'true':'false');
+      try{localStorage.setItem('maple_ui_layout_mode_v1',vertical?'left-stack':'columns');}catch(e){}
+    }
+    layoutBtn.addEventListener('click',()=>{vertical=!vertical;applyLayout();});
+    applyLayout();
+
+    $('expWindowBtn').addEventListener('click',()=>{
+      const url=location.href.split('#')[0]+'#exp-window';
+      const popup=window.open(url,'mapleExpEfficiencyWindow','width=1050,height=850,resizable=yes,scrollbars=yes');
+      if(!popup)alert('浏览器拦截了弹出窗口，请允许本站弹窗后重试。');
+      else popup.focus();
+    });
+    if(location.hash==='#exp-window')document.documentElement.classList.add('exp-window-mode');
+
+    const monsters=[
+      ['蜗牛',2],['蓝蜗牛',4],['蘑菇',6],['树桩',10],['绿水灵',12],
+      ['猪',13],['橘色蘑菇',15],['花蘑猪',19],['绿蘑菇',26],
+      ['泡泡鱼',28],['刺蘑菇',41],['僵尸蘑菇',45],['野猪',46],
+      ['刺眼怪',50],['铁甲猪',52],['火野猪',60],['小幽灵',66],
+      ['青龙',107],['幽灵',122],['幼龙',133],['鳄鱼',146],
+      ['石头人',175],['红龙',211],['野生卡戈',231],['牛魔王',337],
+      ['牛魔王矛兵',429],['小巴洛古',2188],['自定义经验',46]
+    ];
+    const monsterSel=$('expTransMonster'),monsterExp=$('expTransMonsterExp');
+    monsters.forEach((m,i)=>{const op=document.createElement('option');op.value=String(i);op.textContent=m[0]+'（'+m[1]+' EXP）';monsterSel.appendChild(op);});
+    monsterSel.value=String(monsters.findIndex(m=>m[0]==='野猪'));
+    monsterSel.addEventListener('change',()=>{
+      const m=monsters[Number(monsterSel.value)];
+      if(m&&m[0]!=='自定义经验')monsterExp.value=m[1];
+      update();
+    });
+    ['expTransHourly','expTransMonsterExp','expTransMultiplier'].forEach(id=>$(id).addEventListener('input',update));
+    function fmtExp(n){return Number.isFinite(n)?Math.round(n).toLocaleString('zh-CN')+' EXP/h':'-- EXP/h';}
+    function update(){
+      const hourly=Math.max(0,Number($('expTransHourly').value)||0);
+      const monster=Math.max(1,Number(monsterExp.value)||0);
+      const multiplier=Math.max(1,Number($('expTransMultiplier').value)||1);
+      const base=hourly/multiplier;
+      const kills=base/monster;
+      $('expTransKills').textContent=hourly>0?Math.round(kills).toLocaleString('zh-CN')+' 只':'-- 只';
+      $('expTransBase').textContent=fmtExp(base);
+      $('expTrans15').textContent=fmtExp(base*1.5);
+      $('expTrans2').textContent=fmtExp(base*2);
+      $('expTransNote').textContent='按当前每小时经验 ÷ 当前经验卡倍率，还原不开卡经验；击杀数按不开卡基准估算。默认怪物经验参考 MapleStory Classic 启动客户端数据，服务器版本可能不同，可直接修改单只经验。';
+    }
+    window.__updateExpTranslatorRate=function(rate){
+      if(Number.isFinite(Number(rate))&&Number(rate)>=0){
+        $('expTransHourly').value=Math.round(Number(rate));
+        update();
+      }
+    };
+    // 首次打开时，用最近一条已保存测速记录填充每小时经验，用户仍可手动覆盖。
+    try{
+      const history=window.speedHistory;
+      if(!$('expTransHourly').value&&Array.isArray(history)&&history.length){
+        const last=history[history.length-1];
+        const duration=Number(last.durationSec),gained=Number(last.gainedExp);
+        if(duration>0&&gained>=0)$('expTransHourly').value=Math.round(gained/duration*3600);
+      }
+    }catch(e){}
+    update();
+  })();
+</script>
+
 </body>
 </html>

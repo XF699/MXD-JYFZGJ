@@ -1,4 +1,4 @@
-﻿@echo off
+﻿\ufeff@echo off
 setlocal EnableExtensions EnableDelayedExpansion
 chcp 65001 >nul
 title Maple EXP Helper - One Click Launcher
@@ -12,7 +12,8 @@ echo.
 
 REM Locate the HTML page in the same folder.
 set "HTML_FILE="
-if exist "%~dp0index.html" set "HTML_FILE=index.html"
+if exist "%~dp0冒险岛经验助手_UI与经验翻译器优化版.html" set "HTML_FILE=冒险岛经验助手_UI与经验翻译器优化版.html"
+if not defined HTML_FILE if exist "%~dp0index.html" set "HTML_FILE=index.html"
 if not defined HTML_FILE (
     REM If there is no index.html, choose the most recently modified HTML file.
     for /f "delims=" %%F in ('dir /b /a-d /o-d "*.html" 2^>nul') do if not defined HTML_FILE set "HTML_FILE=%%F"
