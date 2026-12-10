@@ -1,0 +1,2090 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>冒险岛 · 经验效率与死花计时</title>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300dcff'/%3E%3Cstop offset='1' stop-color='%235b8bff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='44' fill='%2310162b' stroke='url(%23g)' stroke-width='6'/%3E%3Crect x='34' y='30' width='32' height='40' rx='4' fill='none' stroke='%2300dcff' stroke-width='4'/%3E%3Crect x='38' y='38' width='24' height='3' fill='%2300dcff'/%3E%3Crect x='38' y='46' width='24' height='3' fill='%2300dcff'/%3E%3C/svg%3E">
+  <style>
+    :root{color-scheme:light;--sky:#dff4ff;--sky2:#b8e4fa;--cream:#fff9e9;--paper:#fffdf6;--ink:#203d66;--muted:#6f86a4;--line:#c7dced;--blue:#3f83d9;--blue-dark:#245c9e;--green:#19a979;--green-light:#e5f8ee;--gold:#f4bd50;--pink:#ffdfdf;--shadow:0 10px 28px rgba(48,94,135,.14)}
+    *{box-sizing:border-box;margin:0;padding:0} body{font-family:Inter,"Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);min-height:100vh;padding:22px;background:radial-gradient(circle at 8% 5%,#fff 0,transparent 20%),radial-gradient(circle at 90% 8%,#fff 0,transparent 18%),linear-gradient(180deg,#8ed5ff 0%,var(--sky) 38%,#d8f0d9 100%);}
+    body:before{content:"✦   🍄   ✦";position:fixed;top:14px;right:24px;color:rgba(255,255,255,.72);font-size:26px;letter-spacing:12px;pointer-events:none}
+    .container{width:100%;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(260px,.78fr) minmax(0,1.42fr);gap:16px;align-items:start}
+    .brand{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:4px 4px 2px}.brand-title{font-size:clamp(23px,3vw,34px);font-weight:900;letter-spacing:.2px;color:#174f8b;text-shadow:0 2px #fff}.brand-sub{margin-top:5px;color:#346b9c;font-size:13px}.brand-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}.precision-clock{display:flex;align-items:baseline;gap:0;padding:9px 13px;border:1px solid #8dbfe8;background:rgba(255,255,255,.86);border-radius:14px;color:#174f8b;font-variant-numeric:tabular-nums;white-space:nowrap;box-shadow:0 3px 10px rgba(48,94,135,.08)}.precision-clock-main{font-size:clamp(19px,2.1vw,25px);font-weight:950;letter-spacing:.4px}.bat-timer-header .title{color:#704b9a}.bat-header-status{font-size:11px;font-weight:900;color:#7c6898}.bat-timer-layout{display:grid;grid-template-columns:minmax(150px,.75fr) minmax(0,1.6fr);gap:10px;padding:12px}.bat-clock{flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:104px;border-color:#cbb8e8;background:linear-gradient(145deg,#fbf7ff,#f0eaff);color:#67458e}.bat-clock-caption{font-size:11px;font-weight:850;color:#9279b1}.bat-clock .precision-clock-main{font-size:clamp(23px,2.8vw,32px);color:#67458e}.bat-window-card{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:104px;padding:12px;border:1px solid #cbd8e8;border-radius:14px;text-align:center;background:linear-gradient(145deg,#f4f8ff,#eaf2ff);transition:background .25s,border-color .25s,box-shadow .25s}.bat-window-card.waiting{color:#45698f}.bat-window-card.active{border-color:#e0a33b;background:linear-gradient(145deg,#fff2c9,#ffd98a);box-shadow:0 0 0 2px rgba(239,174,59,.18),0 0 20px rgba(239,174,59,.34);animation:batGlow 1.1s ease-in-out infinite alternate}.bat-state-label{font-size:12px;font-weight:900;color:#617d9c}.bat-window-card.active .bat-state-label{color:#92540b}.bat-countdown{margin-top:4px;font-size:clamp(30px,3.6vw,42px);font-weight:950;line-height:1.1;letter-spacing:1px;font-variant-numeric:tabular-nums;color:#315e9c}.bat-window-card.active .bat-countdown{color:#a85c09}.bat-window-note{margin-top:7px;font-size:10px;color:#8295aa}.bat-window-card.active .bat-window-note{color:#98651c;font-weight:800}@keyframes batGlow{from{box-shadow:0 0 0 2px rgba(239,174,59,.14),0 0 10px rgba(239,174,59,.22)}to{box-shadow:0 0 0 3px rgba(239,174,59,.25),0 0 22px rgba(239,174,59,.48)}}@media(max-width:520px){.bat-timer-layout{grid-template-columns:1fr}.bat-clock,.bat-window-card{min-height:88px}}.brand-status{display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #8dbfe8;background:rgba(255,255,255,.76);border-radius:14px;font-size:12px;font-weight:750;white-space:nowrap}.timer-toggle,.card-toggle{min-width:150px;font-weight:900;transition:background .2s,border-color .2s,color .2s,box-shadow .2s,transform .12s}.timer-toggle.idle,.card-toggle.idle{background:linear-gradient(135deg,#e4fff0,#c8f6dc);border-color:#61c997;color:#08764e;box-shadow:0 0 0 2px rgba(33,189,134,.10),0 0 13px rgba(33,189,134,.20)}.timer-toggle.running,.card-toggle.running{background:linear-gradient(135deg,#fff0ed,#ffd6cf);border-color:#f07868;color:#a62c25;box-shadow:0 0 0 2px rgba(237,102,112,.13),0 0 16px rgba(237,102,112,.30)}.timer-toggle.finished,.card-toggle.finished{background:linear-gradient(135deg,#eaf2ff,#d4e5ff);border-color:#78a8ed;color:#245c9e;box-shadow:0 0 0 2px rgba(63,131,217,.10),0 0 12px rgba(63,131,217,.20)}
+    .time-panel{display:block!important;grid-column:auto;align-self:start}.exp-panel{grid-column:auto;align-self:start}.panel{min-width:0;background:rgba(255,253,246,.96);border:2px solid #8abce8;border-radius:18px;box-shadow:var(--shadow);overflow:hidden;position:relative}.panel:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#53b6f4,#8cdcc0,#f7cf70)}
+    .profile-panel{grid-column:1/-1;padding:18px 20px 16px;background:linear-gradient(100deg,#fffdf5,#fff8e5)}.profile-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.section-title{font-size:16px;font-weight:900;display:flex;align-items:center;gap:9px}.section-title .emoji{font-size:22px}.profile-grid{display:grid;grid-template-columns:1.1fr .8fr 1.25fr 1.25fr;gap:0}.profile-item{padding:4px 18px;border-left:1px solid #e4ddc7;min-width:0}.profile-item:first-child{border-left:0;padding-left:0}.profile-label{font-size:12px;color:var(--muted);margin-bottom:7px}.profile-value{font-size:clamp(17px,2vw,25px);font-weight:900;color:#1c4778;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.profile-value.small{font-size:18px}.profile-item input{display:none}.profile-job{width:100%;max-width:220px;min-height:42px;border:1px solid #c9d9e8;background:#fff;border-radius:9px;padding:9px 10px;color:var(--ink);font:inherit;font-weight:700}.profile-progress{height:9px;margin-top:9px;background:#dce8f3;border:1px solid #c0d4e6;border-radius:99px;overflow:hidden}.profile-progress>div{height:100%;width:0;background:linear-gradient(90deg,#27c68b,#8ce36f);border-radius:99px;transition:width .25s}
+    .header{display:flex;justify-content:space-between;align-items:center;padding:17px 18px 14px;border-bottom:1px solid #e7e2d4}.title{font-size:16px;color:#244e7c;font-weight:900}.status-dot{width:10px;height:10px;border-radius:50%;background:#b5c2cf;flex-shrink:0}.status-dot.running{background:#21bd86;box-shadow:0 0 0 4px rgba(33,189,134,.13)}.status-dot.warning{background:var(--gold);animation:blink .6s infinite alternate}.status-dot.alert{background:#ed6670;animation:blink .35s infinite alternate}@keyframes blink{from{opacity:.55}to{opacity:1}}
+    .time-panel{background:linear-gradient(180deg,#fffdf6,#f0f9ff)}.time-panel .header{padding:12px 14px 10px}.time-panel .title{font-size:14px}.time-panel .time-section{padding:12px 12px 8px}.time-panel .time-section:before{font-size:11px;margin-bottom:6px}.time-panel .countdown{font-size:clamp(30px,3vw,40px);letter-spacing:0}.time-panel .progress{height:6px;margin-top:9px}.time-panel .info-row{padding:0 10px 8px;font-size:10px}.time-panel .button-row{padding:7px 10px 10px;gap:5px}.time-panel .button-row button{min-height:32px;padding:6px 8px;font-size:11px}.time-panel #timerBody>.button-row{padding-bottom:10px}.time-panel #expCardBody .time-section{padding:10px 12px 4px}.time-panel #expCardBody .countdown{font-size:clamp(27px,2.7vw,36px)}.time-panel #expCardBody .info-row{padding:5px 8px 8px}.time-panel #expCardBody .button-row{padding:6px 10px 10px}.time-panel .section-body.is-hidden{display:none}.section-visibility-btn{min-height:28px;padding:4px 10px;border-radius:999px;background:#f2f8ff;border-color:#c7dced;color:#52789c;font-size:11px;font-weight:850}.section-body.is-hidden{display:none}.section-visibility-btn[aria-expanded="false"]{background:#fff5dc;border-color:#ead49b;color:#936d1d}.time-section{padding:24px 20px 20px;text-align:center;cursor:pointer}.time-section:before{content:"🌸 刷新倒计时";display:block;color:#577fa6;font-size:13px;font-weight:800;margin-bottom:14px}.countdown{font-size:clamp(42px,5vw,60px);font-weight:950;color:#245c9e;letter-spacing:1px;line-height:1.1;font-variant-numeric:tabular-nums}.countdown.soon{color:#d99019;animation:blink .7s infinite alternate}.countdown.due{color:#d94855;animation:blink .35s infinite alternate}.progress{height:9px;background:#dceaf4;border:1px solid #c5dced;border-radius:99px;margin-top:19px;overflow:hidden}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#53a8ef,#61d5ac);border-radius:99px;transition:width .2s linear}.info-row{padding:0 20px 16px;text-align:center;font-size:12px;color:var(--muted)}
+    .form-row{display:none;gap:12px;padding:7px 20px;align-items:center}.form-row label{width:94px;flex-shrink:0;font-size:12px;color:var(--muted)}.form-row input{min-width:0;flex:1;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:10px;color:var(--ink);font-family:inherit;font-size:14px}.tip-text{padding:14px 18px 4px;font-size:12px;color:var(--muted);line-height:1.5}.button-row{display:flex;gap:8px;padding:12px 16px 18px;flex-wrap:wrap}.button-row button{flex:1 1 110px}button{min-height:40px;padding:10px 12px;font-size:12px;font-weight:800;color:#2c5683;background:#f0f6ff;border:1px solid #c3d8ec;border-radius:11px;cursor:pointer;transition:transform .12s,background .12s,border-color .12s}button:hover{background:#e2f0ff;border-color:#8dbce7} #manualAdjustBtn{background:#fff7df;border-color:#e8ce8a;color:#855d12} #ocrLogExportBtn{background:#edf5ff;border-color:#a9c9e9;color:#245c9e}button:active{transform:translateY(1px)}button.floatBtn{background:#fff3ce;border-color:#ecd28c;color:#835b12}button.captureBtn{background:#e1f8ed;border-color:#8ed8b5;color:#167e5b}.capture-toggle{min-width:220px;font-weight:900;transition:background .2s,border-color .2s,color .2s,box-shadow .2s,transform .12s}.capture-toggle.idle{background:linear-gradient(135deg,#e4fff0,#c8f6dc);border-color:#61c997;color:#08764e;box-shadow:0 0 0 2px rgba(33,189,134,.10),0 0 13px rgba(33,189,134,.20)}.capture-toggle.running{background:linear-gradient(135deg,#fff0ed,#ffd6cf);border-color:#f07868;color:#a62c25;box-shadow:0 0 0 2px rgba(237,102,112,.13),0 0 16px rgba(237,102,112,.35);animation:speedPulse 1.2s ease-in-out infinite alternate}#speedToggle{min-width:150px;font-weight:900;transition:background .2s,border-color .2s,color .2s,box-shadow .2s,transform .12s}#speedToggle.idle{background:linear-gradient(135deg,#e4fff0,#c8f6dc);border-color:#61c997;color:#08764e;box-shadow:0 0 0 2px rgba(33,189,134,.10),0 0 13px rgba(33,189,134,.20)}#speedToggle.running{background:linear-gradient(135deg,#fff0ed,#ffd6cf);border-color:#f07868;color:#a62c25;box-shadow:0 0 0 2px rgba(237,102,112,.13),0 0 16px rgba(237,102,112,.35);animation:speedPulse 1.2s ease-in-out infinite alternate}#speedToggle.finished{background:linear-gradient(135deg,#eaf2ff,#d4e5ff);border-color:#78a8ed;color:#245c9e;box-shadow:0 0 0 2px rgba(63,131,217,.10),0 0 12px rgba(63,131,217,.22)}@keyframes speedPulse{from{box-shadow:0 0 0 2px rgba(237,102,112,.10),0 0 8px rgba(237,102,112,.20)}to{box-shadow:0 0 0 3px rgba(237,102,112,.18),0 0 18px rgba(237,102,112,.42)}}
+
+    .runtime-log-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:10px 18px 0;padding:9px 11px;background:#f3f8ff;border:1px solid #d1e2f2;border-radius:10px;font-size:11px;color:#587493}.runtime-log-switch{display:flex;align-items:center;gap:6px;font-weight:850;color:#315d88;cursor:pointer}.runtime-log-switch input{accent-color:#3987d8}.runtime-log-level-label{color:#7188a2}.runtime-log-controls select{min-height:28px;padding:4px 7px;border:1px solid #c7dced;border-radius:7px;background:#fff;color:#315d88;font:inherit}.runtime-log-controls select:disabled{opacity:.45}.runtime-log-hint{color:#8194aa}
+    .calc-info{display:none;padding:12px 16px 4px;font-size:13px;line-height:1.5}.calc-info.show-results{display:block}.result-status{display:flex;align-items:center;gap:8px;margin:0 2px 12px;color:#62809e;font-size:12px;font-weight:800}.result-status:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}.result-status.finished:before{background:var(--blue)}.result-status.error:before{background:var(--gold)}
+    .exp-dashboard{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.exp-metric{min-width:0;padding:13px;border:1px solid #d5e2ed;border-radius:13px;background:#fffefa}.exp-metric.primary{background:linear-gradient(120deg,#e8faef,#f4fff4);border-color:#9cddbd}.exp-metric.secondary{background:linear-gradient(120deg,#edf5ff,#f7faff);border-color:#b8d2f3}.exp-label{color:#6b83a0;font-size:11px;font-weight:750;margin-bottom:7px}.exp-value{color:#234c7b;font-size:clamp(17px,1.8vw,21px);font-weight:950;line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.exp-metric.primary .exp-value{color:#16966b;font-size:clamp(26px,3vw,36px)}.exp-metric.secondary .exp-value{color:#315eae;font-size:clamp(21px,2.4vw,28px)}.exp-sub{margin-top:6px;color:#8295aa;font-size:11px}.exp-progress{height:7px;background:#e2eaf2;border-radius:99px;overflow:hidden;margin-top:9px}.exp-progress>div{height:100%;background:linear-gradient(90deg,#5c9dec,#47cfa3);border-radius:99px}.exp-metric.primary .exp-label:before{content:"✦ ";color:#1eac7a}.exp-metric.secondary .exp-label:before{content:"◷ ";color:#4c8cde}.calc-footnote{margin:10px 2px 0;color:#8b9db0;font-size:11px;line-height:1.5}.history-toolbar{display:flex;justify-content:flex-end;padding:8px 16px 0}.history-toggle{min-height:32px;padding:6px 11px;font-size:11px}.history-content[hidden]{display:none}.history-panel{margin:8px 0 0;padding:13px;border:1px solid #c9dced;border-radius:13px;background:#f8fcff}.history-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}.history-title{font-size:13px;font-weight:900;color:#315e8c}.history-summary{font-size:12px;color:#5f7f9e;line-height:1.65}.history-list{display:grid;gap:7px;margin-top:10px}.history-item{padding:9px 10px;border:1px solid #d9e6f1;border-radius:10px;background:#fff;font-size:11px;color:#5e7895;line-height:1.6}.history-item strong{color:#244e7c}.history-actions{display:flex;gap:7px}.history-actions button{min-height:30px;padding:5px 9px;font-size:11px}
+    .history-toolbar{padding:10px 16px 2px}.history-toggle{border-radius:999px;background:#edf7ff;border-color:#b9d9ef;color:#2d6eaa;font-weight:900}.history-panel{padding:17px;background:linear-gradient(180deg,#fbfdff,#f4f9ff);border-color:#c7dced;box-shadow:0 5px 18px rgba(47,104,151,.07)}
+    .history-head{align-items:flex-start}.history-title{font-size:16px;color:#244e7c}.history-caption{margin-top:4px;color:#8a9caf;font-size:11px}.history-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:14px 0}.history-kpi{min-width:0;padding:12px;border:1px solid #dce8f2;border-radius:12px;background:#fff;display:flex;flex-direction:column;gap:5px}.history-kpi span{font-size:11px;color:#7c91a8;font-weight:750}.history-kpi strong{font-size:clamp(17px,2vw,23px);line-height:1.2;color:#2c5d91;font-weight:950;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.history-kpi small{font-size:10px;color:#91a2b4}.history-kpi.main{background:linear-gradient(135deg,#e9f8ff,#f5fbff);border-color:#b9dced}.history-kpi.main strong{color:#188caa}.history-kpi.lifetime{background:linear-gradient(135deg,#fff5d9,#fffdf4);border-color:#ebd18e}.history-kpi.lifetime strong{color:#a66b12;font-size:clamp(20px,2.2vw,27px)}.history-earned{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px;padding:9px 11px;border-radius:10px;background:linear-gradient(100deg,#e9fbf1,#f6fff8);border:1px solid #b9e7ce}.history-earned span{font-size:11px;color:#527f68;font-weight:800}.history-earned strong{font-size:clamp(19px,2.5vw,25px);line-height:1.1;color:#12835d;font-weight:950;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.history-chart-wrap{padding:13px 14px 9px;background:#fff;border:1px solid #dce8f2;border-radius:13px}.history-chart-head,.history-record-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.history-chart-head strong,.history-record-head strong{font-size:12px;color:#345e86}.history-chart-head span,.history-record-head span{font-size:10px;color:#94a5b6}.history-chart{display:block;width:100%;height:auto;max-height:170px;margin-top:5px;overflow:visible}.history-chart-range{display:flex;justify-content:space-between;color:#8b9daf;font-size:10px}.history-chart-empty,.history-empty{padding:30px 12px;text-align:center;color:#8b9daf;font-size:12px}.history-record-head{margin:16px 1px 8px}.history-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:0}.history-item{padding:11px 12px;border-color:#dce7f0;border-radius:12px}.history-item-top,.history-item-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}.history-item-top strong{font-size:11px}.history-item-top span,.history-item-foot{font-size:10px;color:#91a2b4}.history-item-main{display:flex;align-items:center;justify-content:space-between;margin:9px 0 7px}.history-item-main b{font-size:21px;line-height:1.1;color:#218d76;font-weight:950;font-variant-numeric:tabular-nums}.history-item-main small{margin-left:5px;font-size:10px;color:#91a2b4}.history-delta{font-style:normal;font-size:10px;font-weight:850;padding:4px 7px;border-radius:999px}.history-delta.up{color:#16845e;background:#e8f8ef}.history-delta.down{color:#b66c36;background:#fff3e8}
+
+    .profile-job-text{display:inline-flex;align-items:center;min-height:38px;padding:6px 11px;border:1px solid #d8e5ef;border-radius:10px;background:linear-gradient(135deg,#fff,#f1f8ff);color:#245c9e;font-weight:900;letter-spacing:.3px}.history-open-btn{background:linear-gradient(135deg,#edf7ff,#dceeff);border-color:#9fc9ec;color:#28699f;font-weight:900;box-shadow:0 2px 8px rgba(48,113,169,.10)}.history-open-btn span{display:inline-flex;min-width:22px;height:22px;align-items:center;justify-content:center;margin-left:4px;padding:0 6px;border-radius:99px;background:#fff;color:#24659e;font-size:11px}.history-dialog{width:min(980px,calc(100% - 28px));max-width:none;max-height:min(88vh,900px);margin:auto;padding:0;border:1px solid #9fc5e4;border-radius:20px;background:#f7fbff;color:var(--ink);box-shadow:0 24px 80px rgba(18,48,79,.34);overflow:hidden}.history-dialog::backdrop{background:rgba(15,36,60,.56);backdrop-filter:blur(4px)}.history-dialog-shell{display:flex;flex-direction:column;max-height:min(88vh,900px)}.history-dialog-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 20px;background:linear-gradient(110deg,#fffdf5,#eaf6ff);border-bottom:1px solid #d8e6f1}.history-dialog-title{font-size:18px;font-weight:950;color:#244e7c}.history-dialog-sub{margin-top:4px;font-size:11px;color:#8296aa}.history-close-btn{flex:0 0 36px;min-height:36px;padding:0;border-radius:50%;font-size:15px}.history-dialog-content{min-height:0;overflow:auto;padding:15px 18px 20px}.history-dialog-content .history-panel{margin:0;border:0;padding:0;background:transparent;box-shadow:none}.history-dialog-content .history-record-head{margin-top:20px}.history-dialog-content .history-list{grid-template-columns:repeat(2,minmax(0,1fr))}.history-dialog-content .history-item{background:#fff}.history-dialog-content .history-actions button{background:#fff1f0;border-color:#f1c3bd;color:#a94c43}.history-dialog-content .history-actions .edit-history-btn{background:#edf7ff;border-color:#b9d9ef;color:#2d6eaa}.history-dialog-content .history-head{display:flex}.history-dialog-content .history-caption{display:none}.history-dialog-content .history-kpis{margin-top:0}
+    @media(max-width:650px){.history-dialog-content{padding:12px}.history-dialog-content .history-list{grid-template-columns:1fr}.history-dialog-top{padding:13px 15px}.history-dialog-title{font-size:16px}}
+    @media(max-width:650px){.history-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.history-list{grid-template-columns:1fr}.history-panel{padding:12px}.history-chart-wrap{padding:11px}}
+
+    /* 测速记录采用活动流式时间线：最新在顶部，最早在底部，序号与标签双重提示。 */
+    .history-dialog-content .history-list{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;position:relative;padding-left:18px}
+    .history-dialog-content .history-list:before{content:"";position:absolute;left:6px;top:12px;bottom:12px;width:2px;border-radius:2px;background:linear-gradient(180deg,#49b8ed,#d8e6f1)}
+    .history-dialog-content .history-item{position:relative;min-width:0;padding:11px 13px;background:#fff;border:1px solid #dce7f0;border-radius:12px}
+    .history-dialog-content .history-item:before{content:"";position:absolute;left:-18px;top:19px;width:10px;height:10px;border:2px solid #9bb6cd;border-radius:50%;background:#fff;box-sizing:border-box}
+    .history-dialog-content .history-item.is-latest{border-color:#8ed7bd;background:linear-gradient(110deg,#f0fff8,#fff);box-shadow:0 3px 12px rgba(36,155,111,.09)}
+    .history-dialog-content .history-item.is-latest:before{left:-19px;width:12px;height:12px;border:3px solid #20ad7c;background:#eafff4}
+    .history-dialog-content .history-item.is-oldest{background:#fbfcfd;border-color:#e5eaf0}
+    .history-item-heading{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+    .history-order-tag{display:inline-flex;align-items:center;padding:3px 7px;border-radius:999px;background:#edf3f8;color:#627f98;font-size:10px;font-weight:900;white-space:nowrap}
+    .history-order-tag.latest{background:#dff8ec;color:#11845e}
+    .history-order-tag.oldest{background:#f0f2f5;color:#8291a0}
+    @media(max-width:650px){.history-dialog-content .history-list{grid-template-columns:minmax(0,1fr)}}
+    .python-help{margin:12px 0 14px;padding:12px 16px;border:1px solid #c7dced;border-radius:12px;background:#f7fbff;color:#57718d;font-size:12px;line-height:1.65}.python-help summary{cursor:pointer;font-weight:850;color:#315e8c}.python-help code{background:#e8f1fa;padding:2px 5px;border-radius:5px;color:#244e7c}
+    .countdown-adjust-row{display:flex;align-items:center;justify-content:center;gap:10px}.countdown-adjust-row .countdown{flex:0 1 auto;min-width:0}.countdown-adjust-row button{flex:0 0 38px;width:38px;min-width:38px;min-height:38px;padding:4px;font-size:20px;font-weight:950;border-radius:12px;background:#fff7df;border-color:#e8ce8a;color:#855d12}.countdown-adjust-row button:disabled{opacity:.4;cursor:not-allowed}.voice-settings-dialog{width:min(420px,calc(100% - 28px));margin:auto;padding:20px;border:1px solid #b9d7ed;border-radius:18px;background:#fffdf6;color:var(--ink);box-shadow:0 18px 60px rgba(26,65,105,.28)}.voice-settings-dialog::backdrop{background:rgba(23,48,77,.38);backdrop-filter:blur(2px)}.voice-settings-title{font-size:16px;font-weight:900;text-align:center;margin-bottom:16px}.voice-setting-field{display:flex;flex-direction:column;gap:7px;margin:12px 0;color:var(--muted);font-size:12px;font-weight:800}.voice-setting-field input,.voice-setting-field select{width:100%;min-height:40px;padding:9px 11px;border:1px solid #c5dced;border-radius:10px;background:#fff;color:#245c9e;font:inherit;font-weight:650}.voice-settings-note{margin:12px 0;color:#8799aa;font-size:11px;line-height:1.6}.section-visibility-btn{flex:0 0 auto}.section-body.is-hidden{display:none}
+    .cycle-picker-dialog{width:min(340px,calc(100% - 28px));margin:auto;padding:20px;border:1px solid #b9d7ed;border-radius:18px;background:#fffdf6;color:var(--ink);box-shadow:0 18px 60px rgba(26,65,105,.28)}.cycle-picker-dialog::backdrop{background:rgba(23,48,77,.38);backdrop-filter:blur(2px)}.cycle-picker-title{font-size:16px;font-weight:900;text-align:center;margin-bottom:18px}.cycle-picker-fields{display:flex;align-items:center;justify-content:center;gap:5px}.cycle-picker-fields label{display:flex;flex-direction:column;gap:7px;color:var(--muted);font-size:12px;font-weight:800}.cycle-picker-fields select{width:72px;padding:11px 5px;border:1px solid #c5dced;border-radius:10px;background:#f7fbff;color:#245c9e;font:inherit;font-size:18px;font-weight:900;text-align:center}.cycle-picker-colon{font-size:25px;font-weight:900;padding-top:18px}.cycle-picker-actions{display:flex;gap:10px;margin-top:20px}.cycle-picker-actions button{flex:1}.cycle-picker-actions .cycle-picker-apply{background:linear-gradient(135deg,#e4fff0,#c8f6dc);border-color:#61c997;color:#08764e}
+    @media(max-width:850px){body{padding:12px}.container{grid-template-columns:1fr}.brand,.profile-panel{grid-column:1}.profile-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}.profile-item{padding:4px 12px;border-left:1px solid #e4ddc7}.profile-item:nth-child(odd){border-left:0;padding-left:0}.brand-title{font-size:24px}.brand-sub{max-width:460px}}
+    @media(max-width:480px){.profile-panel{padding:16px}.profile-grid{grid-template-columns:1fr 1fr}.profile-item{padding:4px 8px}.profile-value{font-size:18px}.profile-value.small{font-size:15px}.button-row{padding:10px 12px 14px}.button-row button{flex:1 1 42%}.exp-dashboard{gap:8px}.exp-metric{padding:11px}.brand-status{padding:8px 10px}.brand-sub{font-size:11px}}
+    .exp-table-panel{grid-column:1/-1;margin-top:2px}.table-meta{font-size:11px;color:#6b83a0;font-weight:800}.exp-table-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 18px 10px}.exp-table-intro{flex:1 1 260px;color:#7188a2;font-size:12px;line-height:1.5}.exp-table-toolbar input{width:150px;min-height:36px;padding:7px 10px;border:1px solid #c7dced;border-radius:9px;background:#fff;color:#244e7c;font:inherit;font-size:12px}.exp-table-toolbar button{min-height:36px;padding:7px 11px}.exp-table-wrap{max-height:430px;overflow:auto;margin:0 16px 12px;border:1px solid #d7e5f0;border-radius:12px;background:#fff}.exp-table{width:100%;border-collapse:separate;border-spacing:0;font-size:12px;font-variant-numeric:tabular-nums}.exp-table th{position:sticky;top:0;z-index:1;padding:11px 12px;background:#edf6ff;color:#42688e;text-align:right;font-weight:900;border-bottom:1px solid #d7e5f0}.exp-table th:first-child,.exp-table td:first-child{text-align:center}.exp-table td{padding:9px 12px;text-align:right;color:#526f8e;border-bottom:1px solid #edf2f6}.exp-table tr:last-child td{border-bottom:0}.exp-table tbody tr:nth-child(even){background:#fbfdff}.exp-table tbody tr.current-level{background:#e7f8ef;box-shadow:inset 3px 0 #24ad7a}.exp-table tbody tr.current-level td{color:#147b59;font-weight:900}.exp-table .level-pill{display:inline-flex;min-width:42px;justify-content:center;padding:4px 8px;border-radius:99px;background:#edf5ff;color:#326b9f;font-weight:900}.exp-table tr.current-level .level-pill{background:#c9f0dc;color:#08764e}.exp-table-foot{padding:0 18px 15px;color:#8a9caf;font-size:11px;line-height:1.5}@media(max-width:620px){.exp-table-toolbar{padding:12px}.exp-table-wrap{margin:0 10px 10px}.exp-table{font-size:11px}.exp-table th,.exp-table td{padding:8px 7px}.exp-table-toolbar input{flex:1 1 110px}}
+
+    /* 主界面布局：死花、经验卡与 Boss 倒计时合并在左侧计时区域 */
+    @media(min-width:851px){
+      .time-panel{grid-column:1!important;grid-row:3!important}
+      .exp-panel{grid-column:2!important;grid-row:3!important}
+      #bossTrackerFull{grid-column:1!important;grid-row:4!important}
+      .exp-table-panel{grid-column:1/-1!important;grid-row:5!important}
+    }
+    @media(max-width:850px){
+      .time-panel,.exp-panel,#bossTrackerFull,.exp-table-panel{grid-column:1!important;grid-row:auto!important}
+    }
+    #btfVoiceToggle{min-height:34px;padding:6px 10px;font-size:11px;font-weight:850}
+    #btfVoiceToggle.is-on{background:linear-gradient(135deg,#e4fff0,#c8f6dc);border-color:#61c997;color:#08764e}
+    #btfBossFilter{
+      min-height:30px;max-width:170px;padding:4px 8px;border:1px solid #c7dced;
+      border-radius:9px;background:#fff;color:#315d88;font:inherit;font-size:11px;font-weight:800;
+    }
+    @media(max-width:520px){#btfBossFilter{max-width:135px}}
+
+
+    /* 左侧计时区独立纵向堆叠，避免右侧经验分析变高时把 Boss 卡片推远 */
+    .left-stack{grid-column:1;grid-row:3;display:flex;flex-direction:column;gap:8px;min-width:0;align-self:start}
+    .left-stack>.time-panel{grid-column:auto!important;grid-row:auto!important;width:100%;margin:0!important}
+    .left-stack>#bossTrackerFull{grid-column:auto!important;grid-row:auto!important;width:100%;margin:0!important}
+    .exp-panel{grid-column:2!important;grid-row:3!important;align-self:start;min-width:0}
+    @media(max-width:850px){
+      .left-stack{grid-column:1;grid-row:auto}
+      .exp-panel{grid-column:1!important;grid-row:auto!important}
+    }
+
+
+
+
+  </style>
+
+  <style>
+    #bossTrackerFull{
+      margin-top:0!important;padding:0!important;overflow:hidden;
+      background:linear-gradient(180deg,#fffdf6,#f0f9ff);
+      border:2px solid #8abce8;border-radius:18px;
+    }
+    #bossTrackerFull .header{padding:12px 14px 10px}
+    #bossTrackerFull .bat-timer-header .title{color:#704b9a;font-size:14px}
+    #bossTrackerFull .bat-header-status{font-size:11px;font-weight:900;color:#7c6898}
+    #bossTrackerFull .section-body.is-hidden{display:none}
+    #bossTrackerFull .btf-main-controls{padding:10px 12px 0!important}
+    #bossTrackerFull .btf-main-controls label{white-space:nowrap}
+    #bossTrackerFull .btf-main-controls select{
+      min-height:34px;padding:6px 9px;border:1px solid #c7dced;border-radius:9px;
+      background:#fff;color:#315d88;font:inherit;font-size:11px;font-weight:800;
+    }
+    #bossTrackerFull .btf-main-controls button{
+      min-height:32px;padding:6px 10px;border:1px solid #b9cee2;border-radius:9px;
+      background:#fff;color:#315d88;font-size:11px;font-weight:850;
+    }
+    #bossTrackerFull .btf-main-controls button.captureBtn{
+      background:linear-gradient(135deg,#e4fff0,#c8f6dc);border-color:#61c997;color:#08764e;
+    }
+    #bossTrackerFull .bat-timer-layout{grid-template-columns:minmax(130px,.75fr) minmax(0,1.6fr);gap:10px;padding:12px}
+    #bossTrackerFull .bat-clock{min-height:104px}
+    #bossTrackerFull .bat-window-card{min-height:104px}
+    #bossTrackerFull .bat-window-card.active{border-color:#e0a33b;background:linear-gradient(145deg,#fff2c9,#ffd98a);box-shadow:0 0 0 2px rgba(239,174,59,.18),0 0 20px rgba(239,174,59,.34);animation:batGlow 1.1s ease-in-out infinite alternate}
+    #bossTrackerFull .bat-window-card.active .bat-state-label{color:#92540b}
+    #bossTrackerFull .bat-window-card.active .bat-countdown{color:#a85c09}
+    #bossTrackerFull .bat-window-card.active .bat-window-note{color:#98651c;font-weight:800}
+    #bossTrackerFull .bat-window-card.waiting .bat-countdown{color:#315e9c}
+    #bossTrackerFull .bat-countdown{font-size:clamp(27px,3.2vw,40px)}
+    #bossTrackerFull .bat-window-note{line-height:1.5;overflow-wrap:anywhere}
+    #bossTrackerFull .precision-clock-main{font-size:clamp(23px,2.8vw,32px);color:#67458e}
+    @media(max-width:520px){
+      #bossTrackerFull .bat-timer-layout{grid-template-columns:1fr}
+      #bossTrackerFull .bat-clock,#bossTrackerFull .bat-window-card{min-height:88px}
+      #bossTrackerFull .btf-main-controls{gap:6px!important}
+      #bossTrackerFull .btf-main-controls select{max-width:145px}
+    }
+  </style>
+
+  <style>
+    #bossTrackerFull{padding:0!important;overflow:hidden}
+    #bossTrackerFull .header{padding:13px 16px 11px}
+    .btf-record-actions .primary{background:#376b9b;color:#fff;border-color:#376b9b}
+    .btf-dialog{width:min(760px,calc(100% - 24px));max-width:none;max-height:88vh;margin:auto;padding:0;border:1px solid #a9c8e1;border-radius:18px;background:#f8fbff;color:#315d88;box-shadow:0 22px 70px rgba(20,50,80,.3);overflow:hidden}
+    .btf-dialog::backdrop{background:rgba(17,39,63,.5);backdrop-filter:blur(3px)}
+    .btf-dialog-head{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;background:linear-gradient(110deg,#fffdf5,#eaf5ff);border-bottom:1px solid #d8e6f1}
+    .btf-dialog-title{font-size:17px;font-weight:950}.btf-dialog-sub{margin-top:4px;font-size:11px;color:#8296aa}
+    .btf-close{min-width:36px;width:36px;min-height:36px;padding:0;border-radius:50%}
+    .btf-dialog-body{max-height:calc(88vh - 70px);overflow:auto;padding:15px 18px 20px}
+    .btf-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    #bossTrackerFull .btf-field{display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:850;color:#67819b}
+    #bossTrackerFull .btf-field input,#bossTrackerFull .btf-field select{width:100%;min-height:38px;padding:8px 10px;border:1px solid #c9d9e9;border-radius:9px;background:#fff;color:#315d88;font:inherit}
+    .btf-rule-row{display:flex;align-items:end;gap:9px;flex-wrap:wrap;margin-top:14px;padding:12px;background:#edf4fb;border-radius:11px}
+    .btf-rule-row .btf-field{flex:1 1 130px}.btf-rule-row button{min-height:38px}
+    .btf-record-actions{display:flex;gap:8px;margin:12px 0 18px}.btf-record-actions button{flex:1}
+    .btf-record-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:12px;color:#315d88}
+    .btf-record-head span{font-size:11px;color:#8799aa}
+    .btf-record-list{display:grid;gap:7px}
+    .btf-record{display:flex;align-items:center;gap:7px;padding:9px 10px;border:1px solid #dce7f0;border-radius:10px;background:#fff}
+    .btf-record>div{flex:1;min-width:0}.btf-record strong{display:block;font-size:12px;color:#315d88}.btf-record small{display:block;margin-top:3px;font-size:10px;color:#8799aa}
+    .btf-record button{min-height:30px;padding:5px 9px;font-size:10px}
+    .btf-empty{padding:24px;text-align:center;color:#91a2b4;font-size:12px}
+    @media(max-width:520px){.btf-form-grid{grid-template-columns:1fr}.btf-dialog-body{padding:12px}.btf-record{flex-wrap:wrap}.btf-record>div{flex-basis:100%}}
+
+    /* 时钟数字在窄屏下必须收缩到卡片内部，不能横向溢出 */
+    #bossTrackerFull .bat-timer-layout{grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr)}
+    #bossTrackerFull .bat-clock{min-width:0;max-width:100%;overflow:hidden;padding-left:6px;padding-right:6px}
+    #bossTrackerFull .precision-clock-main{font-size:clamp(17px,5vw,25px)!important;letter-spacing:0!important;max-width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}
+    @media(max-width:600px){
+      #bossTrackerFull .bat-timer-layout{grid-template-columns:minmax(0,1fr)}
+      #bossTrackerFull .bat-clock,#bossTrackerFull .bat-window-card{min-height:84px}
+      #bossTrackerFull .precision-clock-main{font-size:clamp(22px,7vw,30px)!important}
+    }
+  </style>
+
+  <style>
+    /* Boss 倒计时是死花/经验卡主面板的第三个区块，不再绘制独立面板边框 */
+    #bossTrackerFull{display:block!important;width:100%!important;margin:0!important;padding:0!important;overflow:hidden!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+    /* 经验卡标题已有底边线，Boss 标题不再额外绘制顶边线，避免出现两条不同颜色的线 */
+    #bossTrackerFull>.header{border-top:0!important;margin-top:0!important}
+  </style>
+</head>
+<body>
+<details class="python-help" style="max-width:1240px;margin:0 auto 12px">
+  <summary>🚀 首次使用：双击“启动测速助手.bat”即可自动准备并打开</summary>
+  <div style="margin-top:8px">
+    <ol style="padding-left:20px">
+      <li>将本 HTML 文件与 <code>启动测速助手.bat</code> 放在同一个文件夹。</li>
+      <li>双击 <code>启动测速助手.bat</code>。程序会自动检测 Python；若未安装，将尝试通过 Windows 包管理器（winget）安装 Python 3.13。</li>
+      <li>检测或安装完成后，自动启动本地网页服务，并打开 <code>http://localhost:8000/index.html</code>。之后直接在页面中捕获游戏窗口并测速。</li>
+      <li>请保持弹出的本地服务窗口运行。关闭该窗口或按 <code>Ctrl+C</code> 即可停止服务。</li>
+    </ol>
+    <div>说明：网页浏览器出于安全限制，不能自行安装 Python 或启动本机 CMD 进程，因此首次启动需要双击旁边的 BAT 启动器。屏幕捕获仍需在浏览器中授权。</div>
+  </div>
+</details>
+<div class="container" id="mainWrap">
+  <header class="brand">
+    <div><div class="brand-title">🍁 冒险岛 · 经验效率助手 🍄</div><div class="brand-sub">角色状态、主界面死花计时与升级效率，一页掌握</div></div>
+    <div class="brand-tools"><div class="brand-status"><span class="status-dot" id="topStatusDot"></span><span id="topStatusText">等待捕获</span></div></div>
+  </header>
+  <section class="panel profile-panel">
+    <div class="profile-top"><div class="section-title"><span class="emoji">🧙</span>角色属性</div><div style="font-size:11px;color:#7b91a7">职业首次识别一次；等级仅首次及升级时复核，可下拉手动校准</div></div>
+    <div class="profile-grid">
+      <div class="profile-item"><div class="profile-label">职业 · OCR识别 / 手动选择</div><select class="profile-job" id="jobDisplay" aria-label="选择当前职业"><option value="">等待识别 / 请选择职业</option></select></div>
+      <div class="profile-item"><div class="profile-label">等级 LV</div><div class="profile-value" id="profileLv">--</div><input type="text" id="lvInput" disabled placeholder="--"></div>
+      <div class="profile-item"><div class="profile-label">当前经验 EXP</div><div class="profile-value small" id="profileExp">--</div><input type="text" id="expValInput" disabled placeholder="--"></div>
+      <div class="profile-item"><div class="profile-label">经验百分比</div><div class="profile-value" id="profilePct">--</div><div class="profile-progress"><div id="profilePctFill"></div></div><input type="text" id="expPctInput" disabled placeholder="--"></div>
+    </div>
+  </section>
+  <div class="left-stack">
+    <section class="panel time-panel">
+      <div class="header"><div class="title">🌸 死花倒计时</div><div style="display:flex;align-items:center;gap:9px"><div class="status-dot" id="statusDot"></div><button type="button" id="timerSectionToggle" class="section-visibility-btn" aria-expanded="true" title="隐藏死花计时区域">隐藏</button></div></div>
+      <div class="section-body" id="timerBody"><div class="time-section" id="timeSection"><div class="countdown-adjust-row"><button type="button" id="currentTimerMinus" aria-label="当前倒计时减少1秒" title="当前倒计时减少1秒" disabled>−</button><div class="countdown" id="countdown">--:--</div><button type="button" id="currentTimerPlus" aria-label="当前倒计时增加1秒" title="当前倒计时增加1秒" disabled>+</button></div><div class="progress"><div class="progress-fill" id="progressFill"></div></div></div>
+        <div class="info-row"><div id="nextTime">每轮周期 01:57 · 等待开始</div></div>
+        <div class="button-row" style="align-items:center;gap:6px;flex-wrap:wrap"><label for="cyclePickerButton" style="font-size:13px;color:var(--muted);font-weight:700">循环周期</label><input id="cycleInput" type="hidden" value="01:57.3"><button type="button" id="cyclePickerButton" aria-label="选择死花循环周期" title="可精确到0.1秒" style="flex:0 0 auto;min-width:88px;min-height:34px;padding:6px 10px;background:#fff;color:#245c9e;border-color:#c5dced;font-weight:900">01:57.3</button><button type="button" id="cycleMinusHalf" aria-label="循环周期减少1秒" title="循环周期减少1秒" style="flex:0 0 auto;min-width:34px;min-height:34px;padding:6px 10px">−1</button><button type="button" id="cyclePlusHalf" aria-label="循环周期增加1秒" title="循环周期增加1秒" style="flex:0 0 auto;min-width:34px;min-height:34px;padding:6px 10px">+1</button><button type="button" id="cycleMinusTenth" aria-label="循环周期减少0.1秒" title="循环周期减少0.1秒" style="flex:0 0 auto;min-width:42px;min-height:34px;padding:6px 8px">−0.1</button><button type="button" id="cyclePlusTenth" aria-label="循环周期增加0.1秒" title="循环周期增加0.1秒" style="flex:0 0 auto;min-width:42px;min-height:34px;padding:6px 8px">+0.1</button></div>
+        <div class="button-row" style="align-items:center;gap:7px;padding-top:0"><button type="button" id="voiceReminderToggle" aria-pressed="true" style="flex:1 1 120px">🔊 语音提醒：开</button><button type="button" id="voiceSettingsOpenBtn" style="flex:1 1 120px">⚙ 语音设置</button></div>
+        <dialog id="cyclePickerDialog" class="cycle-picker-dialog"><form method="dialog" id="cyclePickerForm"><div class="cycle-picker-title">设置死花循环周期（精确到0.1秒）</div><div class="cycle-picker-fields"><label>分钟<select id="cycleMinutes" aria-label="分钟"></select></label><span class="cycle-picker-colon">:</span><label>秒数<select id="cycleSeconds" aria-label="秒数"></select></label><span class="cycle-picker-colon">.</span><label>十分秒<select id="cycleTenths" aria-label="十分秒"></select></label></div><div class="cycle-picker-actions"><button type="button" id="cyclePickerCancel">取消</button><button type="button" id="cyclePickerApply" class="cycle-picker-apply">确定</button></div></form></dialog><dialog id="voiceSettingsDialog" class="voice-settings-dialog"><div class="voice-settings-title">死花语音提醒设置</div><label class="voice-setting-field">10 秒提醒文字<input id="voiceLeadText" type="text" maxlength="40" placeholder="例如：安静死花倒计时"></label><label class="voice-setting-field">音色风格<select id="voiceProfileSelect"><option value="normal">默认音色</option><option value="shota">正太音（偏高音）</option><option value="mature">御姐音（偏低音）</option><option value="gentle">温柔音（偏柔和、偏慢）</option></select></label><label class="voice-setting-field">系统语音<select id="voiceNameSelect"><option value="">自动选择中文语音</option></select></label><label class="voice-setting-field">语音音量 <span style="display:flex;align-items:center;gap:10px"><input id="voiceVolumeRange" type="range" min="0" max="100" step="5" value="100" style="flex:1;accent-color:#3987d8"><strong id="voiceVolumeValue" style="min-width:42px;text-align:right;color:#315d88">100%</strong></span></label><div class="voice-settings-note">音色风格通过浏览器语音的音高和语速模拟，实际效果取决于系统已安装的语音；如系统没有对应音色，选择其他中文语音可尝试改善。</div><div class="cycle-picker-actions"><button type="button" id="voiceSettingsTestBtn">试听</button><button type="button" id="voiceSettingsCancelBtn">取消</button><button type="button" id="voiceSettingsSaveBtn" class="cycle-picker-apply">保存</button></div></dialog>
+        <div class="button-row"><button type="button" id="timerToggle" class="timer-toggle idle">▶ 开始计时</button></div></div>
+      <div class="header" style="margin-top:4px"><div class="title">✨ 1.5 倍经验卡</div><div style="display:flex;align-items:center;gap:9px"><div class="status-dot" id="expCardDot"></div><button type="button" id="expCardSectionToggle" class="section-visibility-btn" aria-expanded="true">隐藏</button></div></div>
+      <div class="section-body" id="expCardBody"><div class="time-section"><div class="countdown" id="expCardCountdown">30:00</div><div class="info-row" style="margin-top:8px"><div id="expCardStatus">30 分钟倒计时，使用时点击开始</div></div></div>
+        <div class="button-row"><button type="button" id="expCardToggle" class="card-toggle idle">▶ 开始 30 分钟</button></div></div>
+      <div id="bossTrackerFull">
+        <div class="header bat-timer-header">
+          <div class="title">👹 Boss 刷新倒计时</div>
+          <div style="display:flex;align-items:center;gap:9px">
+            <span class="bat-header-status" id="btfSummary">等待时间更新</span>
+            <button type="button" id="btfSectionToggle" class="section-visibility-btn" aria-expanded="true" title="隐藏 Boss 刷新倒计时">隐藏</button>
+          </div>
+        </div>
+        <div class="section-body" id="btfBody">
+          <div class="btf-main-controls" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 12px 0">
+            <label for="btfBossFilter" style="font-size:12px;font-weight:850;color:#55799b">选择 Boss</label>
+            <select id="btfBossFilter" aria-label="选择 Boss"></select>
+            <label for="btfMainChannel" style="font-size:11px;color:#7188a2">频道</label>
+            <select id="btfMainChannel" aria-label="选择击杀频道"></select>
+            <button type="button" id="btfKillNow" class="captureBtn">☠ 记录本频道击杀</button>
+            <button type="button" id="btfVoiceToggle" aria-pressed="false" title="Boss 刷新前 20 秒语音提醒">🔇 语音提醒：关</button>
+            <button type="button" id="btfManageOpen">✎ 频道记录</button>
+            <button type="button" id="btfRefresh">刷新</button>
+          </div>
+          <div class="bat-timer-layout">
+            <div class="precision-clock bat-clock" role="timer" aria-label="当前精准时钟">
+              <span class="bat-clock-caption">当前时间</span>
+              <span class="precision-clock-main" id="btfBatNow">--:--:--</span>
+              <span class="bat-window-note" id="btfBatDate">----</span>
+            </div>
+            <div class="bat-window-card waiting" id="btfNext" aria-live="polite">
+              <div class="bat-state-label" id="btfNextState">距离 Boss 刷新还有</div>
+              <div class="bat-countdown" id="btfNextCount">--:--</div>
+              <div class="bat-window-note" id="btfNextMeta">选择 Boss 和频道后点击“记录击杀”</div>
+              <span id="btfNextName" hidden></span>
+            </div>
+          </div>
+        </div>
+        <dialog id="btfManageDialog" class="btf-dialog">
+          <div class="btf-dialog-head"><div><div class="btf-dialog-title">Boss 频道记录</div><div class="btf-dialog-sub">记录各 Boss、频道的击杀时间，自动计算最近刷新窗口</div></div><button type="button" id="btfManageClose" class="btf-close" aria-label="关闭">✕</button></div>
+          <div class="btf-dialog-body">
+            <div class="btf-form-grid">
+              <label class="btf-field">Boss<select id="btfBoss"></select></label>
+              <label class="btf-field">频道<select id="btfChannel"></select></label>
+              <label class="btf-field">击杀时间<input id="btfKillTime" type="datetime-local"></label>
+              <label class="btf-field">备注<input id="btfNote" type="text" maxlength="80" placeholder="可选"></label>
+            </div>
+            <div class="btf-rule-row">
+              <label class="btf-field">最早刷新（分钟）<input id="btfMin" type="number" min="1" max="10080" value="45"></label>
+              <label class="btf-field">刷新窗口（分钟）<input id="btfWindow" type="number" min="0" max="10080" value="15"></label>
+              <button type="button" id="btfSaveRule">保存该 Boss 规则</button>
+              <button type="button" id="btfResetRule">恢复默认</button>
+            </div>
+            <div class="btf-record-actions"><button type="button" id="btfSaveRecord" class="primary">保存频道记录</button><button type="button" id="btfDeleteRecord">删除当前频道记录</button></div>
+            <div class="btf-record-head"><strong>已记录频道</strong><span id="btfRecordCount">0 条</span></div>
+            <div id="btfRecordList" class="btf-record-list"></div>
+          </div>
+        </dialog>
+      </div>
+    </section>
+
+
+  </div>
+  <section class="panel exp-panel">
+    <div class="header"><div class="title">📊 经验效率分析</div><div class="status-dot" id="expStatusDot"></div></div>
+    <div class="tip-text">捕获游戏窗口后自动识别。开始测速后显示效率分析，结束后保留本次成绩。</div>
+    <div class="calc-info" id="calcText" aria-live="polite"></div>
+    <div class="button-row"><button class="captureBtn" id="captureToggle">▣ 捕获窗口 · 开始识别</button><button id="speedToggle" class="speed-toggle idle">▶ 开始测速</button><button type="button" id="manualAdjustBtn">✎ 人工校准</button><button type="button" id="ocrLogExportBtn">⇩ 导出识别日志</button><button type="button" id="historyOpenBtn" class="history-open-btn">📈 测速历史 <span id="historyCount">0</span></button></div>
+    <dialog id="historyDialog" class="history-dialog" aria-labelledby="historyDialogTitle"><div class="history-dialog-shell"><div class="history-dialog-top"><div><div class="history-dialog-title" id="historyDialogTitle">📈 测速历史分析</div><div class="history-dialog-sub">完整记录 · 效率趋势 · 历史统计</div></div><button type="button" id="historyCloseBtn" class="history-close-btn" aria-label="关闭测速历史">✕</button></div><div class="runtime-log-controls" aria-label="控制台日志设置"><label class="runtime-log-switch"><input type="checkbox" id="runtimeLogEnabled"> <span>开启控制台日志</span></label><label class="runtime-log-level-label" for="runtimeLogLevel">最低等级</label><select id="runtimeLogLevel" disabled><option value="DEBUG">DEBUG · 详细</option><option value="INFO">INFO · 关键流程</option><option value="WARN">WARN · 警告</option><option value="ERROR">ERROR · 错误</option></select><span class="runtime-log-hint" id="runtimeLogHint">默认关闭，遇到问题时开启</span></div><div id="historyMount" class="history-dialog-content"></div></div></dialog>
+    <div class="tip-text" style="padding-top:0;padding-bottom:15px">经验效率以实际识别到的 EXP 增量计算；标准 CMS079 经验表与部分自定义怀旧服可能不同，数据不匹配时会提示并避免错误套表。</div>
+  </section>
+  <section class="panel exp-table-panel" aria-labelledby="expTableTitle">
+    <div class="header"><div class="title" id="expTableTitle">📚 CMS079 全等级经验表</div><div style="display:flex;align-items:center;gap:9px"><div class="table-meta">Lv.1–120 · 当前等级自动定位</div><button type="button" id="expTableSectionToggle" class="section-visibility-btn" aria-expanded="true">隐藏</button></div></div>
+    <div class="section-body" id="expTableBodySection"><div class="exp-table-toolbar"><div class="exp-table-intro">按等级查看升级所需经验、累计经验与当前进度。数据采用本助手内置 CMS079 表。</div><input id="expTableSearch" type="search" inputmode="numeric" placeholder="搜索等级，例如 37" aria-label="搜索等级"><button type="button" id="expTableCurrentBtn">定位当前等级</button></div>
+      <div class="exp-table-wrap"><table class="exp-table"><thead><tr><th>等级</th><th>升到下一级所需 EXP</th><th>达到本级累计 EXP</th><th>当前进度</th></tr></thead><tbody id="expTableBody"></tbody></table></div>
+      <div class="exp-table-foot">注：累计经验为从 Lv.1 起累计至该等级起点；Lv.120 为表内上限。自定义服务器经验倍率或经验表不同时，请以服务器数据为准。</div></div>
+  </section>
+</div>
+<script>
+  /* ================= 控制台日志分级 ================= */
+  // 默认关闭；仅影响本助手主动输出的控制台日志，不影响 OCR 诊断记录及“导出识别日志”。
+  var runtimeLogEnabled=false;
+  var runtimeLogLevel='DEBUG';
+  var RUNTIME_LOG_PRIORITY={DEBUG:10,INFO:20,WARN:30,ERROR:40};
+  var runtimeNativeConsole={log:console.log.bind(console),warn:console.warn.bind(console),error:console.error.bind(console)};
+  function appLog(level){
+    if(!runtimeLogEnabled)return;
+    level=String(level||'DEBUG').toUpperCase();
+    if((RUNTIME_LOG_PRIORITY[level]||10)<(RUNTIME_LOG_PRIORITY[runtimeLogLevel]||10))return;
+    var args=Array.prototype.slice.call(arguments,1);
+    var method=level==='ERROR'?'error':level==='WARN'?'warn':'log';
+    var fn=runtimeNativeConsole[method];
+    if(typeof fn==='function')fn(['['+new Date().toLocaleTimeString()+']['+level+']'].concat(args));
+  }
+  // 统一接管页面脚本及 OCR 库的控制台输出，避免第三方识别日志绕过开关。
+  console.log=function(){appLog.apply(null,['DEBUG'].concat(Array.prototype.slice.call(arguments)));};
+  console.warn=function(){appLog.apply(null,['WARN'].concat(Array.prototype.slice.call(arguments)));};
+  console.error=function(){appLog.apply(null,['ERROR'].concat(Array.prototype.slice.call(arguments)));};
+  var runtimeLogEnabledInput=document.getElementById('runtimeLogEnabled');
+  var runtimeLogLevelSelect=document.getElementById('runtimeLogLevel');
+  var runtimeLogHint=document.getElementById('runtimeLogHint');
+  if(runtimeLogEnabledInput){runtimeLogEnabledInput.checked=false;runtimeLogEnabledInput.addEventListener('change',function(){
+    runtimeLogEnabled=!!this.checked;
+    if(runtimeLogLevelSelect)runtimeLogLevelSelect.disabled=!runtimeLogEnabled;
+    if(runtimeLogHint)runtimeLogHint.textContent=runtimeLogEnabled?'日志已开启：可在控制台查看 '+runtimeLogLevel+' 及以上等级':'控制台日志默认关闭；OCR诊断采样独立保留最近120帧';
+    if(runtimeLogEnabled)appLog('INFO','控制台日志已开启；最低等级：'+runtimeLogLevel);
+  });}
+  if(runtimeLogLevelSelect){runtimeLogLevelSelect.value='DEBUG';runtimeLogLevelSelect.addEventListener('change',function(){runtimeLogLevel=this.value||'DEBUG';if(runtimeLogHint)runtimeLogHint.textContent='日志已开启：可在控制台查看 '+runtimeLogLevel+' 及以上等级';appLog('INFO','日志最低等级调整为：'+runtimeLogLevel);});}
+
+  /* ================= 死花计时 ================= */
+  var DEFAULT_CYCLE = 117.3;
+  var CYCLE = DEFAULT_CYCLE;
+  var cycleInput = document.getElementById("cycleInput");
+  function readCycleSeconds(){
+    var raw=(cycleInput.value||"").trim();
+    var match=raw.match(/^(\d{1,3}):(\d{1,2}(?:\.\d)?)$/);
+    if(!match) return null;
+    var mins=Number(match[1]), secs=Number(match[2]);
+    var total=mins*60+secs;
+    if(secs>=60 || total<0.1 || total>86400 || Math.round(total*10)!==total*10) return null;
+    return total;
+  }
+  function formatCycleInput(total){
+    total=Math.max(0.1,Math.min(86400,Math.round(total*10)/10));
+    var mins=Math.floor(total/60), secs=total-mins*60;
+    var secText=secs<10?'0'+(secs%1?secs.toFixed(1):secs.toFixed(0)):(secs%1?secs.toFixed(1):secs.toFixed(0));
+    return pad(mins)+':'+secText;
+  }
+  function applyCycleSeconds(seconds, restartIfRunning){
+    CYCLE=Math.max(0.1,Math.min(86400,Math.round(Number(seconds)*10)/10));
+    cycleInput.value=formatCycleInput(CYCLE);
+    cycleInput.setCustomValidity("");
+    // 修改周期只影响下一轮及之后的循环；当前 nextRefresh 保持不变，避免加减时间重置当前倒计时。
+    updateCycleDisplay();
+    if(nextRefresh) tick();
+  }
+  var cyclePickerButton=document.getElementById('cyclePickerButton');
+  var cyclePickerDialog=document.getElementById('cyclePickerDialog');
+  var cycleMinutes=document.getElementById('cycleMinutes');
+  var cycleSeconds=document.getElementById('cycleSeconds');
+  var cycleTenths=document.getElementById('cycleTenths');
+  for(var minuteOption=0;minuteOption<=1440;minuteOption++){
+    var minuteEl=document.createElement('option'); minuteEl.value=String(minuteOption); minuteEl.textContent=String(minuteOption).padStart(2,'0'); cycleMinutes.appendChild(minuteEl);
+  }
+  for(var secondOption=0;secondOption<60;secondOption++){
+    var secondEl=document.createElement('option'); secondEl.value=String(secondOption); secondEl.textContent=String(secondOption).padStart(2,'0'); cycleSeconds.appendChild(secondEl);
+  }
+  for(var tenthOption=0;tenthOption<=9;tenthOption++){
+    var tenthEl=document.createElement('option');tenthEl.value=String(tenthOption);tenthEl.textContent=String(tenthOption);cycleTenths.appendChild(tenthEl);
+  }
+  function syncCyclePickerButton(){ cyclePickerButton.textContent=formatCycleInput(CYCLE); }
+  cyclePickerButton.addEventListener('click',function(){
+    var total=Math.round(CYCLE*10)/10; cycleMinutes.value=String(Math.floor(total/60)); cycleSeconds.value=String(Math.floor(total%60)); cycleTenths.value=String(Math.round((total-Math.floor(total))*10));
+    if(typeof cyclePickerDialog.showModal==='function') cyclePickerDialog.showModal(); else { cyclePickerDialog.setAttribute('open','open'); }
+  });
+  document.getElementById('cyclePickerCancel').addEventListener('click',function(){ cyclePickerDialog.close(); });
+  document.getElementById('cyclePickerApply').addEventListener('click',function(){
+    var total=Number(cycleMinutes.value)*60+Number(cycleSeconds.value)+Number(cycleTenths.value)/10;
+    if(total<0.1) total=0.1;
+    applyCycleSeconds(total,true); syncCyclePickerButton(); cyclePickerDialog.close();
+  });
+  document.getElementById('cycleMinusHalf').addEventListener('click',function(){
+    applyCycleSeconds(CYCLE-1,true); syncCyclePickerButton();
+  });
+  document.getElementById('cyclePlusHalf').addEventListener('click',function(){
+    applyCycleSeconds(CYCLE+1,true); syncCyclePickerButton();
+  });
+  document.getElementById('cycleMinusTenth').addEventListener('click',function(){
+    applyCycleSeconds(CYCLE-0.1,true); syncCyclePickerButton();
+  });
+  document.getElementById('cyclePlusTenth').addEventListener('click',function(){
+    applyCycleSeconds(CYCLE+0.1,true); syncCyclePickerButton();
+  });
+  var countdownEl=document.getElementById('countdown');
+  var progressFill=document.getElementById('progressFill');
+  var nextTimeEl=document.getElementById('nextTime');
+  var statusDot=document.getElementById('statusDot');
+  var timerToggleBtn=document.getElementById('timerToggle');
+  var expCardToggleBtn=document.getElementById('expCardToggle');
+  var nextRefresh=null, timer=null, timerKickTimeout=null;
+  var currentTimerMinus=document.getElementById('currentTimerMinus');
+  var currentTimerPlus=document.getElementById('currentTimerPlus');
+  var voiceReminderToggle=document.getElementById('voiceReminderToggle');
+  var VOICE_REMINDER_KEY='maple_deadflower_voice_reminder_v1';
+  var VOICE_SETTINGS_KEY='maple_deadflower_voice_settings_v1';
+  var voiceReminderEnabled=true, spokenTimerEnd=null, spokenCountdowns={}, lastAnnounceDiff=null;
+  // 语音引擎启动可能有延迟：禁止重复排队，并在启动超时后丢弃过期播报。
+  var speechRequestPending=false, speechWatchdog=null, speechRequestToken=0;
+  var voicePrefs={leadText:'死花倒计时',profile:'normal',voiceURI:'',volume:1};
+  var voiceSettingsDialog=document.getElementById('voiceSettingsDialog');
+  var voiceLeadTextInput=document.getElementById('voiceLeadText');
+  var voiceProfileSelect=document.getElementById('voiceProfileSelect');
+  var voiceNameSelect=document.getElementById('voiceNameSelect');
+  var voiceVolumeRange=document.getElementById('voiceVolumeRange');
+  var voiceVolumeValue=document.getElementById('voiceVolumeValue');
+  function syncVoiceVolumeControl(){if(voiceVolumeRange)voiceVolumeRange.value=Math.round(voicePrefs.volume*100);if(voiceVolumeValue)voiceVolumeValue.textContent=Math.round(voicePrefs.volume*100)+'%';}
+  if(voiceVolumeRange)voiceVolumeRange.addEventListener('input',function(){voicePrefs.volume=Math.max(0,Math.min(1,Number(voiceVolumeRange.value)/100));syncVoiceVolumeControl();});
+  try{
+    voiceReminderEnabled=localStorage.getItem(VOICE_REMINDER_KEY)!=='0';
+    var savedVoicePrefs=JSON.parse(localStorage.getItem(VOICE_SETTINGS_KEY)||'null');
+    if(savedVoicePrefs&&typeof savedVoicePrefs==='object'){
+      if(typeof savedVoicePrefs.leadText==='string')voicePrefs.leadText=savedVoicePrefs.leadText;
+      if(['normal','shota','mature','gentle'].indexOf(savedVoicePrefs.profile)>=0)voicePrefs.profile=savedVoicePrefs.profile;
+      if(typeof savedVoicePrefs.voiceURI==='string')voicePrefs.voiceURI=savedVoicePrefs.voiceURI;
+      if(Number.isFinite(Number(savedVoicePrefs.volume)))voicePrefs.volume=Math.max(0,Math.min(1,Number(savedVoicePrefs.volume)));
+    }
+  }catch(e){}
+  function updateCurrentTimerControls(){
+    var active=!!(timer&&nextRefresh);
+    if(currentTimerMinus)currentTimerMinus.disabled=!active;
+    if(currentTimerPlus)currentTimerPlus.disabled=!active;
+    if(voiceReminderToggle){voiceReminderToggle.textContent=voiceReminderEnabled?'🔊 语音提醒：开':'🔇 语音提醒：关';voiceReminderToggle.setAttribute('aria-pressed',voiceReminderEnabled?'true':'false');}
+  }
+  function availableChineseVoices(){
+    if(!('speechSynthesis' in window))return [];
+    return window.speechSynthesis.getVoices().filter(function(v){return /^zh([_-]|$)/i.test(v.lang||'')||/Chinese|中文|Mandarin|普通话/i.test(v.name||'');});
+  }
+  function refreshVoiceOptions(){
+    if(!voiceNameSelect)return;
+    var voices=availableChineseVoices(),current=voicePrefs.voiceURI;
+    voiceNameSelect.innerHTML='<option value="">自动选择中文语音</option>';
+    voices.forEach(function(v){
+      var opt=document.createElement('option');
+      opt.value=v.voiceURI;
+      opt.textContent=v.name+'（'+v.lang+'）';
+      voiceNameSelect.appendChild(opt);
+    });
+    voiceNameSelect.value=voices.some(function(v){return v.voiceURI===current;})?current:'';
+  }
+  function voiceProfileSettings(profile){
+    if(profile==='shota')return {pitch:1.42,rate:1.08};
+    if(profile==='mature')return {pitch:0.82,rate:1.0};
+    if(profile==='gentle')return {pitch:1.08,rate:0.88};
+    return {pitch:1.0,rate:1.12};
+  }
+  function speakTimerReminder(text,force){
+    if((!voiceReminderEnabled&&!force)||!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined')return;
+    var synth=window.speechSynthesis;
+    try{
+      // 关键修复：不检查 synth.speaking / synth.pending，也不设置启动超时取消。
+      // 这些状态在 Chrome 语音服务启动较慢时会挡掉下一条数字，尤其容易漏掉 4、2。
+      // Web Speech API 自带 FIFO 队列；每秒提前提交一条短数字，按 5、4、3、2、1 顺序播放。
+      synth.resume();
+      var utterance=new SpeechSynthesisUtterance(String(text));
+      var profile=voiceProfileSettings(voicePrefs.profile);
+      var voices=availableChineseVoices();
+      var chosen=voices.find(function(v){return voicePrefs.voiceURI&&v.voiceURI===voicePrefs.voiceURI;})||voices.find(function(v){return /^zh-CN$/i.test(v.lang||'');})||voices[0]||null;
+      utterance.lang=chosen&&chosen.lang?chosen.lang:'zh-CN';
+      if(chosen)utterance.voice=chosen;
+      utterance.rate=profile.rate;utterance.pitch=profile.pitch;utterance.volume=voicePrefs.volume;
+      utterance.onerror=function(event){appLog('WARN', '[死花语音] 播报失败：',event&&event.error||'unknown');};
+      synth.speak(utterance);
+    }catch(e){
+      appLog('WARN', '[死花语音] 播放失败',e);
+    }
+  }
+  function announceCountdown(diff){
+    if(!nextRefresh)return;
+    if(spokenTimerEnd!==nextRefresh){
+      spokenTimerEnd=nextRefresh;
+      spokenCountdowns={};
+      lastAnnounceDiff=diff+0.001;
+    }
+    // 用“跨过阈值”而不是 ceil(diff) 判定，兼容 117.3 秒等带小数的周期。
+    // 每条命令都在目标播报数字前约1秒提交：11→提示10秒，6→5，5→4，4→3，3→2，2→1。
+    var previous=lastAnnounceDiff==null?diff+0.001:lastAnnounceDiff;
+    var thresholds=[11,6,5,4,3,2];
+    thresholds.forEach(function(threshold){
+      if(previous>threshold&&diff<=threshold){
+        if(threshold===11&&!spokenCountdowns.lead10){
+          spokenCountdowns.lead10=true;
+          speakTimerReminder((voicePrefs.leadText.trim()||'死花倒计时')+'，10秒');
+        }else if(threshold<=6){
+          var spokenNumber=threshold-1;
+          if(!spokenCountdowns[spokenNumber]){
+            spokenCountdowns[spokenNumber]=true;
+            speakTimerReminder(String(spokenNumber));
+          }
+        }
+      }
+    });
+    lastAnnounceDiff=diff;
+  }
+  function adjustCurrentCountdown(delta){
+    if(!timer||!nextRefresh)return;
+    nextRefresh=Math.max(Date.now()+100,Math.round((nextRefresh+Number(delta)*1000)/100)*100);
+    tick();
+  }
+  currentTimerMinus.addEventListener('click',function(){adjustCurrentCountdown(-1);});
+  currentTimerPlus.addEventListener('click',function(){adjustCurrentCountdown(1);});
+  voiceReminderToggle.addEventListener('click',function(){
+    voiceReminderEnabled=!voiceReminderEnabled;
+    if(!voiceReminderEnabled&&'speechSynthesis' in window){speechRequestToken++;speechRequestPending=false;if(speechWatchdog){clearTimeout(speechWatchdog);speechWatchdog=null;}window.speechSynthesis.cancel();}
+    try{localStorage.setItem(VOICE_REMINDER_KEY,voiceReminderEnabled?'1':'0');}catch(e){}
+    updateCurrentTimerControls();
+    if(voiceReminderEnabled)speakTimerReminder('语音提醒已开启',true);
+  });
+  function openVoiceSettings(){
+    voiceLeadTextInput.value=voicePrefs.leadText;
+    voiceProfileSelect.value=voicePrefs.profile;
+    syncVoiceVolumeControl();
+    refreshVoiceOptions();
+    if(typeof voiceSettingsDialog.showModal==='function')voiceSettingsDialog.showModal();
+    else voiceSettingsDialog.setAttribute('open','open');
+  }
+  document.getElementById('voiceSettingsOpenBtn').addEventListener('click',openVoiceSettings);
+  document.getElementById('voiceSettingsCancelBtn').addEventListener('click',function(){
+    try{
+      var saved=JSON.parse(localStorage.getItem(VOICE_SETTINGS_KEY)||'null');
+      voicePrefs={leadText:saved&&typeof saved.leadText==='string'?saved.leadText:'死花倒计时',profile:saved&&['normal','shota','mature','gentle'].indexOf(saved.profile)>=0?saved.profile:'normal',voiceURI:saved&&typeof saved.voiceURI==='string'?saved.voiceURI:'',volume:saved&&Number.isFinite(Number(saved.volume))?Math.max(0,Math.min(1,Number(saved.volume))):1};
+    }catch(e){voicePrefs={leadText:'死花倒计时',profile:'normal',voiceURI:''};}
+    voiceSettingsDialog.close();
+  });
+  document.getElementById('voiceSettingsSaveBtn').addEventListener('click',function(){
+    voicePrefs={leadText:voiceLeadTextInput.value.trim()||'死花倒计时',profile:voiceProfileSelect.value,voiceURI:voiceNameSelect.value,volume:Math.max(0,Math.min(1,Number(voiceVolumeRange.value)/100))};
+    try{localStorage.setItem(VOICE_SETTINGS_KEY,JSON.stringify(voicePrefs));}catch(e){}
+    voiceSettingsDialog.close();
+  });
+  document.getElementById('voiceSettingsTestBtn').addEventListener('click',function(){
+    var profile=voiceProfileSelect.value,lead=voiceLeadTextInput.value.trim()||'死花倒计时',uri=voiceNameSelect.value;
+    voicePrefs={leadText:lead,profile:profile,voiceURI:uri,volume:Math.max(0,Math.min(1,Number(voiceVolumeRange.value)/100))};
+    speakTimerReminder(lead+'，语音试听',true);
+  });
+  if('speechSynthesis' in window){
+    refreshVoiceOptions();
+    window.speechSynthesis.onvoiceschanged=refreshVoiceOptions;
+  }
+  var expCardEndTime=null, expCardTimer=null;
+  var expCardCountdownEl=document.getElementById('expCardCountdown');
+  var expCardStatusEl=document.getElementById('expCardStatus');
+  function pad(n){return String(n).padStart(2,'0');}
+  function formatTime(d){return pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());}
+  function formatCountdown(sec, showHalfSeconds){
+    if(showHalfSeconds){
+      sec=Math.max(0,Math.ceil(sec*10)/10);
+      var mins=Math.floor(sec/60), secs=sec-mins*60;
+      var secText=secs<10?'0'+(secs%1?secs.toFixed(1):secs.toFixed(0)):(secs%1?secs.toFixed(1):secs.toFixed(0));
+      return pad(mins)+':'+secText;
+    }
+    sec=Math.max(0,Math.floor(sec));return pad(Math.floor(sec/60))+':'+pad(sec%60);
+  }
+  function updateCycleDisplay(){
+    if(!nextTimeEl) return;
+    var cycleText='每轮周期 '+formatCountdown(CYCLE,Math.abs(CYCLE-Math.round(CYCLE))>0.001);
+    if(nextRefresh) nextTimeEl.textContent=cycleText+' · 下一刷 '+formatTime(new Date(nextRefresh));
+    else nextTimeEl.textContent=cycleText+' · 等待开始';
+  }
+  function tick(){
+    if(!nextRefresh) return;
+    var now=Date.now();
+    var diff=(nextRefresh-now)/1000;
+    if(diff<=0){ do{ nextRefresh+=CYCLE*1000; diff=(nextRefresh-now)/1000; }while(diff<=0); }
+    announceCountdown(diff);
+    progressFill.style.width=Math.max(0,Math.min(100,(CYCLE-diff)/CYCLE*100))+'%';
+    // 小数周期的零头放在每轮倒计时最开始显示一次：例如 11.6 → 11 → 10。
+    // 后续仍按整秒显示，不做 0.1 秒动态刷新。
+    var cycleFraction=Math.round((CYCLE-Math.floor(CYCLE))*10)/10;
+    var showInitialFraction=cycleFraction>0&&diff>Math.floor(CYCLE)&&diff<=CYCLE+0.05;
+    var cdText=showInitialFraction?formatCountdown(diff,true):formatCountdown(Math.ceil(diff-0.02),false);
+    var ntText='每轮周期 '+formatCountdown(CYCLE,Math.abs(CYCLE-Math.round(CYCLE))>0.001)+' · 下一刷 '+formatTime(new Date(nextRefresh));
+    countdownEl.textContent=cdText;
+    nextTimeEl.textContent=ntText;
+    countdownEl.classList.remove('soon','due');
+    statusDot.classList.remove('running','warning','alert');
+    var alarm='';
+    if(diff<=5){ countdownEl.classList.add('due'); statusDot.classList.add('alert'); alarm='due'; }
+    else if(diff<=10){ countdownEl.classList.add('soon'); statusDot.classList.add('warning'); alarm='soon'; }
+    else statusDot.classList.add('running');
+  }
+  function startFromDate(d){
+    if(timer)clearInterval(timer);
+    if(timerKickTimeout){clearTimeout(timerKickTimeout);timerKickTimeout=null;}
+    nextRefresh=d;
+    tick();
+    // 先让周期的小数零头完整显示：117.3 → 117 → 116……
+    // 第一次刷新在 0.3 秒后发生，之后每隔整1秒刷新，避免直接跳过整数秒。
+    var fraction=Math.round((CYCLE-Math.floor(CYCLE))*10)/10;
+    timer=setInterval(tick,1000);
+    if(fraction>0){
+      timerKickTimeout=setTimeout(function(){
+        timerKickTimeout=null;
+        tick();
+        if(timer)clearInterval(timer);
+        timer=setInterval(tick,1000);
+      },Math.round(fraction*1000));
+    }
+    if(typeof updateTimerToggleState==='function') updateTimerToggleState();
+    updateCurrentTimerControls();
+  }
+  function tickExpCard(){
+    if(!expCardCountdownEl) return;
+    var left=expCardEndTime==null?1800:Math.max(0,(expCardEndTime-Date.now())/1000);
+    expCardCountdownEl.textContent=formatCountdown(left);
+    if(expCardEndTime==null){ expCardStatusEl.textContent='30 分钟倒计时，使用时点击开始'; }
+    else if(left<=0){ expCardStatusEl.textContent='经验卡时间已结束'; document.getElementById('expCardDot').className='status-dot alert'; }
+    else { expCardStatusEl.textContent='经验卡计时中'; document.getElementById('expCardDot').className='status-dot running'; }
+    if(typeof updateExpCardToggleState==='function') updateExpCardToggleState();
+  }
+  function updateExpCardToggleState(){
+    var left=expCardEndTime==null?0:(expCardEndTime-Date.now());
+    if(expCardEndTime!=null && left>0){
+      expCardToggleBtn.className='card-toggle running';
+      expCardToggleBtn.textContent='■ 重置经验卡';
+      expCardToggleBtn.title='经验卡计时中，点击重置为30:00';
+    }else if(expCardEndTime!=null){
+      expCardToggleBtn.className='card-toggle finished';
+      expCardToggleBtn.textContent='↻ 重新开始30分钟';
+      expCardToggleBtn.title='经验卡已结束，点击重新开始';
+    }else{
+      expCardToggleBtn.className='card-toggle idle';
+      expCardToggleBtn.textContent='▶ 开始30分钟';
+      expCardToggleBtn.title='开始30分钟经验卡倒计时';
+    }
+  }
+  expCardToggleBtn.addEventListener('click',function(){
+    if(expCardEndTime!=null && expCardEndTime>Date.now()) expCardEndTime=null;
+    else expCardEndTime=Date.now()+1800*1000;
+    tickExpCard();
+    updateExpCardToggleState();
+  });
+  // 经验卡使用独立时钟，不依赖死花倒计时的 tick。
+  expCardTimer=setInterval(tickExpCard,1000);
+  function updateTimerToggleState(){
+    if(timer && nextRefresh){
+      timerToggleBtn.className='timer-toggle running';
+      timerToggleBtn.textContent='■ 停止计时';
+      timerToggleBtn.title='死花倒计时正在运行，点击停止并重置';
+    }else{
+      timerToggleBtn.className='timer-toggle idle';
+      timerToggleBtn.textContent='▶ 开始计时';
+      timerToggleBtn.title='按当前周期开始死花倒计时';
+    }
+  }
+  timerToggleBtn.addEventListener('click',function(){
+    if(timer && nextRefresh){
+      if(timer) clearInterval(timer);
+      if(timerKickTimeout){clearTimeout(timerKickTimeout);timerKickTimeout=null;}
+      timer=null; nextRefresh=null;
+      if('speechSynthesis' in window){speechRequestToken++;speechRequestPending=false;if(speechWatchdog){clearTimeout(speechWatchdog);speechWatchdog=null;}window.speechSynthesis.cancel();}
+      countdownEl.textContent='--:--'; progressFill.style.width='0%';
+      updateCycleDisplay();
+      statusDot.classList.remove('running','warning','alert');
+    }else{
+      var seconds=readCycleSeconds();
+      if(seconds==null){ cycleInput.setCustomValidity('请输入有效的分:秒，例如 01:57 或 01:57.5（支持0.1秒精度）'); cycleInput.reportValidity(); return; }
+      applyCycleSeconds(seconds,false);
+      startFromDate(Date.now()+CYCLE*1000);
+    }
+    updateTimerToggleState();updateCurrentTimerControls();
+
+  });
+  updateTimerToggleState();updateCurrentTimerControls();
+  updateExpCardToggleState();
+  // 死花计时固定放在主界面；使用标题栏小按钮折叠，不再占用悬浮窗空间。
+  var timerPanel=document.querySelector('.time-panel');
+  var timerSectionToggle=document.getElementById('timerSectionToggle');
+  var timerSectionHidden=false;
+  var sectionVisibility={expCardHidden:false,expTableHidden:false,batTimerHidden:false};
+  try{
+    timerSectionHidden=localStorage.getItem('maple_timer_main_hidden_v1')==='1';
+    sectionVisibility.expCardHidden=localStorage.getItem('maple_exp_card_section_hidden_v1')==='1';
+    sectionVisibility.expTableHidden=localStorage.getItem('maple_exp_table_section_hidden_v1')==='1';
+  }catch(e){}
+  function setMainTimerVisibility(hidden){
+    timerSectionHidden=!!hidden;
+    document.getElementById('timerBody').classList.toggle('is-hidden',timerSectionHidden);
+    timerSectionToggle.textContent=timerSectionHidden?'显示':'隐藏';
+    timerSectionToggle.title=timerSectionHidden?'显示死花计时区域':'隐藏死花计时区域';
+    timerSectionToggle.setAttribute('aria-expanded',timerSectionHidden?'false':'true');
+    try{localStorage.setItem('maple_timer_main_hidden_v1',timerSectionHidden?'1':'0');}catch(e){}
+  }
+  timerSectionToggle.addEventListener('click',function(){setMainTimerVisibility(!timerSectionHidden);});
+  setMainTimerVisibility(timerSectionHidden);
+  var expCardSectionToggle=document.getElementById('expCardSectionToggle');
+  var expTableSectionToggle=document.getElementById('expTableSectionToggle');
+  function setSectionHidden(section,hidden){
+    sectionVisibility[section]=!!hidden;
+    var isCard=section==='expCardHidden';
+    var body=document.getElementById(isCard?'expCardBody':'expTableBodySection');
+    var button=document.getElementById(isCard?'expCardSectionToggle':'expTableSectionToggle');
+    if(body)body.classList.toggle('is-hidden',!!hidden);
+    if(button){button.textContent=hidden?'显示':'隐藏';button.setAttribute('aria-expanded',hidden?'false':'true');button.title=(hidden?'显示':'隐藏')+(isCard?'1.5倍经验卡':'经验表');}
+    try{localStorage.setItem(isCard?'maple_exp_card_section_hidden_v1':'maple_exp_table_section_hidden_v1',hidden?'1':'0');}catch(e){}
+  }
+  if(expCardSectionToggle)expCardSectionToggle.addEventListener('click',function(){setSectionHidden('expCardHidden',!sectionVisibility.expCardHidden);});
+  if(expTableSectionToggle)expTableSectionToggle.addEventListener('click',function(){setSectionHidden('expTableHidden',!sectionVisibility.expTableHidden);});
+  setSectionHidden('expCardHidden',sectionVisibility.expCardHidden);
+  setSectionHidden('expTableHidden',sectionVisibility.expTableHidden);
+  updateCycleDisplay();
+  /* ================= 全自动 OCR 识别 ================= */
+  var captureBtn=document.getElementById('captureToggle');
+  var lvInput=document.getElementById('lvInput');
+  var expValInput=document.getElementById('expValInput');
+  var expPctInput=document.getElementById('expPctInput');
+  var calcText=document.getElementById('calcText');
+  var speedToggleBtn=document.getElementById('speedToggle');
+  var mediaStream=null;
+  var videoEl=document.createElement('video');
+  videoEl.style.display='none';
+  document.body.appendChild(videoEl);
+  /* 相对画面坐标(0~1)：等级底框位于画面底部左下角；保留宽 ROI 供橙色块定位。 */
+  var AREA_LV  = { x:0.000, y:0.890, w:0.120, h:0.105 };
+  // 仅裁剪右侧 EXP 数字与百分比，不再依赖整条状态栏 OCR。
+  var AREA_EXP_STATUS = { x:0.550, y:0.938, w:0.220, h:0.062 };
+  /* 整条区域：LV. → 巫师/HP/MP → EXP，一次读全，全部打印到 Console */
+  var AREA_ALL = { x:0.000, y:0.880, w:0.920, h:0.120 };
+  /*
+   * 职业文字专用 ROI：根据用户提供的 1970x82 状态栏截图定位。
+   * LV 数字右侧第一行是职业“巫师（冰，雷）”，第二行是角色名，故只截取第一行，
+   * 避免角色名、HP/MP 标签和下方内容干扰中文 OCR。
+   * 对应 2736x1600 捕获画面中的约 x=287..548、y=1510..1570。
+   */
+  // 按状态栏截图中的职业文字实际位置修正：约 x=287..548、y=1510..1570（2736x1600）。
+  // 旧 ROI 向左偏移，且高度只有48px，日志因此只读到“U/下”。
+  var AREA_JOB = { x:0.055, y:0.875, w:0.34, h:0.115 };
+  /* 等级数字不再使用过窄的固定坐标。先截取左下角 LV 区域，再按橙色等级底框自动定位。 */
+  /* LV 多帧投票：记录最近若干帧的合法等级，取出现次数最多的 */
+  var LV_VOTE_FRAMES = 6;
+  var lvVotes = [];
+  var lvCurrent = null;
+  // 等级只在首次捕获及经验值出现升级信号时识别；升级事件最多重试3帧。
+  var lastLevelExpForTrigger=null, levelRecheckRemaining=0, levelOcrAttempted=false, levelCheckReason='首次识别', levelThresholdTriggeredForLevel=null, lastDropTriggerExp=null;
+  // 职业每次捕获只识别一次；识别成功或用户手动选择后立即锁定。
+  var jobOcrAttempted=false, jobLocked=false, jobSource='未识别';
+  var ocrWorker=null, jobOcrWorker=null, ocrRunning=false, ocrLoopTimer=null;
+  // 目标采样周期：每2秒启动一轮EXP识别；将预处理放大倍率由3倍降至2倍以减少像素处理量。若OCR本身超过2秒，浏览器端无法强行缩短单次识别耗时，完成后立即进入下一轮。
+  var OCR_INTERVAL_MS=2000, ocrFrameSequence=0;
+  var expState={ lv:null, expVal:null, expPct:null, baseLv:null, baseExp:null, basePct:null, baseCumulativeExp:null, baseTime:null, speedTestActive:false, speedTestEndTime:null, speedTestSnapshot:null };
+  // 每次测速最多保留120帧诊断样本；控制台日志开关不控制OCR诊断采样，导出时只包含有限样本，避免文件膨胀。
+  var MAX_DIAGNOSTIC_SAMPLES=120;
+  var MAX_DETAILED_HISTORY_SESSIONS=3;
+  var speedDiagnosticSamples=[];
+  // 无论是否正在测速，都保留最近300帧识别诊断，便于导出日志定位 OCR 问题。
+  var OCR_LOG_LIMIT=300;
+  var ocrDiagnosticLog=[];
+  var lastJobRecognitionDetail=null;
+  var lastLvRecognitionDetail=null;
+  var lastExpParseDetail=null;
+  var currentOcrDiagnostic=null;
+  function recordOcrFrameDiagnostic(frame){
+    currentOcrDiagnostic=null;
+    frame=frame||{};
+    frame.t=frame.t||Date.now();
+    frame.status=frame.status||'待判定';
+    ocrDiagnosticLog.push(frame);
+    if(ocrDiagnosticLog.length>OCR_LOG_LIMIT) ocrDiagnosticLog.shift();
+    if(!expState.speedTestActive) return;
+    speedDiagnosticSamples.push(frame);
+    if(speedDiagnosticSamples.length>MAX_DIAGNOSTIC_SAMPLES) speedDiagnosticSamples.shift();
+    currentOcrDiagnostic=frame;
+  }
+  var HISTORY_STORAGE_KEY='maplestory_exp_test_history_v1';
+  var speedHistory=loadSpeedHistory();
+  var LIFETIME_EXP_STORAGE_KEY='maplestory_lifetime_earned_exp_v1';
+  function loadLifetimeEarnedExp(){
+    try{
+      var saved=localStorage.getItem(LIFETIME_EXP_STORAGE_KEY);
+      if(saved!==null&&Number.isFinite(Number(saved))&&Number(saved)>=0)return Number(saved);
+      var migrated=speedHistory.reduce(function(sum,item){return sum+Math.max(0,Number(item.gainedExp)||0);},0);
+      localStorage.setItem(LIFETIME_EXP_STORAGE_KEY,String(migrated));
+      return migrated;
+    }catch(e){
+      return speedHistory.reduce(function(sum,item){return sum+Math.max(0,Number(item.gainedExp)||0);},0);
+    }
+  }
+  var lifetimeEarnedExp=loadLifetimeEarnedExp();
+  function saveLifetimeEarnedExp(){
+    try{localStorage.setItem(LIFETIME_EXP_STORAGE_KEY,String(Math.max(0,lifetimeEarnedExp)));}catch(e){appLog('WARN', '[累计经验] 保存失败',e);}
+  }
+  function loadSpeedHistory(){
+    try{
+      var value=JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEY)||'[]');
+      return Array.isArray(value)?value.filter(function(item){return item&&Number.isFinite(Number(item.durationSec))&&Number(item.durationSec)>0&&Number.isFinite(Number(item.gainedExp));}):[];
+    }catch(e){ appLog('WARN', '[历史记录] 无法读取本地存储',e); return []; }
+  }
+  function saveSpeedHistory(){
+    // 历史摘要永久保留；存储空间紧张时，只删减逐帧 OCR 诊断明细，不删任何一次测速记录。
+    var payload;
+    try{ payload=JSON.parse(JSON.stringify(speedHistory)); }
+    catch(copyError){ appLog('ERROR','[历史记录] 序列化失败',copyError); return false; }
+    try{
+      localStorage.setItem(HISTORY_STORAGE_KEY,JSON.stringify(payload));
+      return true;
+    }catch(firstError){
+      appLog('WARN','[历史记录] 完整诊断数据超出本地存储容量，开始仅保留历史摘要',firstError);
+    }
+    // 先从最早记录开始移除诊断帧，历史记录本身（等级、起止经验、耗时、获得经验、效率）完整保留。
+    for(var i=0;i<payload.length;i++){
+      if(Array.isArray(payload[i].diagnosticSamples)) payload[i].diagnosticSamples=[];
+      payload[i].diagnosticsTrimmed=true;
+      try{
+        localStorage.setItem(HISTORY_STORAGE_KEY,JSON.stringify(payload));
+        // 同步内存中的诊断状态，避免下一次保存又把已裁剪的大日志写回去。
+        speedHistory.forEach(function(item){
+          var saved=payload.find(function(x){return String(x.id)===String(item.id);});
+          if(saved&&saved.diagnosticsTrimmed){item.diagnosticSamples=[];item.diagnosticsTrimmed=true;}
+        });
+        return true;
+      }catch(retryError){ /* 继续尝试裁剪下一条诊断明细 */ }
+    }
+    // 最后再尝试只写历史摘要，确保即使日志数据异常也不丢测速记录。
+    try{
+      payload.forEach(function(item){item.diagnosticSamples=[];item.diagnosticsTrimmed=true;});
+      localStorage.setItem(HISTORY_STORAGE_KEY,JSON.stringify(payload));
+      speedHistory.forEach(function(item){item.diagnosticSamples=[];item.diagnosticsTrimmed=true;});
+      return true;
+    }catch(finalError){
+      appLog('ERROR','[历史记录] 保存失败：浏览器本地存储不可用或空间已满',finalError);
+      if(typeof showInlineNotice==='function') showInlineNotice('历史记录未能写入浏览器本地存储。请先导出历史记录，并检查浏览器存储空间；本次记录暂时只保留在当前页面内。','error');
+      return false;
+    }
+  }
+  function formatDuration(seconds){
+    seconds=Math.max(0,Math.floor(Number(seconds)||0));
+    var h=Math.floor(seconds/3600),m=Math.floor((seconds%3600)/60),s=seconds%60;
+    if(h>0)return h+'小时'+m+'分钟';
+    if(m>0)return m+'分'+s+'秒';
+    return s+'秒';
+  }
+  function fmtValue(v){return v==null||v===''?'--':String(v);}
+  // 经验效率统一显示：达到 1 万后改用万/h，单位紧贴数字右侧。
+  function formatRate(value){var n=Math.max(0,Number(value)||0);return n>=10000?(n/10000).toFixed(1)+'万/h':Math.round(n).toLocaleString()+'/h';}
+  function percentForLevel(lv,exp){var total=CMS079_LEVEL_EXP[Number(lv)];return total&&Number.isFinite(Number(exp))?Math.max(0,Math.min(100,Number(exp)/total*100)):null;}
+  function calcHistoryMetrics(startLv,startExp,endLv,endExp,durationSec){
+    var startCum=cumulativeExpForLevel(startLv,startExp), endCum=cumulativeExpForLevel(endLv,endExp);
+    var gained=(startCum==null||endCum==null)?null:endCum-startCum;
+    var rate=(gained!=null&&durationSec>0)?gained/durationSec*3600:0;
+    var need=CMS079_LEVEL_EXP[Number(endLv)];
+    var remain=(need!=null&&endExp!=null)?Math.max(0,Number(need)-Number(endExp)):null;
+    var eta=(rate>0&&remain!=null)?remain/(rate/3600):null;
+    return {startCumulativeExp:startCum,endCumulativeExp:endCum,gainedExp:gained,expPerHour:rate,remainingExp:remain,etaSeconds:eta};
+  }
+  function applyHistoryEdit(item){
+    var m=calcHistoryMetrics(item.startLv,item.startExp,item.endLv,item.endExp,Number(item.durationSec)||0);
+    if(m.gainedExp==null||m.gainedExp<0){alert('调整后的等级/经验无法按 CMS079 经验表计算，或结束经验早于开始经验。请检查输入。');return false;}
+    item.gainedExp=m.gainedExp;item.expPerHour=m.expPerHour;item.startCumulativeExp=m.startCumulativeExp;item.endCumulativeExp=m.endCumulativeExp;
+    item.remainingExp=m.remainingExp;item.etaSeconds=m.etaSeconds;item.editedAt=Date.now();
+    return true;
+  }
+  function promptHistoryEdit(item){
+    var before={startLv:item.startLv,startExp:item.startExp,startPct:item.startPct,endLv:item.endLv,endExp:item.endExp,endPct:item.endPct,gainedExp:item.gainedExp,expPerHour:item.expPerHour};
+    var v=prompt('修改测速开始等级（原值 '+fmtValue(item.startLv)+'）',String(item.startLv??''));if(v===null)return;
+    var sl=Number(v); if(!Number.isInteger(sl)||sl<1||sl>120){alert('开始等级必须是 1-120 的整数。');return;}
+    v=prompt('修改测速开始经验（原值 '+fmtValue(item.startExp)+'）',String(item.startExp??''));if(v===null)return;
+    var se=Number(v);if(!Number.isFinite(se)||se<0){alert('开始经验必须是非负数字。');return;}
+    v=prompt('修改测速结束等级（原值 '+fmtValue(item.endLv)+'）',String(item.endLv??''));if(v===null)return;
+    var el=Number(v);if(!Number.isInteger(el)||el<1||el>120){alert('结束等级必须是 1-120 的整数。');return;}
+    v=prompt('修改测速结束经验（原值 '+fmtValue(item.endExp)+'）',String(item.endExp??''));if(v===null)return;
+    var ee=Number(v);if(!Number.isFinite(ee)||ee<0){alert('结束经验必须是非负数字。');return;}
+    item.revisionBefore=item.revisionBefore||before;
+    item.startLv=sl;item.startExp=se;item.endLv=el;item.endExp=ee;item.startPct=percentForLevel(sl,se);item.endPct=percentForLevel(el,ee);
+    item.startCorrectionStatus='历史人工编辑';item.endCorrectionStatus='历史人工编辑';
+    if(!applyHistoryEdit(item)){item.startLv=before.startLv;item.startExp=before.startExp;item.endLv=before.endLv;item.endExp=before.endExp;item.gainedExp=before.gainedExp;item.expPerHour=before.expPerHour;return;}
+    if(saveSpeedHistory()){
+      lifetimeEarnedExp=Math.max(0,lifetimeEarnedExp+(Number(item.gainedExp)||0)-(Number(before.gainedExp)||0));
+      saveLifetimeEarnedExp();
+    }
+    renderSpeedHistory();
+  }
+  function renderSpeedHistory(){
+    var mount=document.getElementById('historyMount'); if(!mount)return;
+    var countEl=document.getElementById('historyCount'); if(countEl)countEl.textContent=String(speedHistory.length);
+    var totalExp=speedHistory.reduce(function(sum,item){return sum+Number(item.gainedExp||0);},0);
+    var totalSec=speedHistory.reduce(function(sum,item){return sum+Number(item.durationSec||0);},0);
+    var avgRate=totalSec>0?totalExp/totalSec*3600:0;
+    var sorted=speedHistory.slice().sort(function(a,b){return Number(a.endTime||0)-Number(b.endTime||0);});
+    var recent=sorted.slice(-12), rates=recent.map(function(x){return Number(x.expPerHour)||0;});
+    var bestRate=sorted.length?Math.max.apply(null,sorted.map(function(x){return Number(x.expPerHour)||0;})):0;
+    var latestRate=rates.length?rates[rates.length-1]:0;
+    var chart='';
+    if(rates.length>=2){
+      var min=Math.min.apply(null,rates),max=Math.max.apply(null,rates),span=Math.max(1,max-min);
+      var pts=rates.map(function(v,i){return (24+i*(552/Math.max(1,rates.length-1)))+','+(112-((v-min)/span)*82);}).join(' ');
+      var area='24,112 '+pts+' 576,112';
+      chart='<svg class="history-chart" viewBox="0 0 600 150" role="img" aria-label="最近测速效率变化曲线">'+
+              '<defs><linearGradient id="historyArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#56b8ef" stop-opacity=".28"/><stop offset="1" stop-color="#56b8ef" stop-opacity=".02"/></linearGradient></defs>'+
+              '<line x1="24" y1="30" x2="576" y2="30" stroke="#e4edf5"/><line x1="24" y1="70" x2="576" y2="70" stroke="#e4edf5"/><line x1="24" y1="112" x2="576" y2="112" stroke="#e4edf5"/>'+
+              '<polygon points="'+area+'" fill="url(#historyArea)"/><polyline points="'+pts+'" fill="none" stroke="#368bd2" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>'+
+              rates.map(function(v,i){var x=24+i*(552/Math.max(1,rates.length-1)),y=112-((v-min)/span)*82;return '<circle cx="'+x+'" cy="'+y+'" r="4" fill="#fff" stroke="#368bd2" stroke-width="2"><title>第'+(sorted.length-rates.length+i+1)+'次：'+Math.round(v).toLocaleString()+' /h</title></circle>';}).join('')+
+              '<text x="24" y="139" fill="#8296aa" font-size="10">较早</text><text x="576" y="139" text-anchor="end" fill="#8296aa" font-size="10">最近</text></svg>';
+    }else if(rates.length===1){chart='<div class="history-chart-empty">目前只有 1 次测速，再完成一次即可生成效率变化曲线。</div>';}
+    else{chart='<div class="history-chart-empty">完成测速后，这里会自动绘制最近 12 次的效率变化曲线。</div>';}
+    var html='<section class="history-panel">';
+    html+='<div class="history-head"><div><div class="history-title">测速历史分析</div><div class="history-caption">每次结束测速后自动归档 · 长期保留，不自动删除</div></div><div class="history-actions"><button type="button" id="exportAllHistoryBtn">导出日志文本</button><button type="button" id="clearHistoryBtn">清空全部记录</button></div></div>';
+    html+='<div class="history-kpis">'+
+            '<div class="history-kpi lifetime"><span>账号累计获得经验</span><strong>'+Math.round(lifetimeEarnedExp).toLocaleString()+'</strong><small>EXP · 清空历史时同步清零</small></div>'+
+            '<div class="history-kpi main"><span>累计平均效率</span><strong>'+formatRate(avgRate)+'</strong></div>'+
+            '<div class="history-kpi"><span>最近一次</span><strong>'+formatRate(latestRate)+'</strong></div>'+
+            '<div class="history-kpi"><span>历史最高</span><strong>'+formatRate(bestRate)+'</strong></div>'+
+            '<div class="history-kpi"><span>累计测速</span><strong>'+speedHistory.length+'</strong><small>次 · '+formatDuration(totalSec)+'</small></div></div>';
+    html+='<div class="history-chart-wrap"><div class="history-chart-head"><strong>效率变化趋势</strong><span>最近 '+rates.length+' 次 · 单位 万/h（不足1万时为/h）</span></div>'+chart;
+    if(rates.length>=2)html+='<div class="history-chart-range"><span>最低 '+Math.round(Math.min.apply(null,rates)).toLocaleString()+'</span><span>最高 '+Math.round(Math.max.apply(null,rates)).toLocaleString()+'</span></div>';
+    html+='</div>';
+    if(sorted.length){
+      html+='<div class="history-record-head"><strong>全部测速记录</strong><span>按时间倒序 · 共 '+sorted.length+' 条</span></div><div class="history-list">';
+      var newestFirst=sorted.slice().reverse();
+      newestFirst.forEach(function(item,index){
+        var rate=Math.round(Number(item.expPerHour)||0),prev=newestFirst[index+1],diff=prev?rate-Math.round(Number(prev.expPerHour)||0):0;
+        var trend=prev?'<em class="history-delta '+(diff>=0?'up':'down')+'">'+(diff>=0?'↑ +':'↓ ')+Math.abs(diff).toLocaleString()+'</em>':'';
+        var sequenceNo=sorted.length-index;
+        var orderTag=index===0?'<span class="history-order-tag latest">最新 · 第 '+sequenceNo+' 次</span>':
+                (index===newestFirst.length-1?'<span class="history-order-tag oldest">最早 · 第 1 次</span>':'<span class="history-order-tag">第 '+sequenceNo+' 次</span>');
+        var itemClass='history-item'+(index===0?' is-latest':'')+(index===newestFirst.length-1?' is-oldest':'');
+        var startRawExp=Number.isFinite(Number(item.startExp))?Math.round(Number(item.startExp)).toLocaleString():'--';
+        var endRawExp=Number.isFinite(Number(item.endExp))?Math.round(Number(item.endExp)).toLocaleString():'--';
+        var startPct=Number.isFinite(Number(item.startPct))?Number(item.startPct).toFixed(2)+'%':'--';
+        var endPct=Number.isFinite(Number(item.endPct))?Number(item.endPct).toFixed(2)+'%':'--';
+        html+='<article class="'+itemClass+'"><div class="history-item-top"><div class="history-item-heading">'+orderTag+'<strong>'+escapeHtml(item.startText||'测速记录')+'</strong></div><span>'+formatDuration(item.durationSec)+'</span></div>'+
+                '<div class="history-item-main"><div><b>'+formatRate(rate)+'</b></div>'+trend+'</div>'+
+                '<div class="history-item-foot"><span>Lv.'+(item.startLv==null?'--':item.startLv)+' → Lv.'+(item.endLv==null?'--':item.endLv)+'</span><span>'+formatDuration(item.durationSec)+'</span></div>'+
+                '<div class="history-earned"><span>本次获得经验</span><strong>+'+Math.round(item.gainedExp).toLocaleString()+' EXP</strong></div>'+
+                '<div class="history-raw-values"><div><span>起点（当前）</span><strong>Lv.'+fmtValue(item.startLv)+' / EXP '+startRawExp+'</strong><small>'+startPct+'</small></div><div><span>终点（当前）</span><strong>Lv.'+fmtValue(item.endLv)+' / EXP '+endRawExp+'</strong><small>'+endPct+'</small></div></div>'+(item.endAdjustmentAudit?'<div class="history-summary">结束人工确认：'+escapeHtml(item.endAdjustmentAudit.source||'已确认')+' · OCR EXP '+fmtValue(item.endAdjustmentAudit.ocrOriginal&&item.endAdjustmentAudit.ocrOriginal.exp)+' → 确认 EXP '+fmtValue(item.endAdjustmentAudit.confirmed&&item.endAdjustmentAudit.confirmed.exp)+' · '+(item.endAdjustmentAudit.manuallyAdjusted?'已修改':'确认未修改')+'</div>':'')+(item.revisionBefore?'<div class="history-summary">已调整：原始效率 '+formatRate(item.revisionBefore.expPerHour)+' → 当前 '+formatRate(rate)+'</div>':'')+'<div class="history-actions" style="justify-content:flex-end;margin-top:9px"><button type="button" class="edit-history-btn" data-history-id="'+escapeHtml(item.id||'')+'">调整起止数据</button><button type="button" class="export-one-history-btn" data-history-id="'+escapeHtml(item.id||'')+'">导出本次诊断文本</button><button type="button" class="delete-history-btn" data-history-id="'+escapeHtml(item.id||'')+'">删除本条</button></div></article>';
+      });
+      html+='</div>';
+    }else html+='<div class="history-empty">还没有测速记录。完成一次测速后，效率指标和趋势曲线会自动出现在这里。</div>';
+    html+='</section>'; mount.innerHTML=html;
+    var clearBtn=document.getElementById('clearHistoryBtn');
+    if(clearBtn)clearBtn.onclick=function(){if(!confirm('确定清空全部测速历史记录及账号累计经验吗？此操作无法撤销。'))return;speedHistory=[];lifetimeEarnedExp=0;saveSpeedHistory();saveLifetimeEarnedExp();renderSpeedHistory();};
+    var exportAllBtn=document.getElementById('exportAllHistoryBtn');
+    if(exportAllBtn)exportAllBtn.onclick=function(){downloadSpeedHistoryText(speedHistory,'冒险岛测速历史-日志文本');};
+    mount.querySelectorAll('.edit-history-btn').forEach(function(btn){btn.onclick=function(){var item=speedHistory.find(function(x){return String(x.id)===btn.getAttribute('data-history-id');});if(item)promptHistoryEdit(item);};});
+    mount.querySelectorAll('.export-one-history-btn').forEach(function(btn){
+      btn.onclick=function(){var item=speedHistory.find(function(x){return String(x.id)===btn.getAttribute('data-history-id');});if(item)downloadSpeedHistoryText([item],'冒险岛测速诊断-'+(item.startText||item.id));};
+    });
+    mount.querySelectorAll('.delete-history-btn').forEach(function(btn){
+      btn.onclick=function(){
+        var id=btn.getAttribute('data-history-id');
+        var index=speedHistory.findIndex(function(x){return String(x.id)===id;});
+        if(index<0)return;
+        var item=speedHistory[index];
+        if(!confirm('确定删除这条测速记录吗？\n本次获得的 '+Math.round(Number(item.gainedExp)||0).toLocaleString()+' EXP 也会从账号累计经验中扣除。此操作无法撤销。'))return;
+        var removed=speedHistory.splice(index,1)[0];
+        if(saveSpeedHistory()){
+          lifetimeEarnedExp=speedHistory.reduce(function(sum,x){return sum+Math.max(0,Number(x.gainedExp)||0);},0);
+          saveLifetimeEarnedExp();
+          renderSpeedHistory();
+        }else{
+          speedHistory.splice(index,0,removed);
+          alert('删除失败：浏览器本地存储写入失败，记录已恢复。');
+        }
+      };
+    });
+  }
+  function downloadSpeedHistoryText(items, filePrefix){
+    if(!items || !items.length){showInlineNotice('没有可导出的测速记录。','error');return;}
+    var lines=['冒险岛经验效率助手 - 测速诊断报告','导出时间：'+new Date().toLocaleString(),'记录数量：'+items.length,''];
+    items.slice().sort(function(a,b){return Number(a.startTime||0)-Number(b.startTime||0);}).forEach(function(item,index){
+      var samples=Array.isArray(item.diagnosticSamples)?item.diagnosticSamples:[];
+      lines.push('========== 第 '+(index+1)+' 次测速 ==========');
+      lines.push('记录ID：'+(item.id||''));
+      lines.push('开始时间：'+new Date(Number(item.startTime||0)).toLocaleString());
+      lines.push('结束时间：'+new Date(Number(item.endTime||0)).toLocaleString());
+      lines.push('测速时长：'+formatDuration(item.durationSec));
+      lines.push('开始时间：'+new Date(Number(item.startTime||0)).toLocaleString()+'；结束时间：'+new Date(Number(item.endTime||0)).toLocaleString());
+      lines.push('开始数据（当前采用）：Lv.'+fmtValue(item.startLv)+' / EXP '+fmtValue(item.startExp)+' / '+(item.startPct==null?'--':Number(item.startPct).toFixed(2)+'%'));
+      lines.push('结束数据（当前采用）：Lv.'+fmtValue(item.endLv)+' / EXP '+fmtValue(item.endExp)+' / '+(item.endPct==null?'--':Number(item.endPct).toFixed(2)+'%'));
+      lines.push('开始数据来源：'+(item.startCorrectionStatus||'OCR直接采用/旧版记录')+'；结束数据来源：'+(item.endCorrectionStatus||'OCR直接采用/旧版记录'));
+      lines.push('开始是否人工修正：'+(item.startManuallyAdjusted?'是':'否')+'；结束是否人工修正：'+(item.endManuallyAdjusted?'是':'否'));
+      if(item.endAdjustmentAudit){
+        var audit=item.endAdjustmentAudit;
+        lines.push('结束人工调整独立记录：'+JSON.stringify({time:audit.time,stage:audit.stage,source:audit.source,manuallyAdjusted:audit.manuallyAdjusted,ocrOriginal:audit.ocrOriginal,confirmed:audit.confirmed,changed:audit.changed}));
+      }
+      if(item.startOcrOriginal) lines.push('开始OCR原始值：'+JSON.stringify(item.startOcrOriginal));
+      if(item.endOcrOriginal) lines.push('结束OCR原始值：'+JSON.stringify(item.endOcrOriginal));
+      if(item.revisionBefore){var b=item.revisionBefore;lines.push('历史再次调整前：开始 Lv.'+fmtValue(b.startLv)+' / EXP '+fmtValue(b.startExp)+'；结束 Lv.'+fmtValue(b.endLv)+' / EXP '+fmtValue(b.endExp)+'；获得经验 '+fmtValue(b.gainedExp)+'；效率 '+formatRate(b.expPerHour));}
+      lines.push('获得经验：'+Math.round(Number(item.gainedExp)||0));
+      lines.push('经验效率：'+formatRate(item.expPerHour));
+      lines.push('距离升级经验：'+fmtValue(item.remainingExp)+'；预计升级秒数：'+fmtValue(item.etaSeconds));
+      lines.push('OCR诊断样本数：'+samples.length);
+      lines.push('说明：每条记录对应一次 OCR 轮询；原始文本、等级候选/投票、EXP/百分比解析、经验表反算及业务采纳结果分开保存。');
+      samples.forEach(function(x,si){
+        lines.push('--- OCR帧 '+(si+1)+' | '+new Date(Number(x.t)).toLocaleString()+' ---');
+        lines.push('处理状态：'+(x.status||'')+'；判定说明：'+(x.reason||''));
+        if(x.diagnosticsTrimmed) lines.push('提示：该历史记录的逐帧诊断已按存储策略清理，仅保留测速汇总。');
+        lines.push('画面尺寸：'+(x.videoWidth||'')+'x'+(x.videoHeight||'')+'；LV区域：'+(x.lvRegion||''));
+        lines.push('等级原始OCR：'+(x.lvRawText==null?'':JSON.stringify(x.lvRawText))+'；单帧候选：'+(x.lvRawCandidate??'')+'；多帧投票：'+(x.lvVotesText||'')+'；最终输出等级：'+(x.lvFinal??'')+'；业务有效等级：'+(x.lv??''));
+        lines.push('等级OCR尝试：'+(x.lvAttempts||''));
+        lines.push('等级候选框：'+(x.lvCandidatesText||'')+'；最终选中框：'+(x.lvChosenText||'')+'；等级识别失败原因：'+(x.lvFailure||''));
+        lines.push('EXP原始整条OCR：'+(x.allRawText==null?'':JSON.stringify(x.allRawText)));
+        lines.push('EXP状态栏最佳原始OCR：'+(x.expBestText==null?'':JSON.stringify(x.expBestText)));
+        lines.push('EXP解析片段：'+(x.expTail==null?'':JSON.stringify(x.expTail))+'；EXP匹配：'+(x.expRawMatch||'')+'；百分比匹配：'+(x.pctRawMatch||''));
+        lines.push('EXP候选汇总：'+(x.expCandidateSummary||''));
+        lines.push('EXP/百分比解析异常：'+(x.expParseFailure||''));
+        lines.push('OCR解析值：EXP='+(x.expVal??'')+'；百分比='+(x.expPct==null?'':x.expPct)+'%');
+        if(x.expRecognition) lines.push('EXP多阈值/PSM识别明细：'+x.expRecognition);
+        lines.push('累计经验：'+(x.cumulativeExp??'')+'；增量：'+(x.delta==null?'':Math.round(x.delta)));
+        if(x.error) lines.push('异常：'+x.error);
+      });
+      lines.push('');
+    });
+    var blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/plain;charset=utf-8'});
+    var url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download=(filePrefix||'测速诊断报告').replace(/[\\/:*?"<>|]/g,'_')+'.txt';
+    document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url);},1000);
+  }
+
+  function addSpeedHistory(snapshot){
+    if(!snapshot) return;
+    var durationSec=Math.max(0,(snapshot.endTime-snapshot.baseTime)/1000);
+    var gainedExp=Number(snapshot.gainedExp);
+    if(!(durationSec>0)||!Number.isFinite(gainedExp)||gainedExp<0) return;
+    var historyRate=gainedExp/durationSec*3600;
+    var levelNeed=CMS079_LEVEL_EXP[Number(snapshot.lv)];
+    var remainingExp=(levelNeed!=null&&snapshot.expVal!=null)?Math.max(0,Number(levelNeed)-Number(snapshot.expVal)):null;
+    var etaSeconds=(historyRate>0&&remainingExp!=null)?remainingExp/(historyRate/3600):null;
+    speedHistory.push({
+      id:String(snapshot.endTime),startTime:snapshot.baseTime,endTime:snapshot.endTime,
+      startText:new Date(snapshot.baseTime).toLocaleString(),
+      startLv:snapshot.baseLv,endLv:snapshot.lv,durationSec:durationSec,
+      startExp:snapshot.baseExp,startPct:snapshot.basePct,
+      endExp:snapshot.expVal,endPct:snapshot.expPct,
+      startOcrOriginal:snapshot.startOcrOriginal||null,endOcrOriginal:snapshot.endOcrOriginal||null,
+      startCorrectionStatus:snapshot.startCorrectionStatus||'OCR',endCorrectionStatus:snapshot.endCorrectionStatus||'OCR',
+      startManuallyAdjusted:!!snapshot.startManuallyAdjusted,endManuallyAdjusted:!!snapshot.endManuallyAdjusted,
+      endAdjustmentAudit:snapshot.endAdjustmentAudit||null,adjustmentAuditTrail:snapshot.endAdjustmentAudit?[snapshot.endAdjustmentAudit]:[],
+      startCumulativeExp:snapshot.baseCumulativeExp,endCumulativeExp:cumulativeExpForLevel(snapshot.lv,snapshot.expVal),
+      gainedExp:gainedExp,expPerHour:historyRate,remainingExp:remainingExp,etaSeconds:etaSeconds,
+      diagnosticSamples:Array.isArray(snapshot.diagnosticSamples)?snapshot.diagnosticSamples.slice():[]
+    });
+    // 不按数量自动删除测速历史；只有用户手动点击“清空全部记录”才会清除。
+    // 历史成绩长期保留；逐帧诊断日志可按需裁剪，不能影响历史摘要。
+    var detailedItems=speedHistory.filter(function(x){return Array.isArray(x.diagnosticSamples)&&x.diagnosticSamples.length>0;});
+    if(detailedItems.length>MAX_DETAILED_HISTORY_SESSIONS){
+      detailedItems.slice(0,detailedItems.length-MAX_DETAILED_HISTORY_SESSIONS).forEach(function(x){x.diagnosticSamples=[];x.diagnosticsTrimmed=true;});
+    }
+    if(saveSpeedHistory()){
+      lifetimeEarnedExp+=gainedExp;
+      saveLifetimeEarnedExp();
+    }
+    renderSpeedHistory();
+  }
+
+
+  // CMS079 经验表：各等级升到下一级所需经验（来源：冒险岛079小册子公开表）。
+  var CMS079_LEVEL_EXP = {1:15,2:34,3:57,4:92,5:135,6:372,7:560,8:840,9:1242,10:1716,11:2360,12:3216,13:4200,14:5460,15:7050,16:8840,17:11040,18:13716,19:16680,20:20216,21:24402,22:28980,23:34320,24:40512,25:47216,26:54900,27:63666,28:73080,29:83720,30:95700,31:108480,32:122760,33:138666,34:155540,35:174216,36:194832,37:216600,38:240500,39:266682,40:294216,41:324240,42:356916,43:391160,44:428280,45:468450,46:510420,47:555680,48:604416,49:655200,50:709716,51:748608,52:789631,53:832902,54:878545,55:926689,56:977471,57:1031036,58:1087536,59:1147132,60:1209994,61:1276301,62:1346242,63:1420016,64:1497832,65:1579913,66:1666492,67:1757815,68:1854143,69:1955750,70:2062925,71:2175973,72:2295216,73:2420993,74:2553663,75:2693603,76:2841212,77:2996910,78:3161140,79:3334370,80:3517093,81:3709829,82:3913127,83:4127566,84:4353756,85:4592341,86:4844001,87:5109452,88:5389449,89:5684790,90:5996316,91:6324914,92:6671519,93:7037118,94:7422752,95:7829518,96:8258575,97:8711144,98:9188514,99:9692044,100:10223168,101:10783397,102:11374327,103:11997640,104:12655110,105:13348610,106:14080113,107:14851703,108:15665576,109:16524049,110:17429566,111:18384706,112:19392187,113:20454878,114:21575805,115:22758159,116:24005306,117:25320796,118:26708375,119:28171993,120:29715818};
+
+  function renderExperienceTable(filter){
+    var body=document.getElementById('expTableBody');if(!body)return;
+    var query=String(filter==null?'':filter).trim(),currentLevel=Number(expState.lv),cumulative=0,rows='';
+    Object.keys(CMS079_LEVEL_EXP).map(Number).sort(function(a,b){return a-b;}).forEach(function(level){
+      var need=Number(CMS079_LEVEL_EXP[level]),totalAtLevel=cumulative;
+      var pct=(level===currentLevel&&expState.expVal!=null)?Math.max(0,Math.min(100,Number(expState.expVal)/need*100)):null;
+      if(!query||String(level).indexOf(query)>=0)rows+='<tr data-level="'+level+'" class="'+(level===currentLevel?'current-level':'')+'"><td><span class="level-pill">Lv.'+level+'</span></td><td>'+need.toLocaleString()+'</td><td>'+totalAtLevel.toLocaleString()+'</td><td>'+(pct==null?'—':pct.toFixed(2)+'%')+'</td></tr>';
+      cumulative+=need;
+    });
+    body.innerHTML=rows||'<tr><td colspan="4" style="text-align:center;padding:20px;color:#8a9caf">没有匹配的等级</td></tr>';
+  }
+  var expTableSearch=document.getElementById('expTableSearch');
+  if(expTableSearch)expTableSearch.addEventListener('input',function(){renderExperienceTable(this.value);});
+  var expTableCurrentBtn=document.getElementById('expTableCurrentBtn');
+  if(expTableCurrentBtn)expTableCurrentBtn.addEventListener('click',function(){if(expTableSearch)expTableSearch.value='';renderExperienceTable('');var row=document.querySelector('#expTableBody tr.current-level');if(row)row.scrollIntoView({behavior:'smooth',block:'center'});});
+  renderExperienceTable('');
+  async function initOCR(){
+    if(ocrWorker) return ocrWorker;
+    ocrWorker = await Tesseract.createWorker('eng');
+    await ocrWorker.setParameters({ tessedit_pageseg_mode: '6' });
+    return ocrWorker;
+  }
+  async function initJobOCR(){
+    if(jobOcrWorker) return jobOcrWorker;
+    appLog('DEBUG', '[职业识别] 正在加载中文识别模型…');
+    jobOcrWorker=await Tesseract.createWorker('chi_sim');
+    await jobOcrWorker.setParameters({tessedit_pageseg_mode:'7',preserve_interword_spaces:'1'});
+    return jobOcrWorker;
+  }
+  /* 图像预处理：放大 + 灰度 + 阈值二值化（突出浅色文字，压暗背景），仅用于 EXP 文本 OCR */
+  function enhanceCanvas(cv){
+    var ctx=cv.getContext('2d');
+    var id=ctx.getImageData(0,0,cv.width,cv.height);
+    var d=id.data;
+    for(var i=0;i<d.length;i+=4){
+      var gray=0.299*d[i]+0.587*d[i+1]+0.114*d[i+2];
+      var v=gray>140?255:0;
+      d[i]=v; d[i+1]=v; d[i+2]=v;
+    }
+    ctx.putImageData(id,0,0);
+  }
+
+  /**
+   * 识别区域裁剪。
+   * @param video 视频
+   * @param region 相对坐标 {x,y,w,h}
+   * @param enhance true=二值化并OCR文本(EXP用)；false=返回原始彩色画布(LV用，保住橙色)
+   */
+  async function recognizeRegion(video, region, enhance){
+    var vw=video.videoWidth, vh=video.videoHeight;
+    if(!vw||!vh) return { text:"", canvas:null };
+    var rx=Math.floor(vw*region.x), ry=Math.floor(vh*region.y);
+    var rw=Math.max(24,Math.floor(vw*region.w)), rh=Math.max(16,Math.floor(vh*region.h));
+    var scale=2.5;
+    var cv=document.createElement('canvas');
+    cv.width=Math.floor(rw*scale); cv.height=Math.floor(rh*scale);
+    var ctx=cv.getContext('2d');
+    ctx.imageSmoothingEnabled=true;
+    ctx.drawImage(video, rx,ry,rw,rh, 0,0,cv.width,cv.height);
+    if(!enhance) return { text:"", canvas:cv };   // LV：保留原始彩色画布
+    enhanceCanvas(cv);                             // EXP：二值化增强
+    var worker=await initOCR();
+    var res=await worker.recognize(cv);
+    return { text:(res.data&&res.data.text)||'', canvas:cv };
+  }
+
+  /**
+   * 从 LV 左下区域中自动定位橙色等级底框，再识别其中的白色数字。
+   * 不依赖固定的数字框坐标，兼容不同分辨率、缩放比例和窗口尺寸。
+   */
+  async function parseLvFromOrangeBlock(cv) {
+    lastLvRecognitionDetail={canvasWidth:cv&&cv.width||0,canvasHeight:cv&&cv.height||0,candidates:[],attempts:[],rawText:'',confidence:null,chosen:null,level:null};
+    if (!cv || cv.width < 8 || cv.height < 8) { lastLvRecognitionDetail.failure='等级区域画布为空或尺寸过小'; return null; }
+    const w=cv.width, h=cv.height;
+    const pixels=cv.getContext('2d',{willReadFrequently:true}).getImageData(0,0,w,h).data;
+    const mask=new Uint8Array(w*h), seen=new Uint8Array(w*h);
+    // 先建立橙色掩码，再按连通区域分别分析；不再把画面中所有橙色像素合并成一个大框。
+    for(let y=0;y<h;y++) for(let x=0;x<w;x++){
+      const i=(y*w+x)*4, r=pixels[i],g=pixels[i+1],b=pixels[i+2];
+      if(r>155 && g>48 && g<205 && b<145 && r>g*1.18 && r>b*1.38) mask[y*w+x]=1;
+    }
+    const queue=new Int32Array(w*h), candidates=[];
+    for(let idx=0;idx<mask.length;idx++){
+      if(!mask[idx]||seen[idx]) continue;
+      let head=0,tail=0,minX=w,minY=h,maxX=-1,maxY=-1,count=0;
+      queue[tail++]=idx; seen[idx]=1;
+      while(head<tail){
+        const p=queue[head++], x=p%w, y=(p/w)|0; count++;
+        if(x<minX)minX=x;if(x>maxX)maxX=x;if(y<minY)minY=y;if(y>maxY)maxY=y;
+        // 8邻域，容忍游戏缩放后橙色边框的少量断点。
+        for(let dy=-1;dy<=1;dy++) for(let dx=-1;dx<=1;dx++){
+          if(!dx&&!dy)continue; const nx=x+dx,ny=y+dy;
+          if(nx<0||ny<0||nx>=w||ny>=h)continue;
+          const ni=ny*w+nx; if(mask[ni]&&!seen[ni]){seen[ni]=1;queue[tail++]=ni;}
+        }
+      }
+      const bw=maxX-minX+1,bh=maxY-minY+1,area=bw*bh,fill=count/area,ratio=bw/bh;
+      // 等级底框位于左下角状态栏区域。位置约束可排除日志中出现的 x=30,y=0 顶部噪点，
+      // 坐标按裁剪画布比例计算，兼容不同采集分辨率。
+      const inLevelBadgeZone = minX >= w*.16 && minX <= w*.68 && minY >= h*.48 && minY <= h*.94;
+      // 等级底框通常是紧凑的横向/近方形色块；排除零散噪点和大面积橙色装饰。
+      if(inLevelBadgeZone && count>=35 && bw>=8 && bh>=7 && bw<=Math.min(190,w*.42) && bh<=Math.min(100,h*.55) && ratio>=.45 && ratio<=5.5 && fill>=.10){
+        const leftBias=1-Math.min(1,minX/(w*.48));
+        const compact=Math.min(1,fill*1.8);
+        const score=count*(.65+.35*leftBias)*(.7+.3*compact);
+        candidates.push({x:minX,y:minY,w:bw,h:bh,count,score});
+      }
+    }
+    candidates.sort((a,b)=>b.score-a.score);
+    lastLvRecognitionDetail.candidates=candidates.slice(0,8);
+    if(!candidates.length){lastLvRecognitionDetail.failure='限定左下角等级框区域后未找到有效橙色候选块';appLog('DEBUG', '[LV定位] 未找到独立橙色候选块；本帧跳过');return null;}
+    const chosen=candidates[0]; lastLvRecognitionDetail.chosen=chosen;
+    appLog('DEBUG', '[LV定位] 候选数=',candidates.length,'| 选中=',chosen,'| 区域=',w+'x'+h);
+    const padX=Math.max(7,Math.round(chosen.w*.30)), padY=Math.max(7,Math.round(chosen.h*.28));
+    const sx=Math.max(0,chosen.x-padX),sy=Math.max(0,chosen.y-padY);
+    const ex=Math.min(w,chosen.x+chosen.w+padX),ey=Math.min(h,chosen.y+chosen.h+padY);
+    const sw=ex-sx,sh=ey-sy;
+    if(sw<3||sh<3){appLog('WARN', '[LV识别] 裁剪尺寸过小，跳过OCR',sw+'x'+sh);return null;}
+    const out=document.createElement('canvas');
+    const scale=Math.max(6,Math.min(10,Math.ceil(220/Math.max(sw,sh))));
+    out.width=Math.max(96,sw*scale);out.height=Math.max(72,sh*scale);
+    const octx=out.getContext('2d',{willReadFrequently:true});
+    // 保留原始彩色信息。旧逻辑先按灰度二值化，橙色底框较亮时会与白色数字一起变白，导致 OCR 整块空白。
+    octx.imageSmoothingEnabled=false;
+    octx.drawImage(cv,sx,sy,sw,sh,0,0,out.width,out.height);
+    const worker=await initOCR();
+    var attempts=[], votes={};
+    // 橙色底框上的白字优先按“低色差+高亮度”提取，避免橙色背景与白字在灰度阈值下粘连。
+    for(var threshold of [125,145,165,185]){
+      var variant=document.createElement('canvas');variant.width=out.width;variant.height=out.height;
+      var vctx=variant.getContext('2d',{willReadFrequently:true});vctx.imageSmoothingEnabled=false;vctx.drawImage(out,0,0);
+      var vid=vctx.getImageData(0,0,variant.width,variant.height),vd=vid.data;
+      for(var vi=0;vi<vd.length;vi+=4){
+        var rr=vd[vi],gg=vd[vi+1],bb=vd[vi+2];
+        var minc=Math.min(rr,gg,bb),maxc=Math.max(rr,gg,bb);
+        // 白色/浅色数字通常三个通道都高且色差较小；橙色底色因蓝通道低而被排除。
+        var isWhite=minc>threshold && (maxc-minc)<105;
+        var vv=isWhite?255:0;
+        vd[vi]=vd[vi+1]=vd[vi+2]=vv;vd[vi+3]=255;
+      }
+      vctx.putImageData(vid,0,0);
+      for(const psm of ['7','8','10']){
+        const result=await worker.recognize(variant,{tessedit_pageseg_mode:psm,tessedit_char_whitelist:'0123456789'});
+        const raw=String((result.data&&result.data.text)||'').trim();
+        const confidence=Number(result.data&&result.data.confidence)||0;
+        const compact=raw.replace(/[^0-9]/g,'');
+        const match=compact.match(/\d{2,3}/);
+        const level=match?parseInt(match[0],10):null;
+        attempts.push({threshold:threshold,psm:psm,text:raw,confidence:confidence,match:match?match[0]:null});
+        if(Number.isInteger(level)&&level>=10&&level<=120&&confidence>=30){
+          if(!votes[level])votes[level]={count:0,confidence:0,examples:[]};
+          votes[level].count++;votes[level].confidence+=confidence;votes[level].examples.push({threshold:threshold,psm:psm,raw:raw,confidence:confidence});
+        }
+      }
+    }
+    lastLvRecognitionDetail.attempts=attempts;
+    lastLvRecognitionDetail.votes=votes;
+    var ranked=Object.keys(votes).map(function(k){return {level:Number(k),count:votes[k].count,avgConfidence:votes[k].confidence/votes[k].count};}).sort(function(a,b){return b.count-a.count||b.avgConfidence-a.avgConfidence;});
+    if(ranked.length && (ranked[0].count>=2)){
+      var winner=ranked[0];lastLvRecognitionDetail.rawText=votes[winner.level].examples.map(function(x){return x.raw;}).join(' | ');
+      lastLvRecognitionDetail.confidence=winner.avgConfidence;lastLvRecognitionDetail.level=winner.level;
+      lastLvRecognitionDetail.consensus=winner;
+      appLog('DEBUG', '[LV识别] 多方案一致：',winner,'| 候选框：',chosen.w+'x'+chosen.h,'| 全部票数：',votes);
+      return winner.level;
+    }
+    lastLvRecognitionDetail.rawText=attempts.map(function(x){return x.text;}).filter(Boolean).join(' | ');
+    lastLvRecognitionDetail.confidence=ranked.length?ranked[0].avgConfidence:0;
+    lastLvRecognitionDetail.failure='候选块 OCR 未得到可信等级（要求10–120且置信度≥35）';
+    appLog('DEBUG', '[LV识别] 候选块OCR未得到有效等级 | 原文：',JSON.stringify(lastLvRecognitionDetail.rawText||''),'| 置信度：',lastLvRecognitionDetail.confidence||0,'| 尝试次数：',attempts.length);
+    return null;
+  }
+
+  /**
+   * 独立识别右侧 EXP 状态栏。该 ROI 只包含 EXP 标签、经验数字和百分比，
+   * 避免整条状态栏中的 HP/MP/职业文字干扰数字解析。
+   */
+  async function recognizeExpStatusBar(video, levelHint, previousExpHint){
+    var ret=await recognizeRegion(video,AREA_EXP_STATUS,false);
+    var detail={region:AREA_EXP_STATUS,rawTexts:[],attempts:[],rejectedCandidates:[],levelHint:levelHint==null?null:Number(levelHint),failure:''};
+    if(!ret||!ret.canvas){detail.failure='EXP状态栏裁剪为空';lastExpParseDetail=detail;return {expVal:null,expPct:null};}
+    var src=ret.canvas, worker=await initOCR(), candidates=[];
+    // 必须在同一条 OCR 原文中同时识别到 EXP 数字和带 % 的经验百分比。
+    // 百分比前还必须保留括号/方括号边界，防止 83868 与 25.87 被拼成 8386825。
+    var fastPairConfirmed=false;
+    // 常见画面优先跑高成功率的 120/145 阈值与 PSM 11/6；同一完整 EXP+百分比连续两次一致即可提前结束。
+    // 若快速路径不一致或识别失败，再继续执行其余阈值/PSM 兜底，保留原有严格校验。
+    ocrPasses: for(var threshold of [120,145]){
+      var out=document.createElement('canvas');out.width=src.width*2;out.height=src.height*2;
+      var ctx=out.getContext('2d',{willReadFrequently:true});ctx.imageSmoothingEnabled=true;ctx.drawImage(src,0,0,out.width,out.height);
+      var image=ctx.getImageData(0,0,out.width,out.height),data=image.data;
+      for(var i=0;i<data.length;i+=4){
+        var gray=.299*data[i]+.587*data[i+1]+.114*data[i+2];
+        var v=gray>threshold?255:0;data[i]=data[i+1]=data[i+2]=v;data[i+3]=255;
+      }
+      ctx.putImageData(image,0,0);
+      for(var psm of ['11','6']){
+        var result=await worker.recognize(out,{tessedit_pageseg_mode:psm,tessedit_char_whitelist:'EXPexp0123456789.,()%: []【】（）'});
+        var raw=String(result.data&&result.data.text||'').replace(/[\r\n]/g,' ').trim();
+        var confidence=Number(result.data&&result.data.confidence)||0;
+        detail.attempts.push({threshold:threshold,psm:psm,text:raw,confidence:confidence});
+        detail.rawTexts.push(raw);
+        var normalized=raw.replace(/[，]/g,',').replace(/[％]/g,'%').replace(/[（]/g,'(').replace(/[）]/g,')').replace(/[【]/g,'[').replace(/[】]/g,']');
+        // 示例：EXP 83868(25.87%) 或 EXP 83868[25.87%]。
+        // 不接受没有百分号、没有百分比边界，或仅靠拼接得到的数字。
+        var pairMatch=normalized.match(/EXP\s*[:：]?\s*((?:\d{1,3}(?:[, ]\d{3})+)|\d{4,9})\s*[([]\s*(\d{1,3}(?:[.,]\d{1,2})?)\s*%\s*[)\]]?/i);
+        var expVal=null,expPct=null,rejectReason='';
+        if(pairMatch){
+          var digits=pairMatch[1].replace(/[,\s]/g,'');
+          var expNumber=Number(digits),pctNumber=Number(pairMatch[2].replace(',','.'));
+          if(/^\d{4,9}$/.test(digits)&&Number.isSafeInteger(expNumber)&&Number.isFinite(pctNumber)&&pctNumber>=0&&pctNumber<=100){
+            var levelOptions=[];
+            if(levelHint!=null){
+              [Number(levelHint),Number(levelHint)+1].forEach(function(level){
+                if(Number.isInteger(level)&&CMS079_LEVEL_EXP[level]!=null)levelOptions.push(level);
+              });
+            }
+            if(levelOptions.length){
+              var pctTolerance=0.12; // OCR 百分比与等级经验表最多相差 0.12 个百分点。
+              // 不再根据百分比自动把 2 改成 8（或 8 改成 2）。
+              // 经验表百分比只用于验证原始 OCR 数字；不匹配就拒绝本帧，避免把错误数字“校正”为另一个看似合理的值。
+              var variants=[{value:digits,changes:[]}];
+              function matchesForVariant(v){
+                var n=Number(v.value),matches=[];
+                levelOptions.forEach(function(level){
+                  var total=Number(CMS079_LEVEL_EXP[level]);
+                  var diff=Math.abs(n/total*100-pctNumber);
+                  if(Number.isSafeInteger(n)&&n>=0&&n<total&&diff<=pctTolerance){
+                    matches.push({digits:v.value,number:n,diff:diff,changes:v.changes,matchedLevel:level});
+                  }
+                });
+                return matches;
+              }
+              var validMatches=matchesForVariant(variants[0]);
+              if(validMatches.length>1){
+                var looksLikeLevelReset=previousExpHint!=null&&Number.isFinite(Number(previousExpHint))&&
+                        expNumber<Number(previousExpHint)-Math.max(500,Number(previousExpHint)*0.05);
+                var preferredMatches=validMatches.filter(function(m){
+                  return m.matchedLevel===(looksLikeLevelReset?Number(levelHint)+1:Number(levelHint));
+                });
+                if(preferredMatches.length)validMatches=preferredMatches;
+              }
+              if(validMatches.length===1||(validMatches.length>1&&validMatches[0].diff+0.025<validMatches[1].diff)){
+                var selected=validMatches[0];
+                expVal=selected.number;expPct=pctNumber;
+                detail.attempts[detail.attempts.length-1].matchedLevel=selected.matchedLevel;
+                if(selected.changes.length){
+                  detail.attempts[detail.attempts.length-1].digitCorrection={from:digits,to:selected.digits,changes:selected.changes,reason:'与当前等级或下一等级经验表百分比唯一匹配'};
+                  appLog('WARN', '[EXP OCR] 百分比校验异常：',digits,'→',selected.digits,selected.changes,'匹配等级',selected.matchedLevel);
+                }
+              }else{
+                var currentTotal=Number(CMS079_LEVEL_EXP[Number(levelHint)]);
+                var currentExpected=expNumber/currentTotal*100;
+                var levelText=levelOptions.map(function(level){return 'Lv.'+level+'='+Math.abs(expNumber/Number(CMS079_LEVEL_EXP[level])*100-pctNumber).toFixed(2)+'pp';}).join('；');
+                rejectReason='EXP/百分比无法唯一匹配当前/下一等级经验表（'+levelText+'；OCR='+pctNumber.toFixed(2)+'%）';
+              }
+            }else{
+              // 首次尚无可信等级时，只接受完整的 EXP+百分比配对；识别到等级后会重新执行经验表校验。
+              expVal=expNumber;expPct=pctNumber;
+            }
+          }else rejectReason='EXP或百分比数值超出有效范围';
+        }else rejectReason='同一条OCR结果未同时识别到 EXP 数字、百分比边界及 % 符号';
+        detail.attempts[detail.attempts.length-1].expVal=expVal;
+        detail.attempts[detail.attempts.length-1].expPct=expPct;
+        detail.attempts[detail.attempts.length-1].rejectReason=rejectReason;
+        if(rejectReason && pairMatch){
+          detail.rejectedCandidates.push({raw:raw,expVal:Number(pairMatch[1].replace(/[,\s]/g,'')),expPct:Number(pairMatch[2].replace(',','.')),reason:rejectReason,threshold:threshold,psm:psm,confidence:confidence});
+        }
+        if(expVal!=null&&expPct!=null){
+          candidates.push({expVal:expVal,expPct:expPct,matchedLevel:detail.attempts[detail.attempts.length-1].matchedLevel||null,raw:raw,threshold:threshold,psm:psm,confidence:confidence,score:8+confidence/100});
+          appLog('DEBUG', '[EXP独立识别] 完整配对候选：',{expVal:expVal,expPct:expPct,raw:raw,threshold:threshold,psm:psm,confidence:confidence});
+          var pairKey=String(expVal)+'|'+Number(expPct).toFixed(2);
+          var pairVotes=candidates.filter(function(c){return String(c.expVal)+'|'+Number(c.expPct).toFixed(2)===pairKey;}).length;
+          if(pairVotes>=2){fastPairConfirmed=true;break ocrPasses;}
+        }
+        if(detail.attempts.length>=4) break ocrPasses;
+      }
+    }
+    // 只对完整的 EXP+百分比配对投票，绝不把不同 OCR 结果中的字段拼接起来。
+    var pairGroups={};
+    candidates.forEach(function(c){
+      var key=String(c.expVal)+'|'+Number(c.expPct).toFixed(2);
+      if(!pairGroups[key])pairGroups[key]={expVal:c.expVal,expPct:c.expPct,matchedLevel:c.matchedLevel||null,count:0,score:0,items:[]};
+      pairGroups[key].count++;pairGroups[key].score+=c.score;pairGroups[key].items.push(c);
+    });
+    var ranked=Object.keys(pairGroups).map(function(k){return pairGroups[k];}).sort(function(a,b){return b.count-a.count||b.score-a.score;});
+    var chosen=ranked.length?ranked[0]:null;
+    if(ranked.length>1&&ranked[0].count===1&&ranked[1].count===1&&ranked[0].count===ranked[1].count) chosen=null;
+    // 为保证2秒采样的有效更新：唯一、完整且通过EXP/百分比经验表交叉校验的候选可单票采纳；多个互相冲突的单票候选仍拒绝。
+    var best=(chosen&&chosen.count>=1&&!(ranked.length>1&&ranked[0].count===1&&ranked[1].count===1))?chosen.items.slice().sort(function(a,b){return b.score-a.score;})[0]:null;
+    detail.candidateSummary=ranked.slice(0,5).map(function(g){return {expVal:g.expVal,expPct:g.expPct,matchedLevel:g.matchedLevel,votes:g.count,examples:g.items.slice(0,3).map(function(x){return x.raw;})};});
+    detail.bestText=best?best.raw:'';
+    var bestPair=best?String(best.raw||'').replace(/[，]/g,',').replace(/[％]/g,'%').replace(/[（]/g,'(').replace(/[）]/g,')').replace(/[【]/g,'[').replace(/[】]/g,']').match(/EXP\s*[:：]?\s*((?:\d{1,3}(?:[, ]\d{3})+)|\d{4,9})\s*[([]\s*(\d{1,3}(?:[.,]\d{1,2})?)\s*%\s*[)\]]?/i):null;
+    detail.expRawMatch=bestPair?bestPair[1]:'';detail.pctRawMatch=bestPair?bestPair[2]:'';
+    detail.bestAttempt=best?{threshold:best.threshold,psm:best.psm,confidence:best.confidence,matchedLevel:best.matchedLevel||null,digitCorrection:best.digitCorrection||null}:null;
+    detail.expVal=best?best.expVal:null;
+    detail.expPct=best?best.expPct:null;
+    detail.failure=best?'':(ranked.length?'EXP/百分比候选未获得至少两种独立OCR结果一致确认':'未找到同一条同时包含 EXP 数字、括号百分比及 % 的完整 OCR 结果');
+    lastExpParseDetail=detail;
+    if(best){
+      appLog('DEBUG', '[EXP独立识别] 完整配对投票结果：',{expVal:best.expVal,expPct:best.expPct,votes:chosen.count,raw:best.raw,candidates:detail.candidateSummary});
+      return {expVal:best.expVal,expPct:best.expPct};
+    }
+    appLog('WARN', '[EXP独立识别] 拒绝本帧：缺少完整 EXP+百分比配对；不会采纳单独识别出的 EXP 数字。',detail);
+    return {expVal:null,expPct:null};
+  }
+
+  /* 等级文本解析仅用于诊断；实际等级来自橙色等级框专用识别。 */
+  function parseLvText(text){
+    var m = String(text || '').match(/LV\.?\s*:?\s*(\d{2,3})(?!\d)/i);
+    if (!m) return null;
+    var lv = parseInt(m[1], 10);
+    return (lv >= 10 && lv <= 200) ? lv : null;
+  }
+
+  /* 等级主识别：先取左下角较宽区域，再自动定位橙色等级块。 */
+  async function recognizeLvNumber(video){
+    var ret=await recognizeRegion(video,AREA_LV,false);
+    if(!ret||!ret.canvas) return null;
+    appLog('DEBUG', '[LV定位] 使用左下角区域裁剪，视频分辨率：',video.videoWidth+'x'+video.videoHeight,'区域画布：',ret.canvas.width+'x'+ret.canvas.height);
+    var lv=await parseLvFromOrangeBlock(ret.canvas);
+    if(lv==null||!Number.isInteger(lv)||lv<10||lv>120){
+      appLog('DEBUG', '[LV识别] 本帧未获得可信等级；保留上一帧稳定等级：',lvCurrent);
+      return null;
+    }
+    return lv;
+  }
+
+  // CMS-079 职业选择词库。OCR仅接受明确命中，不根据模糊字符猜测职业。
+  var CMS079_JOB_CATALOG = [
+    '初心者','战士','魔法师','弓箭手','飞侠','海盗',
+    '剑客','准骑士','枪战士','火毒巫师','冰雷巫师','牧师','猎人','弩弓手','刺客','侠客','拳手','火枪手',
+    '英雄','圣骑士','黑骑士','火毒魔导师','冰雷魔导师','主教','神射手','箭神','隐士','侠盗','冲锋队长','船长',
+    '魂骑士','炎术士','风灵使者','夜行者','奇袭者','战神'
+  ];
+  var JOB_OCR_ALIASES = [
+    {name:'火毒巫师',aliases:['火毒巫师','火毒法师','巫师火毒']},
+    {name:'冰雷巫师',aliases:['冰雷巫师','冰雷法师','巫师冰雷']},
+    {name:'火毒魔导师',aliases:['火毒魔导师','火毒大魔导师']},
+    {name:'冰雷魔导师',aliases:['冰雷魔导师','冰雷大魔导师']},
+    {name:'准骑士',aliases:['准骑士','见习骑士']},
+    {name:'枪战士',aliases:['枪战士','枪骑士']},
+    {name:'弩弓手',aliases:['弩弓手','弩手']},
+    {name:'火枪手',aliases:['火枪手','枪手']},
+    {name:'冲锋队长',aliases:['冲锋队长','拳霸']},
+    {name:'神射手',aliases:['神射手','猎手']},
+    {name:'圣骑士',aliases:['圣骑士']},{name:'黑骑士',aliases:['黑骑士']},
+    {name:'英雄',aliases:['英雄']},{name:'主教',aliases:['主教']},{name:'牧师',aliases:['牧师','祭司']},
+    {name:'刺客',aliases:['刺客']},{name:'侠客',aliases:['侠客']},{name:'侠盗',aliases:['侠盗']},
+    {name:'隐士',aliases:['隐士']},{name:'船长',aliases:['船长']},{name:'拳手',aliases:['拳手']},
+    {name:'猎人',aliases:['猎人']},{name:'箭神',aliases:['箭神']},{name:'战士',aliases:['战士']},
+    {name:'魔法师',aliases:['魔法师','法师']},{name:'弓箭手',aliases:['弓箭手']},{name:'飞侠',aliases:['飞侠']},{name:'海盗',aliases:['海盗']}
+  ];
+  var jobSelect=document.getElementById('jobDisplay');
+  CMS079_JOB_CATALOG.forEach(function(name){var opt=document.createElement('option');opt.value=name;opt.textContent=name;jobSelect.appendChild(opt);});
+  function currentJob(){return jobSelect&&jobSelect.value?jobSelect.value:'';}
+  function setCurrentJob(job,source){
+    if(!jobSelect)return;
+    if(job && !Array.prototype.some.call(jobSelect.options,function(o){return o.value===job;})){
+      var opt=document.createElement('option');opt.value=job;opt.textContent=job;jobSelect.appendChild(opt);
+    }
+    jobSelect.value=job||'';
+    jobSource=source||'未识别';
+    jobSelect.title=job?(jobSource+'：'+job):'职业未识别，请手动选择';
+  }
+  function normalizeJobText(text){return String(text||'').replace(/[\s\u3000]/g,'').replace(/[()（）［］\[\]【】,，、:：|·;]/g,'');}
+  function detectJobFromOCR(text){
+    var raw=normalizeJobText(text), matches=[];
+    JOB_OCR_ALIASES.forEach(function(item){item.aliases.forEach(function(alias){var a=normalizeJobText(alias);if(a.length>=2&&raw.indexOf(a)>=0)matches.push({name:item.name,length:a.length});});});
+    matches.sort(function(a,b){return b.length-a.length;});
+    // 仅当原文明确包含完整职业名称/别名时采纳；单独“冰/雷/火”等字符不构成职业证据。
+    return matches.length?matches[0].name:null;
+  }
+  async function recognizeJobName(video){
+    if(jobOcrAttempted||jobLocked){return null;}
+    jobOcrAttempted=true;
+    var ret=await recognizeRegion(video,AREA_JOB,false);
+    if(!ret||!ret.canvas||ret.canvas.width<30||ret.canvas.height<12){
+      lastJobRecognitionDetail={roi:JSON.stringify(AREA_JOB),attempts:[],rawText:'',recognizedJob:null,failure:'职业ROI无效或裁剪尺寸过小'};
+      appLog('WARN', '[职业识别] 本次捕获未执行有效识别；已停止自动重试，请手动选择职业。',lastJobRecognitionDetail);return null;
+    }
+    var src=ret.canvas, worker=await initJobOCR(), thresholds=[90,115,140,165], psms=['7','6','11','11'], attempts=[], bestText='';
+    for(var k=0;k<thresholds.length;k++){
+      var out=document.createElement('canvas');out.width=src.width;out.height=src.height;
+      var ctx=out.getContext('2d',{willReadFrequently:true});ctx.imageSmoothingEnabled=false;ctx.drawImage(src,0,0);
+      var id=ctx.getImageData(0,0,out.width,out.height),d=id.data,th=thresholds[k];
+      for(var i=0;i<d.length;i+=4){var gray=.299*d[i]+.587*d[i+1]+.114*d[i+2],v=gray>th?255:0;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255;}
+      ctx.putImageData(id,0,0);
+      await worker.setParameters({tessedit_pageseg_mode:psms[k],preserve_interword_spaces:'1'});
+      var res=await worker.recognize(out), text=String(res.data&&res.data.text||'').replace(/\r/g,'').trim(), job=detectJobFromOCR(text);
+      attempts.push({width:out.width,height:out.height,threshold:th,psm:psms[k],text:text,job:job||null,confidence:res.data&&res.data.confidence!=null?res.data.confidence:null});
+      appLog('DEBUG', '[职业识别] 阈值=',th,'PSM=',psms[k],'OCR=',JSON.stringify(text),'| 明确匹配=',job||'未识别');
+      if(text.length>bestText.length)bestText=text;
+      if(job){
+        lastJobRecognitionDetail={roi:JSON.stringify(AREA_JOB),attempts:attempts.slice(),rawText:text,recognizedJob:job,failure:'',locked:true};
+        jobLocked=true;jobSource='OCR自动识别';setCurrentJob(job,jobSource);
+        appLog('DEBUG', '[职业识别] 已明确识别并锁定：',job,'；本次捕获不再重复识别。');return job;
+      }
+    }
+    lastJobRecognitionDetail={roi:JSON.stringify(AREA_JOB),attempts:attempts,rawText:bestText,recognizedJob:null,failure:'本次捕获职业未能明确识别；将在后续采样周期自动重试，也可手动选择。',locked:false};
+    appLog('WARN', '[职业识别] 未能明确识别职业，本次捕获未识别；后续采样周期将自动重试。原始结果及阈值/PSM尝试已写入诊断日志：',lastJobRecognitionDetail);
+    return null;
+  }
+  async function runAutoOCR(){
+    var frameStarted=Date.now();
+    ocrFrameSequence++;
+    // 全屏OCR仅用于辅助诊断，会阻塞实时采样；实时模式跳过全屏识别，只保留EXP状态栏专用诊断。
+    var allText='（实时模式已跳过全屏OCR：优先保证EXP刷新频率）';
+    // 职业只在本次捕获开始时识别一次；成功/失败/人工选择后均不再循环识别。
+    var detectedJob=null;
+    if(!jobLocked&&(!jobOcrAttempted||ocrFrameSequence%30===0)) detectedJob=await recognizeJobName(videoEl);
+    appLog('DEBUG', '[OCR 整条] ==== 完整内容 ====');appLog('DEBUG', allText);appLog('DEBUG', '[OCR 整条] ==== 结束 ====');
+
+    // 先读EXP，用经验值变化判断是否真的出现升级信号；平时不重复扫描等级框。
+    const pe=await recognizeExpStatusBar(videoEl,lvCurrent,expState.expVal);
+    var lvRawCandidate=null, lv=lvCurrent, voteSnapshot=[], lvSkippedReason='等级未触发重新识别';
+    var currentExp=pe.expVal;
+    if(lvCurrent==null){
+      if(!levelOcrAttempted){levelRecheckRemaining=3;levelCheckReason='首次识别';levelOcrAttempted=true;lvVotes=[];}
+    }else if(currentExp!=null){
+      var required=CMS079_LEVEL_EXP[lvCurrent];
+      var expDropped=lastLevelExpForTrigger!=null && currentExp < lastLevelExpForTrigger-Math.max(500,lastLevelExpForTrigger*0.05);
+      var reachedCap=required!=null && currentExp>=required;
+      if(levelRecheckRemaining<=0&&((expDropped&&currentExp!==lastDropTriggerExp)||(reachedCap&&levelThresholdTriggeredForLevel!==lvCurrent))){
+        levelRecheckRemaining=3;levelCheckReason=expDropped?'EXP明显回落，疑似升级':'当前EXP达到本级升级经验阈值';lvVotes=[];
+        if(expDropped)lastDropTriggerExp=currentExp;if(reachedCap)levelThresholdTriggeredForLevel=lvCurrent;
+        appLog('DEBUG', '[LV识别] 检测到升级信号，启动最多3帧等级复核：',levelCheckReason,'当前EXP=',currentExp,'上一EXP=',lastLevelExpForTrigger,'本级阈值=',required);
+      }
+    }
+    if(levelRecheckRemaining>0){
+      lvRawCandidate=await recognizeLvNumber(videoEl);
+      if(lvRawCandidate!=null){
+        lvVotes.push(lvRawCandidate);
+        if(lvVotes.length>LV_VOTE_FRAMES)lvVotes.shift();
+        var freq={},best=null,bestN=0;
+        lvVotes.forEach(function(v){freq[v]=(freq[v]||0)+1;if(freq[v]>bestN){bestN=freq[v];best=v;}});
+        voteSnapshot=lvVotes.slice();
+        if(bestN>=2 && (lvCurrent==null || best>lvCurrent)){
+          lv=best;lvCurrent=best;levelRecheckRemaining=0;lvVotes=[];levelThresholdTriggeredForLevel=null;lastDropTriggerExp=null;
+          appLog('DEBUG', '[LV识别] 升级后等级已确认并锁定：',lvCurrent);
+        }else if(lvCurrent==null && bestN>=2){
+          lv=best;lvCurrent=best;levelRecheckRemaining=0;lvVotes=[];
+          appLog('DEBUG', '[LV识别] 首次等级已确认并锁定：',lvCurrent);
+        }else{
+          lv=lvCurrent;levelRecheckRemaining--;
+          appLog('DEBUG', '[LV识别] 本帧候选未形成新的等级确认，剩余复核帧数：',levelRecheckRemaining,'当前等级保持：',lvCurrent);
+        }
+      }else{
+        lv=lvCurrent;levelRecheckRemaining--;
+        voteSnapshot=lvVotes.slice();
+        appLog('DEBUG', '[LV识别] 本帧未得到可信等级，剩余复核帧数：',levelRecheckRemaining,'当前等级保持：',lvCurrent);
+      }
+      lvSkippedReason='触发等级识别：'+levelCheckReason+'；剩余复核帧='+levelRecheckRemaining;
+    }
+    if(currentExp!=null)lastLevelExpForTrigger=currentExp;
+    var lvDetail=lastLvRecognitionDetail||{},expDetail=lastExpParseDetail||{};
+    var frameDiagnostic={
+      t:frameStarted,videoWidth:videoEl.videoWidth,videoHeight:videoEl.videoHeight,
+      lvRegion:JSON.stringify(AREA_LV),lvRawText:lvRawCandidate==null?'（本帧跳过等级OCR）':String(lvDetail.rawText||'').slice(0,160),lvRawCandidate:lvRawCandidate,lvFinal:lv,
+      lvVotesText:JSON.stringify({votes:voteSnapshot,required:1,window:LV_VOTE_FRAMES,stable:lvCurrent,remaining:levelRecheckRemaining,reason:lvSkippedReason}),
+      lvAttempts:lvRawCandidate==null?'[]':JSON.stringify(lvDetail.attempts||[]),lvCandidatesText:lvRawCandidate==null?'[]':JSON.stringify(lvDetail.candidates||[]),
+      lvChosenText:lvRawCandidate==null?'null':JSON.stringify(lvDetail.chosen||null),lvFailure:lvRawCandidate==null?lvSkippedReason:(lvDetail.failure||''),
+      expRegion:JSON.stringify(AREA_EXP_STATUS),expRecognition:JSON.stringify({bestAttempt:expDetail.bestAttempt||null,bestText:expDetail.bestText||'',candidateSummary:expDetail.candidateSummary||[],attempts:(expDetail.attempts||[]).map(function(a){return {threshold:a.threshold,psm:a.psm,confidence:a.confidence,text:a.text,expVal:a.expVal,expPct:a.expPct,matchedLevel:a.matchedLevel,rejectReason:a.rejectReason,digitCorrection:a.digitCorrection||null};})}).slice(0,7000),expBestText:expDetail.bestText||'',expCandidateSummary:JSON.stringify(expDetail.candidateSummary||[]).slice(0,1800),allRawText:String(allText||'').slice(0,500),expTail:String(expDetail.bestText||'').slice(0,240),expRawMatch:expDetail.expRawMatch||'',pctRawMatch:expDetail.pctRawMatch||'',
+      expParseFailure:expDetail.failure||expDetail.expFailure||expDetail.pctFailure||'',expVal:pe.expVal,expPct:pe.expPct,
+      job:currentJob(),jobRawText:lastJobRecognitionDetail&&lastJobRecognitionDetail.rawText||'',jobRecognition:JSON.stringify(lastJobRecognitionDetail||{}).slice(0,5000),
+      jobOcrAttempted:jobOcrAttempted,jobLocked:jobLocked,jobSource:jobSource,
+      roiConfig:JSON.stringify({job:AREA_JOB,lv:AREA_LV,exp:AREA_EXP_STATUS,all:AREA_ALL}),status:'OCR已完成'
+    };
+    recordOcrFrameDiagnostic(frameDiagnostic);
+    if(pe.expVal==null){appLog('WARN', '[OCR] 本帧未识别到EXP；保留界面中上一帧有效数据，不清空等级/经验。');if(currentOcrDiagnostic){currentOcrDiagnostic.status='无效';currentOcrDiagnostic.reason=expDetail.failure||expDetail.expFailure||'本帧未识别到EXP';}}
+    appLog('DEBUG', '[OCR] 解析 → LV='+lv+' | EXP='+pe.expVal+' | 百分比='+pe.expPct+'% | 职业='+currentJob());
+    return {lv:lv,expVal:pe.expVal,expPct:pe.expPct};
+  }
+  function cumulativeExpForLevel(lv, exp){
+    if(lv==null || exp==null) return null;
+    var level=Number(lv), sum=Number(exp);
+    if(!Number.isFinite(level)||!Number.isFinite(sum)||level<1||level>120) return null;
+    for(var n=1;n<level;n++){ if(CMS079_LEVEL_EXP[n]==null) return null; sum+=CMS079_LEVEL_EXP[n]; }
+    return sum;
+  }
+  function updateExpUI(lv, expVal, expPct){
+    var previousCum=cumulativeExpForLevel(expState.lv,expState.expVal);
+    renderExperienceTable(document.getElementById('expTableSearch')?document.getElementById('expTableSearch').value:'');
+    // OCR 识别结果直接显示；不根据 EXP/百分比反推等级，也不改写 OCR 数字。
+    if(lv!=null) expState.lv=lv;
+    if(expVal!=null) expState.expVal=expVal;
+    if(expPct!=null) expState.expPct=expPct;
+
+    var currentCum=cumulativeExpForLevel(expState.lv,expState.expVal);
+    if(currentOcrDiagnostic){
+      currentOcrDiagnostic.lv=expState.lv;
+      currentOcrDiagnostic.expVal=expState.expVal;
+      currentOcrDiagnostic.expPct=expState.expPct;
+      currentOcrDiagnostic.cumulativeExp=currentCum;
+      currentOcrDiagnostic.delta=(previousCum==null||currentCum==null)?null:currentCum-previousCum;
+      currentOcrDiagnostic.status='已读取';
+    }
+
+    lvInput.value=expState.lv==null?'':expState.lv;
+    expValInput.value=expState.expVal==null?'':Math.round(expState.expVal).toLocaleString();
+    expPctInput.value=expState.expPct==null?'':Number(expState.expPct).toFixed(2);
+    document.getElementById('profileLv').textContent=expState.lv==null?'--':expState.lv;
+    document.getElementById('profileExp').textContent=expState.expVal==null?'--':Math.round(expState.expVal).toLocaleString();
+    document.getElementById('profilePct').textContent=expState.expPct==null?'--':Number(expState.expPct).toFixed(2)+'%';
+    document.getElementById('profilePctFill').style.width=(expState.expPct==null?0:Math.max(0,Math.min(100,Number(expState.expPct))))+'%';
+    document.getElementById('topStatusText').textContent=expState.speedTestActive?'测速进行中':(mediaStream?'识别中':(expState.speedTestSnapshot?'上次测速已保存':'等待捕获'));
+    document.getElementById('topStatusDot').className='status-dot'+((expState.speedTestActive||mediaStream)?' running':'');
+    if(!expState.speedTestActive&&!expState.speedTestSnapshot) return;
+
+    var snap=(!expState.speedTestActive&&expState.speedTestSnapshot)?expState.speedTestSnapshot:null;
+    var currentExp=snap?snap.expVal:expState.expVal;
+    var currentPct=snap?snap.expPct:expState.expPct;
+    var displayLv=snap?snap.lv:expState.lv;
+    var displayBaseExp=snap?snap.baseExp:expState.baseExp;
+    var baseTime=snap?snap.baseTime:expState.baseTime;
+    var endTime=expState.speedTestActive?Date.now():(snap?snap.endTime:expState.speedTestEndTime);
+    var totalNeed=displayLv!=null?CMS079_LEVEL_EXP[Number(displayLv)]:null;
+    var leftExp=(totalNeed!=null&&currentExp!=null)?Math.max(0,totalNeed-currentExp):null;
+    var currentCumulative=cumulativeExpForLevel(displayLv,currentExp);
+    var baseCumulative=snap?snap.baseCumulativeExp:expState.baseCumulativeExp;
+    var elapsed=baseTime!=null?Math.max(0,(endTime-baseTime)/1000):null;
+    var deltaExp=(currentCumulative!=null&&baseCumulative!=null)?currentCumulative-baseCumulative:0;
+    var perHour=(elapsed>0&&currentCumulative!=null&&baseCumulative!=null)?deltaExp/elapsed*3600:0;
+    var etaText='经验增长后计算';
+    if(perHour>0&&leftExp!=null){
+      var secondsLeft=leftExp/(perHour/3600);
+      var hours=Math.floor(secondsLeft/3600),minutes=Math.floor((secondsLeft%3600)/60);
+      etaText=hours>0?(hours+'小时 '+minutes+'分'):(minutes+'分钟');
+    }else if(deltaExp===0&&expState.speedTestActive){etaText='经验暂无增长';}
+    var pct=(currentPct!=null&&Number.isFinite(Number(currentPct)))?Math.max(0,Math.min(100,Number(currentPct))):0;
+    var status=expState.speedTestActive?'测速进行中':(snap?'上次测速结果 · 已结束':'测速进行中');
+    var elapsedText=elapsed==null?'--':formatDuration(elapsed);
+    var html='<div class="result-status '+(snap?'finished':'')+'">'+status+'</div><div class="exp-dashboard">';
+    html+='<div class="exp-metric primary"><div class="exp-label">每小时经验</div><div class="exp-value">'+formatRate(perHour)+'</div></div>';
+    html+='<div class="exp-metric secondary"><div class="exp-label">预计升级耗时</div><div class="exp-value">'+(perHour<=0||leftExp==null?'经验增长后计算':etaText)+'</div><div class="exp-sub">按当前实测经验效率估算</div></div>';
+    html+='<div class="exp-metric"><div class="exp-label">当前等级进度</div><div class="exp-value">'+(currentPct==null?'等待识别百分比':Number(currentPct).toFixed(2)+'%')+'</div><div class="exp-progress"><div style="width:'+pct+'%"></div></div></div>';
+    html+='<div class="exp-metric"><div class="exp-label">距离升级</div><div class="exp-value">'+(leftExp==null?'--':Math.round(leftExp).toLocaleString())+'</div><div class="exp-sub">剩余经验</div></div>';
+    html+='<div class="exp-metric"><div class="exp-label">本级升级经验</div><div class="exp-value">'+(totalNeed==null?'--':Math.round(totalNeed).toLocaleString())+'</div><div class="exp-sub">CMS079 等级经验表</div></div>';
+    html+='<div class="exp-metric"><div class="exp-label">测速起点</div><div class="exp-value">'+(snap?snap.baseLv:expState.baseLv||'--')+' 级 · '+(displayBaseExp==null?'--':Math.round(displayBaseExp).toLocaleString())+'</div><div class="exp-sub">开始测速时记录</div></div>';
+    html+='<div class="exp-metric"><div class="exp-label">本次获得经验</div><div class="exp-value">'+(deltaExp>=0?'+':'')+Math.round(deltaExp).toLocaleString()+'</div><div class="exp-sub">起点与当前累计经验差</div></div>';
+    html+='<div class="exp-metric"><div class="exp-label">测速时长</div><div class="exp-value">'+elapsedText+'</div><div class="exp-sub">'+(baseTime!=null?'开始于 '+formatTime(new Date(baseTime)):'尚未记录起点')+'</div></div>';
+    html+='</div><div class="calc-footnote">累计经验按 CMS079 等级经验表计算；同等级经验只增不减，低于上一帧已确认值的 OCR 结果会被拦截；EXP 与百分比交叉校验容差为 0.12 个百分点。</div>';
+    calcText.innerHTML=html;
+    calcText.classList.add('show-results');
+  }
+  function showInlineNotice(message, type){
+    calcText.classList.add('show-results');
+    calcText.innerHTML='<div class="result-status '+(type||'')+'">'+escapeHtml(message)+'</div>';
+  }
+  function escapeHtml(value){
+    return String(value).replace(/[&<>"']/g, function(ch){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]); });
+  }
+  async function ocrLoopTask(){
+    if(ocrRunning || !mediaStream) return;
+    var loopStarted=Date.now();
+    ocrRunning = true;
+    try {
+      var ret = await runAutoOCR();
+      if(ret.expVal != null){
+        var incomingLv=ret.lv==null?expState.lv:Number(ret.lv), incomingExp=Number(ret.expVal);
+        var sameLevel=incomingLv!=null&&expState.lv!=null&&Number(incomingLv)===Number(expState.lv);
+        var hasTestBaseline=expState.speedTestActive&&expState.baseLv!=null&&Number(incomingLv)===Number(expState.baseLv)&&expState.baseExp!=null;
+        var testStartFloor=hasTestBaseline?Number(expState.baseExp):-Infinity;
+        var lastAcceptedFloor=expState.expVal==null?-Infinity:Number(expState.expVal);
+        var minimumAcceptedExp=Math.max(testStartFloor,lastAcceptedFloor);
+        if(sameLevel&&expState.expVal!=null&&Number.isFinite(incomingExp)&&incomingExp<minimumAcceptedExp){
+          var anomaly={t:Date.now(),status:'异常值已拦截',reason:hasTestBaseline?'同等级经验值低于测速起点或上一帧已确认值，疑似OCR误识别/数字混淆':'同等级经验值低于上一帧已确认值，疑似OCR误识别/数字混淆',lv:incomingLv,baselineExp:minimumAcceptedExp,previousExp:Number(expState.expVal),rejectedExp:incomingExp,expPct:ret.expPct,rawDetail:lastExpParseDetail};
+          ocrDiagnosticLog.push(anomaly);if(ocrDiagnosticLog.length>OCR_LOG_LIMIT)ocrDiagnosticLog.shift();
+          if(currentOcrDiagnostic){currentOcrDiagnostic.status='异常值已拦截';currentOcrDiagnostic.anomaly=anomaly;}
+          appLog('WARN', '[OCR异常值] 已拦截经验倒退，不更新界面：',anomaly);
+        }else{
+          updateExpUI(ret.lv, ret.expVal, ret.expPct);
+          document.getElementById('expStatusDot').classList.add('running');
+          appLog('DEBUG', '[测速采样] LV='+expState.lv+' EXP='+expState.expVal+' 百分比='+expState.expPct+'% 起点='+expState.baseExp+' 测速中='+expState.speedTestActive);
+        }
+      } else {
+        document.getElementById('expStatusDot').classList.remove('running');
+        appLog('DEBUG', '[OCR] 未提取到EXP，LV='+ret.lv+'（请确认捕获画面包含底部状态栏）');
+      }
+    } catch(e) {
+      if(expState.speedTestActive){recordOcrFrameDiagnostic({t:Date.now(),status:'异常',error:String(e&&e.stack||e),reason:'OCR轮询执行异常'});}
+      appLog('ERROR', '识别出错：', e);
+      if(!expState.speedTestSnapshot) showInlineNotice('识别出错，详见控制台 F12', 'error');
+    } finally {
+      ocrRunning = false;
+      // 采用串行递归调度，避免setInterval在OCR耗时较长时产生无效触发或并发积压。
+      // 每轮尽量按2秒节拍启动；若单轮本身超过2秒，则完成后立即启动下一轮。
+      if(mediaStream){
+        var elapsed=Date.now()-loopStarted;
+        var delay=Math.max(0,OCR_INTERVAL_MS-elapsed);
+        if(elapsed>OCR_INTERVAL_MS) appLog('WARN','[OCR节拍] 本轮识别耗时 '+(elapsed/1000).toFixed(2)+' 秒，超过2秒目标；已立即安排下一轮。');
+        ocrLoopTimer=setTimeout(ocrLoopTask,delay);
+      }else{
+        ocrLoopTimer=null;
+      }
+    }
+  }
+  function updateCaptureToggleState(){
+    if(mediaStream){
+      captureBtn.className='capture-toggle running';
+      captureBtn.textContent='■ 停止识别 · 正在捕获';
+      captureBtn.setAttribute('aria-label','停止捕获窗口并停止识别');
+      captureBtn.title='正在识别游戏画面，点击停止识别';
+    }else{
+      captureBtn.className='capture-toggle idle';
+      captureBtn.textContent='▣ 捕获窗口 · 开始识别';
+      captureBtn.setAttribute('aria-label','捕获窗口并开始自动识别 EXP');
+      captureBtn.title='点击选择游戏窗口并开始自动识别';
+    }
+  }
+  function stopCapture(){
+    if(ocrLoopTimer){ clearTimeout(ocrLoopTimer); ocrLoopTimer=null; }
+    var oldStream=mediaStream;
+    mediaStream=null;
+    if(oldStream){ oldStream.getTracks().forEach(function(t){t.stop();}); }
+    videoEl.srcObject=null;
+    updateCaptureToggleState();
+    if(!expState.speedTestSnapshot && !expState.speedTestActive) showInlineNotice('已停止识别');
+    appLog('INFO', '[OCR] 已停止识别');
+  }
+  captureBtn.onclick=async function(){
+    if(mediaStream){ stopCapture(); return; }
+    try{
+      mediaStream=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false});
+      // 新捕获会话：保留用户手动选择的职业；否则重新进行一次职业识别。
+      if(jobSource==='人工下拉选择'||jobSource==='人工校准/下拉选择'){jobOcrAttempted=true;jobLocked=!!currentJob();}
+      else{jobOcrAttempted=false;jobLocked=false;jobSource='未识别';setCurrentJob('','等待识别');}
+      // 等级在新捕获会话开始时重新识别一次，后续仅由升级信号触发。
+      lvCurrent=null;lvVotes=[];levelOcrAttempted=false;levelRecheckRemaining=0;lastLevelExpForTrigger=null;levelThresholdTriggeredForLevel=null;lastDropTriggerExp=null;
+      videoEl.srcObject=mediaStream;
+      await videoEl.play();
+      if(!expState.speedTestActive && !expState.speedTestSnapshot) { calcText.classList.remove('show-results'); calcText.innerHTML=''; }
+      ocrLoopTimer=null;
+      updateCaptureToggleState();
+      var capturedStream=mediaStream;
+      capturedStream.getVideoTracks().forEach(function(track){
+        track.addEventListener('ended',function(){ if(mediaStream===capturedStream) stopCapture(); },{once:true});
+      });
+      ocrLoopTask();
+    }catch(err){
+      mediaStream=null;
+      updateCaptureToggleState();
+      showInlineNotice('获取画面失败：'+(err&&err.message?err.message:err), 'error');
+    }
+  };
+  updateCaptureToggleState();
+  /* 测速：同一个按钮切换开始/结束，并通过颜色与光影显示状态 */
+  function updateSpeedToggleState(){
+    if(expState.speedTestActive){
+      speedToggleBtn.className='speed-toggle running';
+      speedToggleBtn.textContent='■ 结束测速 · 进行中';
+      speedToggleBtn.setAttribute('aria-label','结束当前测速');
+      speedToggleBtn.title='测速正在进行，点击结束并保存本次结果';
+    }else if(expState.speedTestSnapshot){
+      speedToggleBtn.className='speed-toggle finished';
+      speedToggleBtn.textContent='↻ 重新测速';
+      speedToggleBtn.setAttribute('aria-label','重新开始测速');
+      speedToggleBtn.title='上次测速已结束并保存，点击开始新一轮测速';
+    }else{
+      speedToggleBtn.className='speed-toggle idle';
+      speedToggleBtn.textContent='▶ 开始测速';
+      speedToggleBtn.setAttribute('aria-label','开始测速');
+      speedToggleBtn.title='点击记录当前经验作为测速起点';
+    }
+  }
+
+  function downloadTextFile(filename, text, mime){
+    var blob=new Blob([text],{type:(mime||'text/plain')+';charset=utf-8'});
+    var url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url);},1500);
+  }
+  function exportOcrDiagnostics(){
+    var payload={
+      exportedAt:new Date().toISOString(),
+      app:'MapleStory EXP 助手 OCR 诊断日志',
+      capture:{width:videoEl.videoWidth||null,height:videoEl.videoHeight||null,active:!!mediaStream},
+      current:{level:expState.lv,exp:expState.expVal,percent:expState.expPct,job:currentJob()},
+      roi:{job:AREA_JOB,level:AREA_LV,exp:AREA_EXP_STATUS,all:AREA_ALL},
+      latestDetails:{job:lastJobRecognitionDetail,level:lastLvRecognitionDetail,exp:lastExpParseDetail},
+      speedTest:{active:!!expState.speedTestActive,startMeta:expState.speedTestStartMeta||null,samples:speedDiagnosticSamples.slice(-120)},
+      frames:ocrDiagnosticLog.slice(-OCR_LOG_LIMIT)
+    };
+    var stamp=new Date().toISOString().replace(/[:.]/g,'-');
+    downloadTextFile('MapleStory_OCR诊断日志_'+stamp+'.json',JSON.stringify(payload,null,2),'application/json');
+    showInlineNotice('识别日志已导出：包含最近'+ocrDiagnosticLog.length+'帧 OCR 原始结果、候选值、ROI 和错误原因。','');
+  }
+  function manualAdjustCurrentValues(){
+    var old={lv:expState.lv,exp:expState.expVal,pct:expState.expPct,job:currentJob()};
+    var lvText=prompt('人工确认当前等级（1-120）',old.lv==null?'':String(old.lv));
+    if(lvText===null)return;
+    var expText=prompt('人工确认当前经验值',old.exp==null?'':String(old.exp));
+    if(expText===null)return;
+    var lv=Number(lvText),exp=Number(expText);
+    if(!Number.isInteger(lv)||lv<1||lv>120||!Number.isFinite(exp)||exp<0){
+      showInlineNotice('等级或经验值无效，请输入 1-120 的整数等级及非负经验值。','error');return;
+    }
+    var job=currentJob();
+    var confirmed={lv:lv,exp:exp,pct:percentForLevel(lv,exp),job:job};
+    var record={t:Date.now(),status:'人工校准',ocrOriginal:old,confirmed:confirmed,changed:{lv:lv!==old.lv,exp:exp!==old.exp,job:job!==old.job}};
+    ocrDiagnosticLog.push(record);if(ocrDiagnosticLog.length>OCR_LOG_LIMIT)ocrDiagnosticLog.shift();
+    if(expState.speedTestActive){
+      // 不改写测速起点；只更新当前读数，作为后续测速终点。
+      expState.manualCurrentMeta=record;
+    }
+    expState.lv=lv;expState.expVal=exp;expState.expPct=confirmed.pct;
+    lvCurrent=lv;lvVotes=[];levelOcrAttempted=true;levelRecheckRemaining=0;lastLevelExpForTrigger=exp;levelThresholdTriggeredForLevel=null;lastDropTriggerExp=null;
+    if(job){jobLocked=true;jobOcrAttempted=true;setCurrentJob(job,'人工校准/下拉选择');}
+    updateExpUI(lv,exp,confirmed.pct);
+    appLog('DEBUG', '[人工校准] OCR原始值=',old,'| 人工确认值=',confirmed,'| 测速起点保持锁定=',!!expState.speedTestActive);
+    showInlineNotice('人工校准完成：'+lv+'级 · '+Math.round(exp).toLocaleString()+' EXP。现在可以直接开始或继续测速。','');
+  }
+  jobSelect.addEventListener('change',function(){
+    var selected=currentJob();jobLocked=!!selected;jobOcrAttempted=true;jobSource=selected?'人工下拉选择':'等待手动选择';
+    setCurrentJob(selected,jobSource);
+    var rec={t:Date.now(),status:'职业人工选择',job:selected,source:'职业下拉框'};ocrDiagnosticLog.push(rec);if(ocrDiagnosticLog.length>OCR_LOG_LIMIT)ocrDiagnosticLog.shift();
+    appLog('INFO', '[职业] 用户通过下拉框确认：',selected||'未选择','；职业OCR已锁定，不再重复识别。');
+  });
+  document.getElementById('ocrLogExportBtn').addEventListener('click',exportOcrDiagnostics);
+  document.getElementById('manualAdjustBtn').addEventListener('click',manualAdjustCurrentValues);
+  speedToggleBtn.onclick=function(){
+    if(!expState.speedTestActive){
+      var ocrStart={lv:expState.lv==null?null:Number(expState.lv),exp:expState.expVal==null?null:Number(expState.expVal),pct:expState.expPct,job:currentJob()};
+      var startLv=ocrStart.lv,startExp=ocrStart.exp,startPct=ocrStart.pct,startSource='跳过人工调整，采用OCR值',startAdjusted=false;
+      // 刚刚通过“人工校准”按钮确认过的数据直接作为测速起点，不再重复弹窗。
+      var recentManual=expState.manualCurrentMeta&&expState.manualCurrentMeta.confirmed&&
+              expState.manualCurrentMeta.confirmed.lv===ocrStart.lv&&expState.manualCurrentMeta.confirmed.exp===ocrStart.exp;
+      if(recentManual){startSource='人工校准';startAdjusted=!!(expState.manualCurrentMeta.changed&&(expState.manualCurrentMeta.changed.lv||expState.manualCurrentMeta.changed.exp));}
+      // OCR 缺少等级或经验时，不再直接禁止测速；改为要求手动补齐缺失字段。
+      var mustConfirm=ocrStart.lv==null||ocrStart.exp==null;
+      var shouldAdjust=recentManual?false:(mustConfirm||confirm('开始测速前是否人工调整等级和经验？\n\n点击“确定”进行人工调整；点击“取消”直接采用当前 OCR 识别值。'));
+      if(shouldAdjust){
+        var lvText=prompt('确认/输入开始等级（1-120）',startLv==null?'':String(startLv));if(lvText===null)return;
+        var expText=prompt('确认/输入开始经验值',startExp==null?'':String(startExp));if(expText===null)return;
+        var inputLv=Number(lvText),inputExp=Number(expText);
+        if(!Number.isInteger(inputLv)||inputLv<1||inputLv>120||!Number.isFinite(inputExp)||inputExp<0){showInlineNotice('开始等级或经验值无效，请重新操作。','error');return;}
+        startAdjusted=inputLv!==ocrStart.lv||inputExp!==ocrStart.exp;
+        startLv=inputLv;startExp=inputExp;startPct=percentForLevel(startLv,startExp);startSource=startAdjusted?'人工调整':(mustConfirm?'人工补录':'人工确认未修改');
+      }
+      var baselineCum=cumulativeExpForLevel(startLv,startExp);
+      if(baselineCum==null){showInlineNotice('当前等级不在 CMS079 经验表范围内，无法计算测速。','error');return;}
+      expState.baseLv=startLv;expState.baseExp=startExp;expState.basePct=startPct;
+      expState.baseCumulativeExp=baselineCum;expState.baseTime=Date.now();
+      expState.speedTestEndTime=null;expState.speedTestSnapshot=null;expState.speedTestActive=true;
+      expState.speedTestStartMeta={ocrOriginal:ocrStart,confirmed:{lv:startLv,exp:startExp,pct:startPct},source:startSource,manuallyAdjusted:startAdjusted};
+      speedDiagnosticSamples=[];currentOcrDiagnostic=null;
+      speedDiagnosticSamples.push({t:expState.baseTime,status:'测速起点',lv:startLv,expVal:startExp,expPct:startPct,cumulativeExp:baselineCum,ocrOriginal:ocrStart,confirmed:{lv:startLv,exp:startExp},correctionStatus:startSource});
+      updateSpeedToggleState();updateExpUI(expState.lv,expState.expVal,expState.expPct);
+      appLog('INFO', '[测速] 开始 | 锁定起点 LV='+startLv+' EXP='+startExp+' | OCR后续识别不修改起点');return;
+    }
+    var endTime=Date.now(),elapsed=(endTime-expState.baseTime)/1000;
+    var endOcr={lv:expState.lv==null?null:Number(expState.lv),exp:expState.expVal==null?null:Number(expState.expVal),pct:expState.expPct,job:currentJob()};
+    var endLv=endOcr.lv,endExp=endOcr.exp,endPct=endOcr.pct,endSource='采用当前OCR值',endAdjusted=false;
+    var wantsManual=confirm('结束测速前是否人工确认/调整结束等级和经验？\n\n点击“确定”进行人工确认；点击“取消”直接采用当前 OCR 识别值。');
+    if(wantsManual){
+      var defaultLv=Number.isInteger(endLv)&&endLv>=1&&endLv<=120?endLv:expState.baseLv;
+      var defaultExp=Number.isFinite(endExp)&&endExp>=0?endExp:expState.baseExp;
+      var elText=prompt('确认/调整结束等级（1-120）',String(defaultLv==null?'':defaultLv));if(elText===null)return;
+      var eeText=prompt('确认/调整结束经验值',String(defaultExp==null?'':defaultExp));if(eeText===null)return;
+      endLv=Number(elText);endExp=Number(eeText);
+      if(!Number.isInteger(endLv)||endLv<1||endLv>120||!Number.isFinite(endExp)||endExp<0){showInlineNotice('结束等级或经验值无效，本次测速仍在进行中，请重新点击结束测速。','error');return;}
+      endAdjusted=endLv!==endOcr.lv||endExp!==endOcr.exp;
+      endPct=percentForLevel(endLv,endExp);
+      endSource=endAdjusted?'人工调整':'人工确认未修改';
+    }
+    var startCum=expState.baseCumulativeExp,endCum=cumulativeExpForLevel(endLv,endExp);
+    var gained=(endCum==null||startCum==null)?null:endCum-startCum;
+    // OCR 暂时丢失、读数无效或累计经验倒退时，不再让“结束测速”按钮陷入无法结束的状态。
+    if(!Number.isFinite(gained)||gained<0){
+      var correction=confirm('当前结束等级/经验无法计算有效的本次经验增量（可能是 OCR 暂时未识别或数字读错）。\n\n点击“确定”手动补录正确的结束等级和经验；点击“取消”结束本次测速但不写入历史。');
+      if(correction){
+        var fixLv=prompt('请输入结束等级（1-120）',String(Number.isInteger(endLv)&&endLv>=1&&endLv<=120?endLv:expState.baseLv));if(fixLv===null)return;
+        var fixExp=prompt('请输入结束经验值',String(Number.isFinite(endExp)&&endExp>=0?endExp:expState.baseExp));if(fixExp===null)return;
+        endLv=Number(fixLv);endExp=Number(fixExp);
+        if(!Number.isInteger(endLv)||endLv<1||endLv>120||!Number.isFinite(endExp)||endExp<0){showInlineNotice('结束数据无效，测速仍在进行中；请重新点击结束并输入正确数据。','error');return;}
+        endPct=percentForLevel(endLv,endExp);endAdjusted=true;endSource='人工补录/调整';
+        endCum=cumulativeExpForLevel(endLv,endExp);gained=(endCum==null||startCum==null)?null:endCum-startCum;
+        if(!Number.isFinite(gained)||gained<0){showInlineNotice('结束累计经验仍小于开始累计经验，请检查等级和经验值。测速仍在进行中。','error');return;}
+      }else{
+        expState.speedTestEndTime=endTime;expState.speedTestActive=false;currentOcrDiagnostic=null;
+        // 结束测速后继续展开经验效率分析，保留本次成绩供查看。
+        calcText.classList.add('show-results');
+        expState.speedTestSnapshot=null;
+        updateSpeedToggleState();updateExpUI(expState.lv,expState.expVal,expState.expPct);
+        showInlineNotice('本次测速已结束，但结束数据无效，因此未生成历史记录，也未计入账号累计经验。','error');
+        appLog('WARN','[测速] 已结束但未归档：结束OCR数据无效或经验增量为负数');
+        return;
+      }
+    }
+    expState.speedTestEndTime=endTime;expState.speedTestActive=false;currentOcrDiagnostic=null;
+    // 结束测速后继续展开经验效率分析，保留本次成绩供查看。
+    calcText.classList.add('show-results');
+    var startMeta=expState.speedTestStartMeta||{};
+    var endAdjustmentAudit={time:endTime,stage:'结束测速人工确认',ocrOriginal:{lv:endOcr.lv,exp:endOcr.exp,pct:endOcr.pct},confirmed:{lv:endLv,exp:endExp,pct:endPct},
+      changed:{lv:endLv!==endOcr.lv,exp:endExp!==endOcr.exp},source:endSource,manuallyAdjusted:!!endAdjusted};
+    expState.speedTestSnapshot={lv:endLv,baseLv:expState.baseLv,baseCumulativeExp:startCum,gainedExp:gained,
+      expVal:endExp,expPct:endPct,baseExp:expState.baseExp,basePct:expState.basePct,baseTime:expState.baseTime,endTime:endTime,endAdjustmentAudit:endAdjustmentAudit,
+      startOcrOriginal:startMeta.ocrOriginal||null,endOcrOriginal:endOcr,startCorrectionStatus:startMeta.source||'OCR',endCorrectionStatus:endSource,
+      startManuallyAdjusted:!!startMeta.manuallyAdjusted,endManuallyAdjusted:endAdjusted,manualCurrentMeta:expState.manualCurrentMeta||null,diagnosticSamples:speedDiagnosticSamples.slice()};
+    expState.lv=endLv;expState.expVal=endExp;expState.expPct=endPct;
+    updateSpeedToggleState();
+    try{addSpeedHistory(expState.speedTestSnapshot);}catch(historyError){appLog('ERROR','[测速] 历史归档异常',historyError);showInlineNotice('测速已结束，但历史记录保存时发生异常。请立即导出识别日志并检查浏览器存储。','error');}
+    updateExpUI(endLv,endExp,endPct);
+    showInlineNotice('测速已结束：本次获得 '+Math.round(gained).toLocaleString()+' EXP。','');
+    appLog('INFO', '[测速] 结束 | 时长='+elapsed.toFixed(1)+'秒 | 累计经验变化='+Math.round(gained)+' | 每小时经验='+Math.round(elapsed>0?gained/elapsed*3600:0));
+  };
+  updateSpeedToggleState();
+  renderSpeedHistory();
+  var historyDialog=document.getElementById('historyDialog');
+  document.getElementById('historyOpenBtn').onclick=function(){renderSpeedHistory();if(historyDialog&&!historyDialog.open)historyDialog.showModal();};
+  document.getElementById('historyCloseBtn').onclick=function(){if(historyDialog&&historyDialog.open)historyDialog.close();};
+  historyDialog.addEventListener('click',function(event){if(event.target===historyDialog)historyDialog.close();});
+  tick();
+</script>
+
+<script>
+  (function(){
+    const $=id=>document.getElementById(id);
+    const bosses=[
+      {name:'红蜗牛王',min:45,win:15},{name:'树妖王',min:45,win:15},{name:'巨居蟹',min:45,win:15},
+      {name:'浮士德',min:45,win:15},{name:'蘑菇王',min:40,win:20},{name:'多尔',min:45,win:15},
+      {name:'无魂蘑菇王',min:40,win:20},{name:'蝙蝠怪',min:240,win:120},{name:'驮狼雪人',min:45,win:120},{name:'艾利杰',min:45,win:15}
+    ];
+    const storeKey='maple_boss_tracker_full_v1';
+    const visibilityKey='maple_boss_tracker_section_hidden_v1';
+    const voiceKey='maple_boss_voice_enabled_v1';
+    const voiceNoticeKey='maple_boss_voice_last_notice_v1';
+    let voiceEnabled=false;
+    try{voiceEnabled=localStorage.getItem(voiceKey)==='1';}catch(e){}
+    let data={records:{},rules:{}};
+    try{
+      const saved=JSON.parse(localStorage.getItem(storeKey)||'{}');
+      data.rules=saved.rules||{};
+      const oldRecords=saved.records||{};
+      Object.keys(oldRecords).forEach(k=>{
+        const parts=k.split('|');
+        if(parts.length>=3){
+          const newKey=parts.slice(1).join('|'),rec=oldRecords[k];
+          if(!data.records[newKey]||Number(rec.kill)>Number(data.records[newKey].kill))data.records[newKey]=rec;
+        }else data.records[k]=oldRecords[k];
+      });
+    }catch(e){}
+    const key=(boss,ch)=>boss+'|'+ch;
+    const defaultRule=b=>({min:b.min,win:b.win});
+    const getRule=b=>Object.assign({},defaultRule(bosses.find(x=>x.name===b)||bosses[0]),data.rules[b]||{});
+    const save=()=>{try{localStorage.setItem(storeKey,JSON.stringify(data));}catch(e){alert('Boss 记录保存失败，请检查浏览器本地存储空间。');}};
+    const pad=n=>String(n).padStart(2,'0');
+    const fmt=ms=>{if(ms<=0)return '00:00:00';let s=Math.floor(ms/1000);return pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60);};
+    const dtLocal=ms=>{const d=new Date(ms);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes());};
+    const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const allRecords=()=>Object.entries(data.records).map(([k,r])=>{
+      const p=k.split('|'),boss=p.slice(0,-1).join('|'),ch=Number(p[p.length-1]),rule=getRule(boss),start=Number(r.kill)+rule.min*60000,end=start+rule.win*60000;
+      return {key:k,boss,ch,rec:r,start,end};
+    }).filter(x=>Number.isFinite(x.start)&&Number.isFinite(x.end));
+    // 普通 Boss 到达刷新窗口后，默认 20 秒内已被击杀；自动将击杀时间推进，
+    // 这样下一轮倒计时会从“假定击杀时间”继续滚动。蝙蝠魔固定时段不走此逻辑。
+    function advanceMissedBossCycles(now){
+      let changed=false;
+      Object.keys(data.records).forEach(k=>{
+        const parts=k.split('|'),boss=parts.slice(0,-1).join('|');
+        if(boss==='蝙蝠魔')return;
+        const rec=data.records[k];if(!rec)return;
+        const rule=getRule(boss),minMs=Math.max(1,Number(rule.min)||1)*60000;
+        let kill=Number(rec.kill);if(!Number.isFinite(kill))return;
+        let guard=0;
+        while(now>=kill+minMs+20000&&guard++<1000){
+          const assumedKill=kill+minMs+20000;
+          kill=assumedKill;
+          rec.kill=assumedKill;
+          rec.autoRolledAt=assumedKill;
+          changed=true;
+        }
+      });
+      if(changed)save();
+    }
+    function updateVoiceButton(){
+      const btn=$('btfVoiceToggle');if(!btn)return;
+      btn.textContent=voiceEnabled?'🔊 语音提醒：开':'🔇 语音提醒：关';
+      btn.classList.toggle('is-on',voiceEnabled);
+      btn.setAttribute('aria-pressed',voiceEnabled?'true':'false');
+      btn.title=voiceEnabled?'Boss 预计刷新前 20 秒播报；点击关闭':'Boss 预计刷新前 20 秒播报；点击开启';
+    }
+    function announceBossRefresh(next,now){
+      if(!voiceEnabled||!next||next.start<=now||next.start-now>20000)return;
+      if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined')return;
+      const noticeId=next.key+'|'+next.start;
+      try{if(localStorage.getItem(voiceNoticeKey)===noticeId)return;}catch(e){}
+      try{
+        localStorage.setItem(voiceNoticeKey,noticeId);
+        const utterance=new SpeechSynthesisUtterance(next.boss+'，预计二十秒后刷新');
+        utterance.lang='zh-CN';utterance.rate=1;utterance.pitch=1;
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(utterance);
+      }catch(e){}
+    }
+    function getBatScheduleCandidate(now){
+      // 蝙蝠魔固定出现时段：每小时 02–07、17–22、32–37、47–52 分
+      const windows=[[2,7],[17,22],[32,37],[47,52]];
+      const base=new Date(now);base.setMinutes(0,0,0);
+      for(let h=0;h<=2;h++){
+        const hourStart=base.getTime()+h*3600000;
+        for(const w of windows){
+          const start=hourStart+w[0]*60000,end=hourStart+w[1]*60000;
+          if(end>=now)return {start,end};
+        }
+      }
+      return null;
+    }
+    function setVisibility(hidden){
+      const body=$('btfBody'),btn=$('btfSectionToggle');
+      if(body)body.classList.toggle('is-hidden',hidden);
+      if(btn){btn.textContent=hidden?'显示':'隐藏';btn.setAttribute('aria-expanded',hidden?'false':'true');btn.title=(hidden?'显示':'隐藏')+' Boss 倒计时';}
+      try{localStorage.setItem(visibilityKey,hidden?'1':'0');}catch(e){}
+    }
+    function render(){
+      const now=Date.now(),filter=$('btfBossFilter').value,batMode=filter==='蝙蝠魔';
+      if(!batMode)advanceMissedBossCycles(now);
+      const d=new Date(now);
+      $('btfBatNow').textContent=d.toLocaleTimeString('zh-CN',{hour12:false});
+      $('btfBatDate').textContent=d.toLocaleDateString('zh-CN',{year:'numeric',month:'2-digit',day:'2-digit',weekday:'short'});
+      const manageBtn=$('btfManageOpen'),refreshBtn=$('btfRefresh'),killBtn=$('btfKillNow'),channel=$('btfMainChannel'),voiceBtn=$('btfVoiceToggle');
+      if(manageBtn)manageBtn.style.display=batMode?'none':'';
+      if(refreshBtn)refreshBtn.style.display=batMode?'none':'';
+      if(killBtn)killBtn.style.display=batMode?'none':'';
+      if(channel)channel.style.display=batMode?'none':'';
+      if(voiceBtn)voiceBtn.style.display=batMode?'none':'';
+      const card=$('btfNext');
+      if(batMode){
+        const candidate=getBatScheduleCandidate(now);
+        if(candidate){
+          const active=now>=candidate.start&&now<=candidate.end;
+          const remaining=active?candidate.end-now:candidate.start-now;
+          $('btfNextState').textContent=active?'蝙蝠魔出现时段 · 本轮结束倒计时':'距离蝙蝠魔下个时段还有';
+          $('btfNextCount').textContent=fmt(remaining);
+          $('btfNextMeta').textContent='固定时段 '+new Date(candidate.start).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false})+'–'+new Date(candidate.end).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false})+' · 每小时 02–07、17–22、32–37、47–52 分';
+          card.classList.toggle('active',active);
+          card.classList.toggle('waiting',!active);
+          $('btfSummary').textContent=active?'出现时段':'等待时段';
+        }else{
+          $('btfNextState').textContent='等待下一次蝙蝠魔出现';
+          $('btfNextCount').textContent='--:--';
+          $('btfNextMeta').textContent='固定时段：每小时 02–07、17–22、32–37、47–52 分';
+          card.classList.remove('active');card.classList.add('waiting');
+          $('btfSummary').textContent='固定刷新';
+        }
+        return;
+      }
+      const all=allRecords().filter(x=>x.end>=now);
+      const candidates=filter==='all'?all:all.filter(x=>x.boss===filter);
+      candidates.sort((a,b)=>a.start-b.start);
+      const next=candidates[0];
+      if(filter!=='all'&&next)announceBossRefresh(next,now);
+      $('btfSummary').textContent=filter==='all'?allRecords().length+' 条频道记录':allRecords().filter(x=>x.boss===filter).length+' 条频道记录';
+      if(!next){
+        $('btfNextState').textContent='尚未记录击杀时间';
+        $('btfNextCount').textContent='--:--';
+        $('btfNextMeta').textContent=filter==='all'?'选择 Boss 和频道后点击“记录击杀”，或通过“频道记录”补录历史':'选择频道后点击“记录击杀”，即可开始该 Boss 的刷新倒计时';
+        card.classList.remove('active');card.classList.add('waiting');
+      }else{
+        const active=now>=next.start&&now<=next.end,remain=Math.max(0,next.start-now);
+        $('btfNextState').textContent=active?'已进入 Boss 可能刷新窗口 · 窗口结束倒计时':remain<=10*60000?'即将刷新':'距离 Boss 刷新还有';
+        $('btfNextCount').textContent=fmt(active?next.end-now:remain);
+        $('btfNextMeta').textContent=next.boss+' · '+next.ch+' 频道 · 预计窗口 '+new Date(next.start).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false})+' ～ '+new Date(next.end).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false})+(next.rec.note?' · '+next.rec.note:'');
+        card.classList.toggle('active',active);
+        card.classList.toggle('waiting',!active);
+      }
+      renderRecords();
+    }
+    function renderRecords(){
+      const list=allRecords().sort((a,b)=>a.start-b.start);
+      $('btfRecordCount').textContent=list.length+' 条';
+      $('btfRecordList').innerHTML=list.length?list.map(x=>'<div class="btf-record"><div><strong>'+esc(x.boss)+' · '+x.ch+' 频道</strong><small>击杀 '+new Date(x.rec.kill).toLocaleString()+' · 预计 '+new Date(x.start).toLocaleString()+'</small></div><button type="button" data-edit="'+esc(x.key)+'">编辑</button><button type="button" data-del="'+esc(x.key)+'">删除</button></div>').join(''):'<div class="btf-empty">暂无频道记录</div>';
+      $('btfRecordList').querySelectorAll('[data-edit]').forEach(btn=>btn.onclick=()=>{
+        const x=list.find(v=>v.key===btn.dataset.edit);if(!x)return;
+        $('btfBoss').value=x.boss;$('btfChannel').value=String(x.ch);$('btfMainChannel').value=String(x.ch);
+        $('btfBossFilter').value=x.boss;syncRule();render();
+        $('btfKillTime').value=dtLocal(x.rec.kill);$('btfNote').value=x.rec.note||'';
+      });
+      $('btfRecordList').querySelectorAll('[data-del]').forEach(btn=>btn.onclick=()=>{
+        if(!confirm('确定删除这条 Boss 频道记录？'))return;delete data.records[btn.dataset.del];save();render();
+      });
+    }
+    function syncRule(){const r=getRule($('btfBoss').value);$('btfMin').value=r.min;$('btfWindow').value=r.win;}
+    $('btfBoss').innerHTML=bosses.map(b=>'<option value="'+esc(b.name)+'">'+esc(b.name)+'</option>').join('');
+    $('btfChannel').innerHTML=Array.from({length:60},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+' 频道</option>').join('');
+    $('btfMainChannel').innerHTML=Array.from({length:60},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+' 频道</option>').join('');
+    $('btfBossFilter').innerHTML='<option value="all">全部 Boss（仅查看）</option><option value="蝙蝠魔">蝙蝠魔（固定时段）</option>'+bosses.filter(b=>b.name!=='蝙蝠怪').map(b=>'<option value="'+esc(b.name)+'">'+esc(b.name)+'</option>').join('');
+    try{
+      const savedBoss=localStorage.getItem('maple_boss_tracker_selected_boss_v1');
+      $('btfBossFilter').value=savedBoss&&Array.from($('btfBossFilter').options).some(o=>o.value===savedBoss)?savedBoss:'红蜗牛王';
+    }catch(e){$('btfBossFilter').value='红蜗牛王';}
+    $('btfMainChannel').value='1';
+    $('btfBossFilter').addEventListener('change',()=>{
+      const selected=$('btfBossFilter').value;
+      try{localStorage.setItem('maple_boss_tracker_selected_boss_v1',selected);}catch(e){}
+      if(selected!=='all'&&selected!=='蝙蝠魔')$('btfBoss').value=selected;
+      syncRule();render();
+    });
+    $('btfMainChannel').addEventListener('change',()=>{$('btfChannel').value=$('btfMainChannel').value;});
+    $('btfBoss').onchange=syncRule;
+    $('btfSaveRule').onclick=()=>{
+      const b=$('btfBoss').value,min=Math.max(1,Math.min(10080,Number($('btfMin').value)||1)),win=Math.max(0,Math.min(10080,Number($('btfWindow').value)||0));
+      data.rules[b]={min,win};save();render();alert('已保存 '+b+' 的刷新规则');
+    };
+    $('btfResetRule').onclick=()=>{delete data.rules[$('btfBoss').value];save();syncRule();render();};
+    $('btfSaveRecord').onclick=()=>{
+      const b=$('btfBoss').value,ch=Number($('btfChannel').value),raw=$('btfKillTime').value,kill=raw?new Date(raw).getTime():NaN;
+      if(!Number.isFinite(kill)){alert('请选择有效的击杀时间');return;}
+      data.records[key(b,ch)]={kill,note:$('btfNote').value.trim()};save();$('btfMainChannel').value=String(ch);$('btfBossFilter').value=b;render();$('btfNote').value='';
+    };
+    $('btfDeleteRecord').onclick=()=>{
+      const k=key($('btfBoss').value,Number($('btfChannel').value));
+      if(!data.records[k]){alert('当前 Boss 和频道还没有记录');return;}
+      if(confirm('确定删除当前 Boss 和频道的记录？')){delete data.records[k];save();render();}
+    };
+    $('btfKillNow').onclick=()=>{
+      const b=$('btfBossFilter').value,ch=Number($('btfMainChannel').value);
+      if(b==='all'||b==='蝙蝠魔'){alert('请先在主界面选择一个可记录击杀时间的 Boss。');return;}
+      data.records[key(b,ch)]={kill:Date.now(),note:''};
+      save();render();
+      const d=new Date();$('btfNextMeta').textContent='已记录 '+b+' · '+ch+' 频道击杀时间：'+d.toLocaleString()+'；刷新倒计时已更新。';
+    };
+    $('btfManageOpen').onclick=()=>{
+      const selected=$('btfBossFilter').value;
+      if(selected!=='all'&&selected!=='蝙蝠魔')$('btfBoss').value=selected;
+      $('btfChannel').value=$('btfMainChannel').value;
+      syncRule();renderRecords();
+      if($('btfManageDialog').showModal)$('btfManageDialog').showModal();else $('btfManageDialog').setAttribute('open','');
+    };
+    $('btfManageClose').onclick=()=>{if($('btfManageDialog').close)$('btfManageDialog').close();else $('btfManageDialog').removeAttribute('open');};
+    $('btfRefresh').onclick=render;
+    $('btfVoiceToggle').onclick=()=>{
+      voiceEnabled=!voiceEnabled;
+      try{localStorage.setItem(voiceKey,voiceEnabled?'1':'0');}catch(e){}
+      if(!voiceEnabled&&'speechSynthesis' in window)window.speechSynthesis.cancel();
+      updateVoiceButton();
+      if(voiceEnabled&&'speechSynthesis' in window){
+        try{const u=new SpeechSynthesisUtterance('Boss 语音提醒已开启');u.lang='zh-CN';window.speechSynthesis.speak(u);}catch(e){}
+      }
+    };
+    updateVoiceButton();
+    $('btfManageDialog').addEventListener('click',e=>{if(e.target===$('btfManageDialog'))$('btfManageDialog').close();});
+    $('btfSectionToggle').addEventListener('click',()=>{
+      const hidden=!$('btfBody').classList.contains('is-hidden');setVisibility(hidden);
+    });
+    let hidden=false;try{hidden=localStorage.getItem(visibilityKey)==='1';}catch(e){}
+    setVisibility(hidden);
+    syncRule();save();render();setInterval(render,1000);
+  })();
+</script>
+</body>
+</html>
