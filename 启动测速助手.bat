@@ -12,7 +12,8 @@ echo.
 
 REM Locate the HTML page in the same folder.
 set "HTML_FILE="
-if exist "%~dp0冒险岛经验助手_UI与经验翻译器优化版.html" set "HTML_FILE=冒险岛经验助手_UI与经验翻译器优化版.html"
+if exist "%~dp0冒险岛经验助手_105级OCR识别修正版.html" set "HTML_FILE=冒险岛经验助手_105级OCR识别修正版.html"
+if not defined HTML_FILE if exist "%~dp0冒险岛经验助手_UI与经验翻译器优化版.html" set "HTML_FILE=冒险岛经验助手_UI与经验翻译器优化版.html"
 if not defined HTML_FILE if exist "%~dp0index.html" set "HTML_FILE=index.html"
 if not defined HTML_FILE (
     REM If there is no index.html, choose the most recently modified HTML file.

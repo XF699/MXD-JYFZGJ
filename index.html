@@ -1250,37 +1250,59 @@
     octx.drawImage(cv,sx,sy,sw,sh,0,0,out.width,out.height);
     const worker=await initOCR();
     var attempts=[], votes={};
-    // 橙色底框上的白字优先按“低色差+高亮度”提取，避免橙色背景与白字在灰度阈值下粘连。
-    for(var threshold of [125,145,165,185]){
+    // 橙色底框白字采用严格、宽容抗锯齿、亮度/蓝通道三类掩码；针对105/106冲突才追加后两类。
+    async function runLevelVariant(threshold,psm,variantName,maskMode){
       var variant=document.createElement('canvas');variant.width=out.width;variant.height=out.height;
       var vctx=variant.getContext('2d',{willReadFrequently:true});vctx.imageSmoothingEnabled=false;vctx.drawImage(out,0,0);
       var vid=vctx.getImageData(0,0,variant.width,variant.height),vd=vid.data;
       for(var vi=0;vi<vd.length;vi+=4){
         var rr=vd[vi],gg=vd[vi+1],bb=vd[vi+2];
-        var minc=Math.min(rr,gg,bb),maxc=Math.max(rr,gg,bb);
-        // 白色/浅色数字通常三个通道都高且色差较小；橙色底色因蓝通道低而被排除。
-        var isWhite=minc>threshold && (maxc-minc)<105;
+        var minc=Math.min(rr,gg,bb),maxc=Math.max(rr,gg,bb),gray=.299*rr+.587*gg+.114*bb;
+        // strict：保留旧版高纯度白字掩码；soft：放宽抗锯齿边缘，避免白字边缘被削掉；
+        // luma：按亮度与蓝通道共同筛选，减少橙色底色干扰，同时保留偏暖色的白字边缘。
+        var isWhite=maskMode==='strict'
+                ? (minc>threshold && (maxc-minc)<105)
+                : maskMode==='soft'
+                        ? (minc>threshold && (maxc-minc)<150)
+                        : (gray>threshold && bb>threshold*.48 && (rr-bb)<155 && (gg-bb)<135);
         var vv=isWhite?255:0;
         vd[vi]=vd[vi+1]=vd[vi+2]=vv;vd[vi+3]=255;
       }
       vctx.putImageData(vid,0,0);
-      for(const psm of ['7','8','10']){
-        const result=await worker.recognize(variant,{tessedit_pageseg_mode:psm,tessedit_char_whitelist:'0123456789'});
-        const raw=String((result.data&&result.data.text)||'').trim();
-        const confidence=Number(result.data&&result.data.confidence)||0;
-        const compact=raw.replace(/[^0-9]/g,'');
-        const match=compact.match(/\d{2,3}/);
-        const level=match?parseInt(match[0],10):null;
-        attempts.push({threshold:threshold,psm:psm,text:raw,confidence:confidence,match:match?match[0]:null});
-        if(Number.isInteger(level)&&level>=10&&level<=120&&confidence>=30){
-          if(!votes[level])votes[level]={count:0,confidence:0,examples:[]};
-          votes[level].count++;votes[level].confidence+=confidence;votes[level].examples.push({threshold:threshold,psm:psm,raw:raw,confidence:confidence});
-        }
+      const result=await worker.recognize(variant,{tessedit_pageseg_mode:psm,tessedit_char_whitelist:'0123456789'});
+      const raw=String((result.data&&result.data.text)||'').trim();
+      const confidence=Number(result.data&&result.data.confidence)||0;
+      const compact=raw.replace(/[^0-9]/g,'');
+      const match=compact.match(/\d{2,3}/);
+      const level=match?parseInt(match[0],10):null;
+      attempts.push({threshold:threshold,psm:psm,variant:variantName,text:raw,confidence:confidence,match:match?match[0]:null});
+      if(Number.isInteger(level)&&level>=10&&level<=120&&confidence>=30){
+        if(!votes[level])votes[level]={count:0,confidence:0,examples:[]};
+        votes[level].count++;votes[level].confidence+=confidence;
+        votes[level].examples.push({threshold:threshold,psm:psm,variant:variantName,raw:raw,confidence:confidence});
       }
+    }
+    // 第一轮保持原有严格白字提取；避免每帧无条件增加大量OCR耗时。
+    for(var threshold of [125,145,165,185]) for(const psm of ['7','8','10']){
+      await runLevelVariant(threshold,psm,'strict-white','strict');
+    }
+    // 105/106 是本次已知混淆组合：仅在首轮出现这两个候选时，追加两种不同的抗锯齿提取方式，
+    // 不直接把 106 改成 105，而是让不同图像处理结果参与交叉判断。
+    if(votes[105]||votes[106]){
+      for(var softThreshold of [125,155]) for(const softPsm of ['7','10'])
+        await runLevelVariant(softThreshold,softPsm,'soft-white','soft');
+      for(var lumaThreshold of [135,165]) for(const lumaPsm of ['7','10'])
+        await runLevelVariant(lumaThreshold,lumaPsm,'luma-white','luma');
     }
     lastLvRecognitionDetail.attempts=attempts;
     lastLvRecognitionDetail.votes=votes;
     var ranked=Object.keys(votes).map(function(k){return {level:Number(k),count:votes[k].count,avgConfidence:votes[k].confidence/votes[k].count};}).sort(function(a,b){return b.count-a.count||b.avgConfidence-a.avgConfidence;});
+    if(votes[105]&&votes[106]){
+      lastLvRecognitionDetail.rawText='105/106候选同时出现：'+JSON.stringify({105:votes[105],106:votes[106]});
+      lastLvRecognitionDetail.failure='105与106在不同图像预处理结果中发生冲突，等待EXP经验表证据及后续帧复核';
+      appLog('WARN','[LV识别] 105/106候选冲突，本帧不输出等级，避免把数字5误判为6。',votes[105],votes[106]);
+      return null;
+    }
     if(ranked.length && (ranked[0].count>=2)){
       var winner=ranked[0];lastLvRecognitionDetail.rawText=votes[winner.level].examples.map(function(x){return x.raw;}).join(' | ');
       lastLvRecognitionDetail.confidence=winner.avgConfidence;lastLvRecognitionDetail.level=winner.level;
@@ -1429,6 +1451,22 @@
     return {expVal:null,expPct:null};
   }
 
+  // 首次初始化时没有 levelHint，利用同一帧 EXP 数字与百分比对 CMS079 经验表做独立交叉校验。
+  // 只有唯一匹配才形成等级证据；无匹配/多重匹配时不猜测，也不覆盖等级OCR。
+  function inferLevelFromExpPair(expVal,expPct){
+    if(expVal==null||expPct==null||!Number.isFinite(Number(expVal))||!Number.isFinite(Number(expPct)))return null;
+    var matches=[];
+    for(var level=10;level<=120;level++){
+      var total=Number(CMS079_LEVEL_EXP[level]);
+      if(!total||Number(expVal)<0||Number(expVal)>=total)continue;
+      var diff=Math.abs(Number(expVal)/total*100-Number(expPct));
+      if(diff<=0.12)matches.push({level:level,diff:diff});
+    }
+    matches.sort(function(a,b){return a.diff-b.diff;});
+    if(matches.length===1||(matches.length>1&&matches[0].diff+0.025<matches[1].diff))return matches[0].level;
+    return null;
+  }
+
   /* 等级文本解析仅用于诊断；实际等级来自橙色等级框专用识别。 */
   function parseLvText(text){
     var m = String(text || '').match(/LV\.?\s*:?\s*(\d{2,3})(?!\d)/i);
@@ -1540,7 +1578,12 @@
     var lvRawCandidate=null, lv=lvCurrent, voteSnapshot=[], lvSkippedReason='等级未触发重新识别';
     var currentExp=pe.expVal;
     if(lvCurrent==null){
-      if(!levelOcrAttempted){levelRecheckRemaining=3;levelCheckReason='首次识别';levelOcrAttempted=true;lvVotes=[];}
+      if(levelRecheckRemaining<=0){
+        levelRecheckRemaining=3;
+        levelCheckReason=levelOcrAttempted?'首次识别未确认，继续复核':'首次识别';
+        levelOcrAttempted=true;lvVotes=[];
+        appLog('DEBUG', '[LV识别] 尚无稳定等级，启动3帧首次识别复核：',levelCheckReason);
+      }
     }else if(currentExp!=null){
       var required=CMS079_LEVEL_EXP[lvCurrent];
       var expDropped=lastLevelExpForTrigger!=null && currentExp < lastLevelExpForTrigger-Math.max(500,lastLevelExpForTrigger*0.05);
@@ -1564,13 +1607,17 @@
         lvVotes.forEach(function(v){freq[v]=(freq[v]||0)+1;if(freq[v]>bestN){bestN=freq[v];best=v;}});
         voteSnapshot=lvVotes.slice();
         var expEvidenceLevel=Number(lastExpParseDetail&&lastExpParseDetail.bestAttempt&&lastExpParseDetail.bestAttempt.matchedLevel)||null;
-        var levelEvidenceAgrees=(lvCurrent==null)||(best===Number(lvCurrent))||(expEvidenceLevel===best);
-        if(bestN>=2 && (lvCurrent==null || best>lvCurrent) && levelEvidenceAgrees){
+        if(lvCurrent==null&&!expEvidenceLevel)expEvidenceLevel=inferLevelFromExpPair(pe.expVal,pe.expPct);
+        var requiredLevelVotes=lvCurrent==null?3:2;
+        // 首次识别如果候选为106，必须有独立EXP经验表证据支持；没有证据时宁可暂不锁定，也不把105的5误当成6。
+        // 任何明确的EXP等级证据与OCR候选冲突，都不允许通过下面的兜底分支绕过。
+        var levelEvidenceAgrees=(lvCurrent==null)
+                ? (expEvidenceLevel!=null?expEvidenceLevel===best:best!==106)
+                : (best===Number(lvCurrent)||expEvidenceLevel===best);
+        if(bestN>=requiredLevelVotes && (lvCurrent==null || best>lvCurrent) && levelEvidenceAgrees){
+          var wasInitialLevel=(lvCurrent==null);
           lv=best;lvCurrent=best;levelRecheckRemaining=0;lvVotes=[];levelThresholdTriggeredForLevel=null;lastDropTriggerExp=null;levelRecheckCooldown=0;
-          appLog('DEBUG', '[LV识别] 升级后等级已通过等级OCR多票与EXP百分比经验表双重确认并锁定：',lvCurrent);
-        }else if(lvCurrent==null && bestN>=2){
-          lv=best;lvCurrent=best;levelRecheckRemaining=0;lvVotes=[];
-          appLog('DEBUG', '[LV识别] 首次等级已确认并锁定：',lvCurrent);
+          appLog('DEBUG', wasInitialLevel?'[LV识别] 首次等级通过3帧一致性及必要的EXP证据校验并锁定：':'[LV识别] 升级后等级已通过等级OCR多票与EXP百分比经验表双重确认并锁定：',lvCurrent);
         }else{
           lv=lvCurrent;levelRecheckRemaining--;
           appLog('DEBUG', '[LV识别] 本帧候选未形成新的等级确认，剩余复核帧数：',levelRecheckRemaining,'当前等级保持：',lvCurrent);
@@ -1587,7 +1634,7 @@
     var frameDiagnostic={
       t:frameStarted,videoWidth:videoEl.videoWidth,videoHeight:videoEl.videoHeight,
       lvRegion:JSON.stringify(AREA_LV),lvRawText:lvRawCandidate==null?'（本帧跳过等级OCR）':String(lvDetail.rawText||'').slice(0,160),lvRawCandidate:lvRawCandidate,lvFinal:lv,
-      lvVotesText:JSON.stringify({votes:voteSnapshot,required:1,window:LV_VOTE_FRAMES,stable:lvCurrent,remaining:levelRecheckRemaining,reason:lvSkippedReason}),
+      lvVotesText:JSON.stringify({votes:voteSnapshot,required:lvCurrent==null?3:2,window:LV_VOTE_FRAMES,stable:lvCurrent,remaining:levelRecheckRemaining,reason:lvSkippedReason,expEvidenceLevel:inferLevelFromExpPair(pe.expVal,pe.expPct)}),
       lvAttempts:lvRawCandidate==null?'[]':JSON.stringify(lvDetail.attempts||[]),lvCandidatesText:lvRawCandidate==null?'[]':JSON.stringify(lvDetail.candidates||[]),
       lvChosenText:lvRawCandidate==null?'null':JSON.stringify(lvDetail.chosen||null),lvFailure:lvRawCandidate==null?lvSkippedReason:(lvDetail.failure||''),
       expRegion:JSON.stringify(AREA_EXP_STATUS),expRecognition:JSON.stringify({bestAttempt:expDetail.bestAttempt||null,bestText:expDetail.bestText||'',candidateSummary:expDetail.candidateSummary||[],attempts:(expDetail.attempts||[]).map(function(a){return {threshold:a.threshold,psm:a.psm,confidence:a.confidence,text:a.text,expVal:a.expVal,expPct:a.expPct,matchedLevel:a.matchedLevel,rejectReason:a.rejectReason,digitCorrection:a.digitCorrection||null};})}).slice(0,7000),expBestText:expDetail.bestText||'',expCandidateSummary:JSON.stringify(expDetail.candidateSummary||[]).slice(0,1800),allRawText:String(allText||'').slice(0,500),expTail:String(expDetail.bestText||'').slice(0,240),expRawMatch:expDetail.expRawMatch||'',pctRawMatch:expDetail.pctRawMatch||'',
