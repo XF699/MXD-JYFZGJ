@@ -226,12 +226,27 @@
   /* 蝙蝠魔 / 上船倒计时：单卡交替、极简展示 */
   #btfBatPanel{padding:14px 12px 16px}
   #btfBatPanel .btf-bat-card{min-height:116px;padding:15px 12px 13px;border:1px solid #d9e4ed;border-radius:13px;background:#f8fbfd;text-align:center}
-  #btfBatPanel .btf-bat-caption{font-size:15px;font-weight:900;letter-spacing:.5px;color:#54718d}
-  #btfBatPanel .btf-bat-countdown{margin-top:7px;font-size:clamp(34px,5vw,44px);font-weight:950;line-height:1.2;letter-spacing:1px;font-variant-numeric:tabular-nums;color:#315e9c}
+  #btfBatPanel .btf-bat-caption{font-size:18px;font-weight:950;letter-spacing:.8px;color:#456b91}
+  #btfBatPanel .btf-bat-countdown{margin-top:9px;font-size:clamp(40px,5.5vw,50px);font-weight:1000;line-height:1.15;letter-spacing:1.5px;font-variant-numeric:tabular-nums;color:#245b9a;text-shadow:0 1px 0 rgba(255,255,255,.9)}
   #btfBatPanel .btf-bat-card.is-active{background:#fff8e9;border-color:#e8c77c}
   #btfBatPanel .btf-bat-card.is-active .btf-bat-caption{color:#98651c}
   #btfBatPanel .btf-bat-card.is-active .btf-bat-countdown{color:#a85c09}
   @media(max-width:520px){#btfBatPanel{padding:10px}#btfBatPanel .btf-bat-card{min-height:100px}}
+  /* 蝙蝠魔狩猎统计：沿用原版蓝紫色卡片语言，四项独立累加 */
+  #btfBatStats{margin:12px 12px 4px;padding:12px;border:1px solid #d9e4ed;border-radius:13px;background:rgba(248,251,255,.88)}
+  #btfBatStats .btf-stats-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  #btfBatStats .btf-stats-title{font-size:13px;font-weight:900;color:#456789}
+  #btfBatStats .btf-stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  #btfBatStats .btf-stat-item{min-width:0;padding:10px 8px 9px;border:1px solid #e0e9f1;border-radius:10px;background:#fff;text-align:center}
+  #btfBatStats .btf-stat-label{font-size:11px;font-weight:800;color:#71869b;white-space:nowrap}
+  #btfBatStats .btf-stat-value{margin:3px 0 7px;font-size:25px;line-height:1.1;font-weight:950;color:#315e8e;font-variant-numeric:tabular-nums}
+  #btfBatStats .btf-stat-actions{display:flex;justify-content:center;gap:8px;margin-top:7px}
+  #btfBatStats .btf-stat-add,#btfBatStats .btf-stat-sub{width:34px;height:30px;padding:0;border:1px solid #bfd5e8;border-radius:8px;background:#f2f8fd;color:#315e8e;font-size:19px;line-height:1;font-weight:800;cursor:pointer}
+  #btfBatStats .btf-stat-add:hover,#btfBatStats .btf-stat-sub:hover{background:#e5f1fb;border-color:#8eb8dc}
+  #btfBatStats .btf-stat-sub:disabled{opacity:.3;cursor:not-allowed}
+  #btfBatStats .btf-stats-foot{display:flex;justify-content:flex-end;margin-top:9px}
+  #btfBatStats .btf-stats-reset{padding:5px 12px;border:1px solid #e2caca;border-radius:8px;background:#fffafa;color:#a45b5b;font-size:12px;font-weight:800;cursor:pointer}
+  @media(max-width:520px){#btfBatStats{margin:10px 10px 4px;padding:10px}#btfBatStats .btf-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#btfBatStats .btf-stat-value{font-size:23px}}
 </style>
 </head>
 <body>
@@ -251,9 +266,7 @@
   <header class="brand">
     <div><div class="brand-title">🍁 冒险岛 · 经验效率助手 🍄</div><div class="brand-sub">角色状态、主界面死花计时与升级效率，一页掌握</div></div>
     <div class="precision-clock header-clock" role="timer" aria-label="当前准确时间">
-      <span class="clock-caption">当前时间</span>
       <span class="precision-clock-main" id="btfBatNow">--:--:--</span>
-      <span class="header-date" id="btfBatDate">----</span>
     </div>
     <div class="brand-tools">
       <button type="button" id="layoutModeToggle" class="layout-mode-toggle" aria-pressed="false">布局：左右</button>
@@ -310,6 +323,16 @@
               <div class="btf-bat-caption" id="btfBatState">蝙蝠魔快出现</div>
               <div class="btf-bat-countdown" id="btfBatCount">--:--:--</div>
             </div>
+          </div>
+          <div id="btfBatStats" style="display:none" aria-label="蝙蝠魔狩猎统计">
+            <div class="btf-stats-head"><span class="btf-stats-title">蝙蝠魔收获</span></div>
+            <div class="btf-stats-grid">
+              <div class="btf-stat-item"><div class="btf-stat-label">登船次数</div><div class="btf-stat-value" id="btfStatBoat">0</div><div class="btf-stat-actions"><button type="button" class="btf-stat-sub" data-btf-stat="boat" data-btf-delta="-1" aria-label="登船次数减一">−</button><button type="button" class="btf-stat-add" data-btf-stat="boat" data-btf-delta="1" aria-label="登船次数加一">+</button></div></div>
+              <div class="btf-stat-item"><div class="btf-stat-label">蝙蝠魔击杀</div><div class="btf-stat-value" id="btfStatKills">0</div><div class="btf-stat-actions"><button type="button" class="btf-stat-sub" data-btf-stat="kills" data-btf-delta="-1" aria-label="击杀数减一">−</button><button type="button" class="btf-stat-add" data-btf-stat="kills" data-btf-delta="1" aria-label="击杀数加一">+</button></div></div>
+              <div class="btf-stat-item"><div class="btf-stat-label">掉落卷轴</div><div class="btf-stat-value" id="btfStatScrolls">0</div><div class="btf-stat-actions"><button type="button" class="btf-stat-sub" data-btf-stat="scrolls" data-btf-delta="-1" aria-label="卷轴数减一">−</button><button type="button" class="btf-stat-add" data-btf-stat="scrolls" data-btf-delta="1" aria-label="卷轴数加一">+</button></div></div>
+              <div class="btf-stat-item"><div class="btf-stat-label">掉落月牙</div><div class="btf-stat-value" id="btfStatMoons">0</div><div class="btf-stat-actions"><button type="button" class="btf-stat-sub" data-btf-stat="moons" data-btf-delta="-1" aria-label="月牙数减一">−</button><button type="button" class="btf-stat-add" data-btf-stat="moons" data-btf-delta="1" aria-label="月牙数加一">+</button></div></div>
+            </div>
+            <div class="btf-stats-foot"><button type="button" id="btfStatsReset" class="btf-stats-reset">清除</button></div>
           </div>
           <div class="bat-timer-layout boss-refresh-grid" id="btfNormalCards">
             <div class="bat-window-card waiting boss-channel-card" id="btfNext" aria-live="polite">
@@ -2023,6 +2046,19 @@
     const visibilityKey='maple_boss_tracker_section_hidden_v1';
     const voiceKey='maple_boss_voice_enabled_v1';
     const voiceNoticeKey='maple_boss_voice_last_notice_v1';
+    const batStatsKey='maple_bat_hunt_stats_v1';
+    const batStatsDefaults={boat:0,kills:0,scrolls:0,moons:0};
+    let batStats=Object.assign({},batStatsDefaults);
+    try{
+      const savedStats=JSON.parse(localStorage.getItem(batStatsKey)||'{}');
+      Object.keys(batStatsDefaults).forEach(k=>{const n=Number(savedStats[k]);batStats[k]=Number.isFinite(n)&&n>=0?Math.floor(n):0;});
+    }catch(e){}
+    function saveBatStats(){try{localStorage.setItem(batStatsKey,JSON.stringify(batStats));}catch(e){alert('蝙蝠魔统计保存失败，请检查浏览器本地存储空间。');}}
+    function renderBatStats(){
+      const ids={boat:'btfStatBoat',kills:'btfStatKills',scrolls:'btfStatScrolls',moons:'btfStatMoons'};
+      Object.keys(ids).forEach(k=>{const el=$(ids[k]);if(el)el.textContent=batStats[k].toLocaleString('zh-CN');});
+      document.querySelectorAll('[data-btf-stat][data-btf-delta="-1"]').forEach(btn=>{btn.disabled=batStats[btn.getAttribute('data-btf-stat')]<=0;});
+    }
     let voiceEnabled=false;
     try{voiceEnabled=localStorage.getItem(voiceKey)==='1';}catch(e){}
     let data={records:{},rules:{}};
@@ -2145,7 +2181,6 @@
       if(!batMode)advanceMissedBossCycles(now);
       const d=new Date(now);
       $('btfBatNow').textContent=d.toLocaleTimeString('zh-CN',{hour12:false});
-      $('btfBatDate').textContent=d.toLocaleDateString('zh-CN',{year:'numeric',month:'2-digit',day:'2-digit',weekday:'short'});
       $('btfSelectedBossName').textContent=filter==='all'?'请选择具体 Boss':filter;
       const manageBtn=$('btfManageOpen'),refreshBtn=$('btfRefresh'),killBtn=$('btfKillNow'),channel=$('btfMainChannel'),voiceBtn=$('btfVoiceToggle');
       if(manageBtn)manageBtn.style.display=batMode?'none':'';
@@ -2154,12 +2189,13 @@
       if(channel)channel.style.display=(batMode||filter==='all')?'none':'';
       if(voiceBtn)voiceBtn.style.display=(batMode||filter==='all')?'none':'';
       const card=$('btfNext'),otherCard=$('btfOtherNext');
-      const batPanel=$('btfBatPanel'),normalCards=$('btfNormalCards'),selectedName=$('btfSelectedBossName');
+      const batPanel=$('btfBatPanel'),normalCards=$('btfNormalCards'),selectedName=$('btfSelectedBossName'),batStatsPanel=$('btfBatStats');
       if(batMode){
         otherCard.style.display='none';
+        if(batStatsPanel)batStatsPanel.style.display='block';
         if(batPanel)batPanel.style.display='block';
         if(normalCards)normalCards.style.display='none';
-        if(selectedName)selectedName.style.display=''; // 蝙蝠魔模式也保留上方的大号 Boss 名称
+        if(selectedName)selectedName.style.display='none'; // 蝙蝠魔名称已包含在状态文案中，避免重复
         const bat=getBatScheduleCandidate(now),boat=getBoatScheduleCandidate(now);
         const batActive=!!(bat&&now>=bat.start&&now<=bat.end);
         const boatActive=!!(boat&&now>=boat.start&&now<=boat.end);
@@ -2177,10 +2213,10 @@
           $('btfSummary').textContent=boatActive?'正在上船':near?'快上船':'准备上船';
         }else if(bat){
           const remain=batActive?bat.end-now:bat.start-now;
-          $('btfBatState').textContent=batActive?'正在出现':'蝙蝠魔快出现';
+          $('btfBatState').textContent=batActive?'蝙蝠魔正在出现':'蝙蝠魔快出现';
           $('btfBatCount').textContent=fmt(Math.max(0,remain));
           batCard.classList.toggle('is-active',batActive);
-          $('btfSummary').textContent=batActive?'正在出现':'蝙蝠魔快出现';
+          $('btfSummary').textContent=batActive?'蝙蝠魔正在出现':'蝙蝠魔快出现';
         }else{
           $('btfBatState').textContent='蝙蝠魔快出现';$('btfBatCount').textContent='--:--:--';
           $('btfSummary').textContent='蝙蝠魔快出现';
@@ -2188,6 +2224,7 @@
         return;
       }
       if(batPanel)batPanel.style.display='none';
+      if(batStatsPanel)batStatsPanel.style.display='none';
       if(normalCards)normalCards.style.display='';
       if(selectedName)selectedName.style.display='';
       otherCard.style.display='';
@@ -2278,6 +2315,17 @@
       updateVoiceButton();
 
     };
+    document.querySelectorAll('[data-btf-stat][data-btf-delta]').forEach(btn=>btn.addEventListener('click',()=>{
+      const field=btn.getAttribute('data-btf-stat'),delta=Number(btn.getAttribute('data-btf-delta'));
+      if(!Object.prototype.hasOwnProperty.call(batStats,field)||!Number.isFinite(delta))return;
+      batStats[field]=Math.max(0,Math.min(Number.MAX_SAFE_INTEGER,batStats[field]+delta));
+      saveBatStats();renderBatStats();
+    }));
+    $('btfStatsReset').addEventListener('click',()=>{
+      if(!confirm('确定清除本轮蝙蝠魔收获吗？登船次数、击杀数、卷轴和月牙都会归零。'))return;
+      batStats=Object.assign({},batStatsDefaults);saveBatStats();renderBatStats();
+    });
+    renderBatStats();
     updateVoiceButton();
     $('btfManageDialog').addEventListener('click',e=>{if(e.target===$('btfManageDialog'))$('btfManageDialog').close();});
     $('btfSectionToggle').addEventListener('click',()=>{
