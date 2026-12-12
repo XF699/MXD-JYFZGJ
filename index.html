@@ -222,6 +222,16 @@
     .header-clock{position:static;transform:none;order:2;margin:6px auto}
     .brand-tools{order:3;width:100%;justify-content:flex-start}
   }
+
+  /* 蝙蝠魔 / 上船倒计时：单卡交替、极简展示 */
+  #btfBatPanel{padding:14px 12px 16px}
+  #btfBatPanel .btf-bat-card{min-height:116px;padding:15px 12px 13px;border:1px solid #d9e4ed;border-radius:13px;background:#f8fbfd;text-align:center}
+  #btfBatPanel .btf-bat-caption{font-size:15px;font-weight:900;letter-spacing:.5px;color:#54718d}
+  #btfBatPanel .btf-bat-countdown{margin-top:7px;font-size:clamp(34px,5vw,44px);font-weight:950;line-height:1.2;letter-spacing:1px;font-variant-numeric:tabular-nums;color:#315e9c}
+  #btfBatPanel .btf-bat-card.is-active{background:#fff8e9;border-color:#e8c77c}
+  #btfBatPanel .btf-bat-card.is-active .btf-bat-caption{color:#98651c}
+  #btfBatPanel .btf-bat-card.is-active .btf-bat-countdown{color:#a85c09}
+  @media(max-width:520px){#btfBatPanel{padding:10px}#btfBatPanel .btf-bat-card{min-height:100px}}
 </style>
 </head>
 <body>
@@ -291,7 +301,17 @@
             <button type="button" id="btfRefresh">刷新</button>
           </div>
           <div class="boss-selected-name" id="btfSelectedBossName">红蜗牛王</div>
-          <div class="bat-timer-layout boss-refresh-grid">
+          <div id="btfBatPanel" class="btf-bat-panel" style="display:none" aria-live="polite">
+            <div id="btfBoatCard" class="btf-bat-card" style="display:none">
+              <div class="btf-bat-caption" id="btfBoatState">准备上船</div>
+              <div class="btf-bat-countdown" id="btfBoatCount">--:--:--</div>
+            </div>
+            <div id="btfBatCard" class="btf-bat-card" style="display:none">
+              <div class="btf-bat-caption" id="btfBatState">蝙蝠魔快出现</div>
+              <div class="btf-bat-countdown" id="btfBatCount">--:--:--</div>
+            </div>
+          </div>
+          <div class="bat-timer-layout boss-refresh-grid" id="btfNormalCards">
             <div class="bat-window-card waiting boss-channel-card" id="btfNext" aria-live="polite">
               <div class="boss-channel-label" id="btfNextChannel">第 1 频道</div>
               <div class="bat-state-label" id="btfNextState">当前选择频道刷新时间</div>
@@ -2072,18 +2092,30 @@
         try{localStorage.setItem(voiceNoticeKey,noticeId);}catch(e){}
       }catch(e){}
     }
-    function getBatScheduleCandidate(now){
-      // 蝙蝠魔固定出现时段：每小时 02–07、17–22、32–37、47–52 分
-      const windows=[[2,7],[17,22],[32,37],[47,52]];
+    function getScheduleCandidate(now,windows){
       const base=new Date(now);base.setMinutes(0,0,0);
-      for(let h=0;h<=2;h++){
+      let active=null,next=null;
+      for(let h=-1;h<=2;h++){
         const hourStart=base.getTime()+h*3600000;
         for(const w of windows){
-          const start=hourStart+w[0]*60000,end=hourStart+w[1]*60000;
-          if(end>=now)return {start,end};
+          const start=hourStart+w[0],end=hourStart+w[1];
+          const item={start,end};
+          if(now>=start&&now<=end){
+            if(!active||item.end<active.end)active=item;
+          }else if(start>now&&(!next||start<next.start))next=item;
         }
       }
-      return null;
+      return active||next;
+    }
+    function getBatScheduleCandidate(now){
+      // 蝙蝠魔出现窗口：每小时 02:00–07:00、17:00–22:00、32:00–37:00、47:00–52:00
+      const windows=[[2,7],[17,22],[32,37],[47,52]].map(([a,b])=>[a*60000,b*60000]);
+      return getScheduleCandidate(now,windows);
+    }
+    function getBoatScheduleCandidate(now){
+      // 上船窗口：每小时 10:01–13:59、25:01–28:59、40:01–43:59、55:01–58:59
+      const windows=[[10,13],[25,28],[40,43],[55,58]].map(([a,b])=>[a*60000+1000,b*60000+59999]);
+      return getScheduleCandidate(now,windows);
     }
     function setVisibility(hidden){
       const body=$('btfBody'),btn=$('btfSectionToggle');
@@ -2122,27 +2154,42 @@
       if(channel)channel.style.display=(batMode||filter==='all')?'none':'';
       if(voiceBtn)voiceBtn.style.display=(batMode||filter==='all')?'none':'';
       const card=$('btfNext'),otherCard=$('btfOtherNext');
+      const batPanel=$('btfBatPanel'),normalCards=$('btfNormalCards'),selectedName=$('btfSelectedBossName');
       if(batMode){
         otherCard.style.display='none';
-        $('btfNextChannel').textContent='蝙蝠魔固定时段';
-        const candidate=getBatScheduleCandidate(now);
-        if(candidate){
-          const active=now>=candidate.start&&now<=candidate.end;
-          const remaining=active?candidate.end-now:candidate.start-now;
-          $('btfNextState').textContent=active?'蝙蝠魔出现时段 · 本轮结束倒计时':'距离蝙蝠魔下个时段还有';
-          $('btfNextCount').textContent=fmt(remaining);
-          $('btfNextMeta').textContent='固定时段 '+new Date(candidate.start).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false})+'–'+new Date(candidate.end).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false})+' · 每小时 02–07、17–22、32–37、47–52 分';
-          card.classList.toggle('active',active);card.classList.toggle('waiting',!active);
-          $('btfSummary').textContent=active?'出现时段':'固定时段';
+        if(batPanel)batPanel.style.display='block';
+        if(normalCards)normalCards.style.display='none';
+        if(selectedName)selectedName.style.display=''; // 蝙蝠魔模式也保留上方的大号 Boss 名称
+        const bat=getBatScheduleCandidate(now),boat=getBoatScheduleCandidate(now);
+        const batActive=!!(bat&&now>=bat.start&&now<=bat.end);
+        const boatActive=!!(boat&&now>=boat.start&&now<=boat.end);
+        // 两类窗口按时间先后交替显示：蝙蝠魔结束后切换上船，上船结束后切回蝙蝠魔。
+        const showBoat=boatActive||(!batActive&&boat&&(!bat||boat.start<bat.start));
+        const boatCard=$('btfBoatCard'),batCard=$('btfBatCard');
+        boatCard.style.display=showBoat?'block':'none';
+        batCard.style.display=showBoat?'none':'block';
+        if(showBoat&&boat){
+          const remain=boatActive?boat.end-now:boat.start-now;
+          const near=!boatActive&&remain<=60000;
+          $('btfBoatState').textContent=boatActive?'正在上船':near?'快上船':'准备上船';
+          $('btfBoatCount').textContent=fmt(Math.max(0,remain));
+          boatCard.classList.toggle('is-active',boatActive);
+          $('btfSummary').textContent=boatActive?'正在上船':near?'快上船':'准备上船';
+        }else if(bat){
+          const remain=batActive?bat.end-now:bat.start-now;
+          $('btfBatState').textContent=batActive?'正在出现':'蝙蝠魔快出现';
+          $('btfBatCount').textContent=fmt(Math.max(0,remain));
+          batCard.classList.toggle('is-active',batActive);
+          $('btfSummary').textContent=batActive?'正在出现':'蝙蝠魔快出现';
         }else{
-          $('btfNextState').textContent='等待下一次蝙蝠魔出现';
-          $('btfNextCount').textContent='--:--:--';
-          $('btfNextMeta').textContent='固定时段：每小时 02–07、17–22、32–37、47–52 分';
-          card.classList.remove('active');card.classList.add('waiting');
-          $('btfSummary').textContent='固定刷新';
+          $('btfBatState').textContent='蝙蝠魔快出现';$('btfBatCount').textContent='--:--:--';
+          $('btfSummary').textContent='蝙蝠魔快出现';
         }
         return;
       }
+      if(batPanel)batPanel.style.display='none';
+      if(normalCards)normalCards.style.display='';
+      if(selectedName)selectedName.style.display='';
       otherCard.style.display='';
       const all=allRecords().filter(x=>x.end>=now);
       const bossRecords=filter==='all'?[]:all.filter(x=>x.boss===filter);
