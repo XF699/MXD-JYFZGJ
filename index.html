@@ -211,43 +211,72 @@
       .exp-translator-grid{grid-template-columns:1fr}
       .exp-translator-results{grid-template-columns:repeat(2,minmax(0,1fr))}
     }
-  </style>\n<style>
-  .brand{position:relative;min-height:68px}
-  .header-clock{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1}
-  .brand-tools{margin-left:auto;position:relative;z-index:2}
-  .boss-channel-label{font-size:clamp(18px,2.1vw,24px);font-weight:1000;letter-spacing:.8px;color:#245b91;margin-bottom:3px}
-  #btfOtherNext .boss-channel-label{color:#55789a}
-  @media(max-width:850px){
-    .brand{min-height:0;flex-wrap:wrap}
-    .header-clock{position:static;transform:none;order:2;margin:6px auto}
-    .brand-tools{order:3;width:100%;justify-content:flex-start}
-  }
+  </style>
+  <style>
+    .brand{position:relative;min-height:68px}
+    .header-clock{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1}
+    .brand-tools{margin-left:auto;position:relative;z-index:2}
+    .boss-channel-label{font-size:clamp(18px,2.1vw,24px);font-weight:1000;letter-spacing:.8px;color:#245b91;margin-bottom:3px}
+    #btfOtherNext .boss-channel-label{color:#55789a}
+    @media(max-width:850px){
+      .brand{min-height:0;flex-wrap:wrap}
+      .header-clock{position:static;transform:none;order:2;margin:6px auto}
+      .brand-tools{order:3;width:100%;justify-content:flex-start}
+    }
 
-  /* 蝙蝠魔 / 上船倒计时：单卡交替、极简展示 */
-  #btfBatPanel{padding:14px 12px 16px}
-  #btfBatPanel .btf-bat-card{min-height:116px;padding:15px 12px 13px;border:1px solid #d9e4ed;border-radius:13px;background:#f8fbfd;text-align:center}
-  #btfBatPanel .btf-bat-caption{font-size:18px;font-weight:950;letter-spacing:.8px;color:#456b91}
-  #btfBatPanel .btf-bat-countdown{margin-top:9px;font-size:clamp(40px,5.5vw,50px);font-weight:1000;line-height:1.15;letter-spacing:1.5px;font-variant-numeric:tabular-nums;color:#245b9a;text-shadow:0 1px 0 rgba(255,255,255,.9)}
-  #btfBatPanel .btf-bat-card.is-active{background:#fff8e9;border-color:#e8c77c}
-  #btfBatPanel .btf-bat-card.is-active .btf-bat-caption{color:#98651c}
-  #btfBatPanel .btf-bat-card.is-active .btf-bat-countdown{color:#a85c09}
-  @media(max-width:520px){#btfBatPanel{padding:10px}#btfBatPanel .btf-bat-card{min-height:100px}}
-  /* 蝙蝠魔狩猎统计：沿用原版蓝紫色卡片语言，四项独立累加 */
-  #btfBatStats{margin:12px 12px 4px;padding:12px;border:1px solid #d9e4ed;border-radius:13px;background:rgba(248,251,255,.88)}
-  #btfBatStats .btf-stats-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
-  #btfBatStats .btf-stats-title{font-size:13px;font-weight:900;color:#456789}
-  #btfBatStats .btf-stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-  #btfBatStats .btf-stat-item{min-width:0;padding:10px 8px 9px;border:1px solid #e0e9f1;border-radius:10px;background:#fff;text-align:center}
-  #btfBatStats .btf-stat-label{font-size:11px;font-weight:800;color:#71869b;white-space:nowrap}
-  #btfBatStats .btf-stat-value{margin:3px 0 7px;font-size:25px;line-height:1.1;font-weight:950;color:#315e8e;font-variant-numeric:tabular-nums}
-  #btfBatStats .btf-stat-actions{display:flex;justify-content:center;gap:8px;margin-top:7px}
-  #btfBatStats .btf-stat-add,#btfBatStats .btf-stat-sub{width:34px;height:30px;padding:0;border:1px solid #bfd5e8;border-radius:8px;background:#f2f8fd;color:#315e8e;font-size:19px;line-height:1;font-weight:800;cursor:pointer}
-  #btfBatStats .btf-stat-add:hover,#btfBatStats .btf-stat-sub:hover{background:#e5f1fb;border-color:#8eb8dc}
-  #btfBatStats .btf-stat-sub:disabled{opacity:.3;cursor:not-allowed}
-  #btfBatStats .btf-stats-foot{display:flex;justify-content:flex-end;margin-top:9px}
-  #btfBatStats .btf-stats-reset{padding:5px 12px;border:1px solid #e2caca;border-radius:8px;background:#fffafa;color:#a45b5b;font-size:12px;font-weight:800;cursor:pointer}
-  @media(max-width:520px){#btfBatStats{margin:10px 10px 4px;padding:10px}#btfBatStats .btf-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#btfBatStats .btf-stat-value{font-size:23px}}
-</style>
+    /* 蝙蝠魔 / 上船倒计时：单卡交替、极简展示 */
+    #btfBatPanel{padding:14px 12px 16px}
+    #btfBatPanel .btf-bat-card{min-height:116px;padding:15px 12px 13px;border:1px solid #d9e4ed;border-radius:13px;background:#f8fbfd;text-align:center}
+    #btfBatPanel .btf-bat-caption{font-size:18px;font-weight:950;letter-spacing:.8px;color:#456b91}
+    #btfBatPanel .btf-bat-countdown{margin-top:9px;font-size:clamp(40px,5.5vw,50px);font-weight:1000;line-height:1.15;letter-spacing:1.5px;font-variant-numeric:tabular-nums;color:#245b9a;text-shadow:0 1px 0 rgba(255,255,255,.9)}
+    #btfBatPanel .btf-bat-card.is-active{background:#fff8e9;border-color:#e8c77c}
+    #btfBatPanel .btf-bat-card.is-active .btf-bat-caption{color:#98651c}
+    #btfBatPanel .btf-bat-card.is-active .btf-bat-countdown{color:#a85c09}
+    @media(max-width:520px){#btfBatPanel{padding:10px}#btfBatPanel .btf-bat-card{min-height:100px}}
+    /* 蝙蝠魔狩猎统计：沿用原版蓝紫色卡片语言，四项独立累加 */
+    #btfBatStats{margin:12px 12px 4px;padding:12px;border:1px solid #d9e4ed;border-radius:13px;background:rgba(248,251,255,.88)}
+    #btfBatStats .btf-stats-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+    #btfBatStats .btf-stats-title{font-size:13px;font-weight:900;color:#456789}
+    #btfBatStats .btf-stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+    #btfBatStats .btf-stat-item{min-width:0;padding:10px 8px 9px;border:1px solid #e0e9f1;border-radius:10px;background:#fff;text-align:center}
+    #btfBatStats .btf-stat-label{font-size:11px;font-weight:800;color:#71869b;white-space:nowrap}
+    #btfBatStats .btf-stat-value{margin:3px 0 7px;font-size:25px;line-height:1.1;font-weight:950;color:#315e8e;font-variant-numeric:tabular-nums}
+    #btfBatStats .btf-stat-actions{display:flex;justify-content:center;gap:8px;margin-top:7px}
+    #btfBatStats .btf-stat-add,#btfBatStats .btf-stat-sub{width:34px;height:30px;padding:0;border:1px solid #bfd5e8;border-radius:8px;background:#f2f8fd;color:#315e8e;font-size:19px;line-height:1;font-weight:800;cursor:pointer}
+    #btfBatStats .btf-stat-add:hover,#btfBatStats .btf-stat-sub:hover{background:#e5f1fb;border-color:#8eb8dc}
+    #btfBatStats .btf-stat-sub:disabled{opacity:.3;cursor:not-allowed}
+    #btfBatStats .btf-stats-foot{display:flex;justify-content:flex-end;margin-top:9px}
+    #btfBatStats .btf-stats-reset{padding:5px 12px;border:1px solid #e2caca;border-radius:8px;background:#fffafa;color:#a45b5b;font-size:12px;font-weight:800;cursor:pointer}
+    @media(max-width:520px){#btfBatStats{margin:10px 10px 4px;padding:10px}#btfBatStats .btf-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#btfBatStats .btf-stat-value{font-size:23px}}
+  </style>
+  <style>
+    .btf-bat-record-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-size:10px;color:#8194aa}
+    .btf-bat-record-btn{flex:0 0 auto;min-height:30px;padding:5px 11px;border:1px solid #a9c6e1;border-radius:9px;background:linear-gradient(135deg,#edf7ff,#dceeff);color:#28699f;font-size:11px;font-weight:900}
+    .btf-bat-record-btn:disabled{opacity:.45;cursor:not-allowed}
+    #btfBatStats .btf-stat-item:nth-child(1){background:linear-gradient(145deg,#eaf5ff,#f6fbff);border-color:#b9d7f0}
+    #btfBatStats .btf-stat-item:nth-child(2){background:linear-gradient(145deg,#f0eaff,#fbf8ff);border-color:#d3c2f0}
+    #btfBatStats .btf-stat-item:nth-child(3){background:linear-gradient(145deg,#e8fff5,#f7fffb);border-color:#b4e8d0}
+    #btfBatStats .btf-stat-item:nth-child(4){background:linear-gradient(145deg,#fff4e5,#fffaf3);border-color:#f0d2a9}
+    #btfBatStats .btf-stat-value{background:linear-gradient(120deg,#2878c7,#7955bd,#17a982);-webkit-background-clip:text;background-clip:text;color:transparent}
+    #btfBatStats .btf-stat-delta{display:inline-block;min-height:17px;font-size:10px;font-weight:950;color:#15966b}
+    #btfBatStats .btf-stats-date{font-size:10px;color:#8a9caf}
+    #btfBatStats .btf-stats-foot{gap:7px}
+    #btfBatStats .btf-stats-detail{padding:5px 12px;border:1px solid #bfd8ed;border-radius:8px;background:#f0f7ff;color:#28699f;font-size:12px;font-weight:850}
+    .eff-party-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+    .eff-party-level{display:flex;flex-direction:column;gap:5px;padding:9px;border:1px solid #d7e5f0;border-radius:10px;background:#fff;font-size:11px;font-weight:850;color:#597895}
+    .eff-party-level input{width:100%;min-height:34px;border:1px solid #c7dced;border-radius:8px;padding:6px 8px;font:inherit;color:#284f76}
+    .eff-compare-wrap{margin-top:12px;padding:12px;border:1px solid #d5e4ef;border-radius:12px;background:#fff}
+    .eff-compare-title{font-size:12px;font-weight:950;color:#315e8c;margin-bottom:8px}
+    .eff-compare-results{display:grid;gap:7px}
+    .eff-compare-row{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:8px;align-items:center;padding:8px 9px;border:1px solid #e2ebf2;border-radius:9px;background:#fbfdff;font-size:11px;color:#6b83a0}
+    .eff-compare-row strong{font-size:12px;color:#245b8d;text-align:right;font-variant-numeric:tabular-nums}
+    .eff-compare-row.current{border-color:#a8dec2;background:linear-gradient(100deg,#effff6,#fff)}
+    .eff-compare-row.current strong{color:#13835d}
+    .eff-compare-head{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:8px;padding:0 9px 4px;font-size:10px;color:#91a2b4}
+    .eff-compare-head span:not(:first-child){text-align:right}
+    .eff-empty{padding:15px;text-align:center;color:#91a2b4;font-size:11px}
+    @media(max-width:600px){.eff-party-levels{grid-template-columns:repeat(2,minmax(0,1fr))}.eff-compare-row,.eff-compare-head{grid-template-columns:minmax(0,1.1fr) repeat(2,minmax(0,1fr));gap:5px}.eff-compare-row{font-size:10px}.eff-compare-row strong{font-size:11px}}
+  </style>
 </head>
 <body>
 <details class="python-help" style="max-width:1240px;margin:0 auto 12px">
@@ -322,18 +351,37 @@
             <div id="btfBatCard" class="btf-bat-card" style="display:none">
               <div class="btf-bat-caption" id="btfBatState">蝙蝠魔快出现</div>
               <div class="btf-bat-countdown" id="btfBatCount">--:--:--</div>
+              <div class="btf-bat-record-row"><span id="btfBatRoundStatus">出现窗口内可提交本次收获</span><button type="button" id="btfBatRecordOpen" class="btf-bat-record-btn">＋ 记录</button></div>
             </div>
           </div>
           <div id="btfBatStats" style="display:none" aria-label="蝙蝠魔狩猎统计">
-            <div class="btf-stats-head"><span class="btf-stats-title">蝙蝠魔收获</span></div>
+            <div class="btf-stats-head"><span class="btf-stats-title">今日收获</span><span class="btf-stats-date" id="btfStatsDate"></span></div>
             <div class="btf-stats-grid">
-              <div class="btf-stat-item"><div class="btf-stat-label">登船次数</div><div class="btf-stat-value" id="btfStatBoat">0</div><div class="btf-stat-actions"><button type="button" class="btf-stat-sub" data-btf-stat="boat" data-btf-delta="-1" aria-label="登船次数减一">−</button><button type="button" class="btf-stat-add" data-btf-stat="boat" data-btf-delta="1" aria-label="登船次数加一">+</button></div></div>
-              <div class="btf-stat-item"><div class="btf-stat-label">蝙蝠魔击杀</div><div class="btf-stat-value" id="btfStatKills">0</div><div class="btf-stat-actions"><button type="button" class="btf-stat-sub" data-btf-stat="kills" data-btf-delta="-1" aria-label="击杀数减一">−</button><button type="button" class="btf-stat-add" data-btf-stat="kills" data-btf-delta="1" aria-label="击杀数加一">+</button></div></div>
-              <div class="btf-stat-item"><div class="btf-stat-label">掉落卷轴</div><div class="btf-stat-value" id="btfStatScrolls">0</div><div class="btf-stat-actions"><button type="button" class="btf-stat-sub" data-btf-stat="scrolls" data-btf-delta="-1" aria-label="卷轴数减一">−</button><button type="button" class="btf-stat-add" data-btf-stat="scrolls" data-btf-delta="1" aria-label="卷轴数加一">+</button></div></div>
-              <div class="btf-stat-item"><div class="btf-stat-label">掉落月牙</div><div class="btf-stat-value" id="btfStatMoons">0</div><div class="btf-stat-actions"><button type="button" class="btf-stat-sub" data-btf-stat="moons" data-btf-delta="-1" aria-label="月牙数减一">−</button><button type="button" class="btf-stat-add" data-btf-stat="moons" data-btf-delta="1" aria-label="月牙数加一">+</button></div></div>
+              <div class="btf-stat-item"><div class="btf-stat-label">登船次数</div><div class="btf-stat-value" id="btfStatBoat">0</div><span class="btf-stat-delta" id="btfDeltaBoat"></span></div>
+              <div class="btf-stat-item"><div class="btf-stat-label">蝙蝠魔击杀</div><div class="btf-stat-value" id="btfStatKills">0</div><span class="btf-stat-delta" id="btfDeltaKills"></span></div>
+              <div class="btf-stat-item"><div class="btf-stat-label">掉落卷轴</div><div class="btf-stat-value" id="btfStatScrolls">0</div><span class="btf-stat-delta" id="btfDeltaScrolls"></span></div>
+              <div class="btf-stat-item"><div class="btf-stat-label">掉落月牙</div><div class="btf-stat-value" id="btfStatMoons">0</div><span class="btf-stat-delta" id="btfDeltaMoons"></span></div>
             </div>
-            <div class="btf-stats-foot"><button type="button" id="btfStatsReset" class="btf-stats-reset">清除</button></div>
+            <div class="btf-stats-foot"><button type="button" id="btfStatsReset" class="btf-stats-reset">清除</button><button type="button" id="btfStatsDetails" class="btf-stats-detail">详情</button></div>
           </div>
+          <dialog id="btfBatRecordDialog" class="btf-dialog">
+            <div class="btf-dialog-head"><div><div class="btf-dialog-title" id="btfBatRecordTitle">记录本次蝙蝠魔收获</div><div class="btf-dialog-sub">提交后自动记录登船 1 次和当前时间</div></div><button type="button" id="btfBatRecordClose" class="btf-close" aria-label="关闭">✕</button></div>
+            <div class="btf-dialog-body">
+              <label class="btf-field">本次是否空船
+                <select id="btfBatEmpty"><option value="yes">是，空船</option><option value="no">否，有收获</option></select>
+              </label>
+              <div class="btf-form-grid" id="btfBatLootFields" style="margin-top:12px">
+                <label class="btf-field">蝙蝠魔击杀只数（0–2）<input id="btfBatKillsInput" type="number" min="0" max="2" step="1" value="1"></label>
+                <label class="btf-field">掉落卷轴（张）<input id="btfBatScrollsInput" type="number" min="0" max="99" step="1" value="0"></label>
+                <label class="btf-field">掉落月牙（个）<input id="btfBatMoonsInput" type="number" min="0" max="99" step="1" value="0"></label>
+              </div>
+              <div class="btf-record-actions"><button type="button" id="btfBatRecordSubmit" class="primary">提交记录</button></div>
+            </div>
+          </dialog>
+          <dialog id="btfBatDetailsDialog" class="btf-dialog">
+            <div class="btf-dialog-head"><div><div class="btf-dialog-title">蝙蝠魔记录详情</div><div class="btf-dialog-sub">每条记录最多修正一次；统计按记录自动汇总</div></div><button type="button" id="btfBatDetailsClose" class="btf-close" aria-label="关闭">✕</button></div>
+            <div class="btf-dialog-body"><div id="btfBatDetailsList" class="btf-record-list"></div></div>
+          </dialog>
           <div class="bat-timer-layout boss-refresh-grid" id="btfNormalCards">
             <div class="bat-window-card waiting boss-channel-card" id="btfNext" aria-live="polite">
               <div class="boss-channel-label" id="btfNextChannel">第 1 频道</div>
@@ -380,32 +428,43 @@
     <div class="tip-text">捕获游戏窗口后自动识别。开始测速后显示效率分析，结束后保留本次成绩。</div>
     <div class="calc-info" id="calcText" aria-live="polite"></div>
     <div class="button-row"><button class="captureBtn" id="captureToggle">▣ 捕获窗口 · 开始识别</button><button id="speedToggle" class="speed-toggle idle">▶ 开始测速</button><button type="button" id="expWindowBtn">↗ 窗口化测速</button><button type="button" id="manualAdjustBtn">✎ 人工校准</button><button type="button" id="ocrLogExportBtn">⇩ 导出识别日志</button><button type="button" id="historyOpenBtn" class="history-open-btn">📈 测速历史 <span id="historyCount">0</span></button></div>
-    <section class="exp-translator" id="expTranslator" aria-labelledby="expTranslatorTitle">
+    <section class="exp-translator exp-efficiency" id="expEfficiencyCalc" aria-labelledby="expEfficiencyTitle">
       <div class="exp-translator-head">
-        <div><div class="exp-translator-title" id="expTranslatorTitle">🧮 经验翻译器</div><div class="exp-translator-sub">按当前每小时经验，估算每小时击杀数量，并换算不同经验卡倍率</div></div>
+        <div><div class="exp-translator-title" id="expEfficiencyTitle">🧮 组队经验效率测算</div><div class="exp-translator-sub">以当前测速每小时经验反推击杀量，再按经验分配规则比较其他配置</div></div>
       </div>
       <div class="exp-translator-grid">
-        <label>每小时经验（EXP）<input id="expTransHourly" type="number" min="0" step="1000" placeholder="测速结束后自动填入，也可手动输入"></label>
-        <label>选择怪物<select id="expTransMonster"></select></label>
-        <label>单只怪物经验<input id="expTransMonsterExp" type="number" min="1" step="1" value="46"></label>
-        <label>当前经验卡状态<select id="expTransMultiplier"><option value="1">未开经验卡（1倍）</option><option value="1.5">已开 1.5 倍经验卡</option><option value="2">已开双倍经验卡（2倍）</option></select></label>
+        <label>当前每小时经验（EXP）<input id="effHourly" type="number" min="0" step="1000" placeholder="测速结束后自动带入"></label>
+        <label>选择怪物<select id="effMonster"></select></label>
+        <label>怪物等级（预设参考，可修改）<input id="effMonsterLevel" type="number" min="1" max="200" value="46"></label>
+        <label>怪物基础经验<input id="effMonsterExp" type="number" min="1" step="1" value="46"></label>
+        <label>组队人数<select id="effPartyCount"><option value="1">1 人</option><option value="2">2 人</option><option value="3">3 人</option><option value="4">4 人</option><option value="5">5 人</option><option value="6">6 人</option></select></label>
+        <label>本人位置<select id="effSelfIndex"><option value="0">队员 1（本人）</option></select></label>
+        <label>击杀者<select id="effKillerIndex"><option value="0">队员 1</option></select></label>
+        <label>神圣祈祷（花）<select id="effFlower"><option value="no">未开花</option><option value="yes">已开花</option></select></label>
+        <label>高级会员<select id="effMember"><option value="no">无</option><option value="yes">有（+10%）</option></select></label>
+        <label>当前经验卡<select id="effCard"><option value="1">未开（1.0 倍）</option><option value="1.5">1.5 倍经验卡</option><option value="2">2.0 倍经验卡</option></select></label>
       </div>
-      <div class="exp-translator-results">
-        <div class="exp-translator-kills"><span>估算每小时击杀</span><strong id="expTransKills">-- 只</strong></div>
-        <div><span>不开经验卡</span><strong id="expTransBase">-- EXP/h</strong></div>
-        <div><span>开 1.5 倍卡</span><strong id="expTrans15">-- EXP/h</strong></div>
-        <div><span>开双倍卡</span><strong id="expTrans2">-- EXP/h</strong></div>
+      <div class="eff-party-levels" id="effPartyLevels"></div>
+      <div class="exp-translator-results eff-summary">
+        <div class="exp-translator-kills"><span>反推每小时击杀</span><strong id="effKillsPerHour">-- 只</strong></div>
+        <div><span>当前配置 · 单只经验</span><strong id="effCurrentPerKill">-- EXP</strong></div>
+        <div><span>有效分配人数</span><strong id="effValidCount">-- 人</strong></div>
+        <div><span>当前配置 · 预计经验</span><strong id="effCurrentRate">-- EXP/h</strong></div>
       </div>
-      <div class="exp-translator-note" id="expTransNote">估算假设经验全部来自所选怪物；组队、任务、活动加成或服务器自定义经验会影响结果。怪物经验可手动修改。</div>
+      <div class="eff-compare-wrap">
+        <div class="eff-compare-title">其他配置对比（保持每小时击杀量不变）</div>
+        <div id="effCompareResults" class="eff-compare-results"><div class="eff-empty">输入测速经验并完善队员等级后自动计算。</div></div>
+      </div>
+      <div class="exp-translator-note" id="effRuleNote">资格：同地图、在线且等级 ≥ 怪物等级 −5；不合格队员不参与等级分摊，也不贡献组队人数加成。各加成独立以分配基准计算并分别四舍五入。</div>
     </section>
     <dialog id="historyDialog" class="history-dialog" aria-labelledby="historyDialogTitle"><div class="history-dialog-shell"><div class="history-dialog-top"><div><div class="history-dialog-title" id="historyDialogTitle">📈 测速历史分析</div><div class="history-dialog-sub">完整记录 · 效率趋势 · 历史统计</div></div><button type="button" id="historyCloseBtn" class="history-close-btn" aria-label="关闭测速历史">✕</button></div><div class="runtime-log-controls" aria-label="控制台日志设置"><label class="runtime-log-switch"><input type="checkbox" id="runtimeLogEnabled"> <span>开启控制台日志</span></label><label class="runtime-log-level-label" for="runtimeLogLevel">最低等级</label><select id="runtimeLogLevel" disabled><option value="DEBUG">DEBUG · 详细</option><option value="INFO">INFO · 关键流程</option><option value="WARN">WARN · 警告</option><option value="ERROR">ERROR · 错误</option></select><span class="runtime-log-hint" id="runtimeLogHint">默认关闭，遇到问题时开启</span></div><div id="historyMount" class="history-dialog-content"></div></div></dialog>
     <div class="tip-text" style="padding-top:0;padding-bottom:15px">经验效率以实际识别到的 EXP 增量计算；标准 CMS079 经验表与部分自定义怀旧服可能不同，数据不匹配时会提示并避免错误套表。</div>
   </section>
   <section class="panel exp-table-panel" aria-labelledby="expTableTitle">
-    <div class="header"><div class="title" id="expTableTitle">📚 CMS079 全等级经验表</div><div style="display:flex;align-items:center;gap:9px"><div class="table-meta">Lv.1–120 · 当前等级自动定位</div><button type="button" id="expTableSectionToggle" class="section-visibility-btn" aria-expanded="true">隐藏</button></div></div>
+    <div class="header"><div class="title" id="expTableTitle">📚 CMS079 全等级经验表</div><div style="display:flex;align-items:center;gap:9px"><div class="table-meta">Lv.1–150 · 当前等级自动定位</div><button type="button" id="expTableSectionToggle" class="section-visibility-btn" aria-expanded="true">隐藏</button></div></div>
     <div class="section-body" id="expTableBodySection"><div class="exp-table-toolbar"><div class="exp-table-intro">按等级查看升级所需经验、累计经验与当前进度。数据采用本助手内置 CMS079 表。</div><input id="expTableSearch" type="search" inputmode="numeric" placeholder="搜索等级，例如 37" aria-label="搜索等级"><button type="button" id="expTableCurrentBtn">定位当前等级</button></div>
       <div class="exp-table-wrap"><table class="exp-table"><thead><tr><th>等级</th><th>升到下一级所需 EXP</th><th>达到本级累计 EXP</th><th>当前进度</th></tr></thead><tbody id="expTableBody"></tbody></table></div>
-      <div class="exp-table-foot">注：累计经验为从 Lv.1 起累计至该等级起点；Lv.120 为表内上限。自定义服务器经验倍率或经验表不同时，请以服务器数据为准。</div></div>
+      <div class="exp-table-foot">注：累计经验为从 Lv.1 起累计至该等级起点；Lv.150 为表内上限。自定义服务器经验倍率或经验表不同时，请以服务器数据为准。</div></div>
   </section>
 </div>
 <script>
@@ -972,11 +1031,11 @@
   function promptHistoryEdit(item){
     var before={startLv:item.startLv,startExp:item.startExp,startPct:item.startPct,endLv:item.endLv,endExp:item.endExp,endPct:item.endPct,gainedExp:item.gainedExp,expPerHour:item.expPerHour};
     var v=prompt('修改测速开始等级（原值 '+fmtValue(item.startLv)+'）',String(item.startLv??''));if(v===null)return;
-    var sl=Number(v); if(!Number.isInteger(sl)||sl<1||sl>120){alert('开始等级必须是 1-120 的整数。');return;}
+    var sl=Number(v); if(!Number.isInteger(sl)||sl<1||sl>150){alert('开始等级必须是 1-150 的整数。');return;}
     v=prompt('修改测速开始经验（原值 '+fmtValue(item.startExp)+'）',String(item.startExp??''));if(v===null)return;
     var se=Number(v);if(!Number.isFinite(se)||se<0){alert('开始经验必须是非负数字。');return;}
     v=prompt('修改测速结束等级（原值 '+fmtValue(item.endLv)+'）',String(item.endLv??''));if(v===null)return;
-    var el=Number(v);if(!Number.isInteger(el)||el<1||el>120){alert('结束等级必须是 1-120 的整数。');return;}
+    var el=Number(v);if(!Number.isInteger(el)||el<1||el>150){alert('结束等级必须是 1-150 的整数。');return;}
     v=prompt('修改测速结束经验（原值 '+fmtValue(item.endExp)+'）',String(item.endExp??''));if(v===null)return;
     var ee=Number(v);if(!Number.isFinite(ee)||ee<0){alert('结束经验必须是非负数字。');return;}
     item.revisionBefore=item.revisionBefore||before;
@@ -1164,7 +1223,7 @@
 
 
   // CMS079 经验表：各等级升到下一级所需经验（来源：冒险岛079小册子公开表）。
-  var CMS079_LEVEL_EXP = {1:15,2:34,3:57,4:92,5:135,6:372,7:560,8:840,9:1242,10:1716,11:2360,12:3216,13:4200,14:5460,15:7050,16:8840,17:11040,18:13716,19:16680,20:20216,21:24402,22:28980,23:34320,24:40512,25:47216,26:54900,27:63666,28:73080,29:83720,30:95700,31:108480,32:122760,33:138666,34:155540,35:174216,36:194832,37:216600,38:240500,39:266682,40:294216,41:324240,42:356916,43:391160,44:428280,45:468450,46:510420,47:555680,48:604416,49:655200,50:709716,51:748608,52:789631,53:832902,54:878545,55:926689,56:977471,57:1031036,58:1087536,59:1147132,60:1209994,61:1276301,62:1346242,63:1420016,64:1497832,65:1579913,66:1666492,67:1757815,68:1854143,69:1955750,70:2062925,71:2175973,72:2295216,73:2420993,74:2553663,75:2693603,76:2841212,77:2996910,78:3161140,79:3334370,80:3517093,81:3709829,82:3913127,83:4127566,84:4353756,85:4592341,86:4844001,87:5109452,88:5389449,89:5684790,90:5996316,91:6324914,92:6671519,93:7037118,94:7422752,95:7829518,96:8258575,97:8711144,98:9188514,99:9692044,100:10223168,101:10783397,102:11374327,103:11997640,104:12655110,105:13348610,106:14080113,107:14851703,108:15665576,109:16524049,110:17429566,111:18384706,112:19392187,113:20454878,114:21575805,115:22758159,116:24005306,117:25320796,118:26708375,119:28171993,120:29715818};
+  var CMS079_LEVEL_EXP = {1:15,2:34,3:57,4:92,5:135,6:372,7:560,8:840,9:1242,10:1716,11:2360,12:3216,13:4200,14:5460,15:7050,16:8840,17:11040,18:13716,19:16680,20:20216,21:24402,22:28980,23:34320,24:40512,25:47216,26:54900,27:63666,28:73080,29:83720,30:95700,31:108480,32:122760,33:138666,34:155540,35:174216,36:194832,37:216600,38:240500,39:266682,40:294216,41:324240,42:356916,43:391160,44:428280,45:468450,46:510420,47:555680,48:604416,49:655200,50:709716,51:748608,52:789631,53:832902,54:878545,55:926689,56:977471,57:1031036,58:1087536,59:1147132,60:1209994,61:1276301,62:1346242,63:1420016,64:1497832,65:1579913,66:1666492,67:1757815,68:1854143,69:1955750,70:2062925,71:2175973,72:2295216,73:2420993,74:2553663,75:2693603,76:2841212,77:2996910,78:3161140,79:3334370,80:3517093,81:3709829,82:3913127,83:4127566,84:4353756,85:4592341,86:4844001,87:5109452,88:5389449,89:5684790,90:5996316,91:6324914,92:6671519,93:7037118,94:7422752,95:7829518,96:8258575,97:8711144,98:9188514,99:9692044,100:10223168,101:10783397,102:11374327,103:11997640,104:12655110,105:13348610,106:14080113,107:14851703,108:15665576,109:16524049,110:17429566,111:18384706,112:19392187,113:20454878,114:21575805,115:22758159,116:24005306,117:25320796,118:26708375,119:28171993,120:29715818,121:31344244,122:33061908,123:34873700,124:36784778,125:38800583,126:40926854,127:43169645,128:45535341,129:48030677,130:50662758,131:53439077,132:56367538,133:59456479,134:62714694,135:66151459,136:69776558,137:73600313,138:77633610,139:81887931,140:86375389,141:91108760,142:96101520,143:101367883,144:106922842,145:112782213,146:118962678,147:125481832,148:132358236,149:139611467,150:147262175};
 
   function renderExperienceTable(filter){
     var body=document.getElementById('expTableBody');if(!body)return;
@@ -1319,7 +1378,7 @@
       const match=compact.match(/\d{2,3}/);
       const level=match?parseInt(match[0],10):null;
       attempts.push({threshold:threshold,psm:psm,variant:variantName,text:raw,confidence:confidence,match:match?match[0]:null});
-      if(Number.isInteger(level)&&level>=10&&level<=120&&confidence>=30){
+      if(Number.isInteger(level)&&level>=10&&level<=150&&confidence>=30){
         if(!votes[level])votes[level]={count:0,confidence:0,examples:[]};
         votes[level].count++;votes[level].confidence+=confidence;
         votes[level].examples.push({threshold:threshold,psm:psm,variant:variantName,raw:raw,confidence:confidence});
@@ -1355,7 +1414,7 @@
     }
     lastLvRecognitionDetail.rawText=attempts.map(function(x){return x.text;}).filter(Boolean).join(' | ');
     lastLvRecognitionDetail.confidence=ranked.length?ranked[0].avgConfidence:0;
-    lastLvRecognitionDetail.failure='候选块 OCR 未得到可信等级（要求10–120且置信度≥35）';
+    lastLvRecognitionDetail.failure='候选块 OCR 未得到可信等级（要求10–150且置信度≥35）';
     appLog('DEBUG', '[LV识别] 候选块OCR未得到有效等级 | 原文：',JSON.stringify(lastLvRecognitionDetail.rawText||''),'| 置信度：',lastLvRecognitionDetail.confidence||0,'| 尝试次数：',attempts.length);
     return null;
   }
@@ -1499,7 +1558,7 @@
   function inferLevelFromExpPair(expVal,expPct){
     if(expVal==null||expPct==null||!Number.isFinite(Number(expVal))||!Number.isFinite(Number(expPct)))return null;
     var matches=[];
-    for(var level=10;level<=120;level++){
+    for(var level=10;level<=150;level++){
       var total=Number(CMS079_LEVEL_EXP[level]);
       if(!total||Number(expVal)<0||Number(expVal)>=total)continue;
       var diff=Math.abs(Number(expVal)/total*100-Number(expPct));
@@ -1524,7 +1583,7 @@
     if(!ret||!ret.canvas) return null;
     appLog('DEBUG', '[LV定位] 使用左下角区域裁剪，视频分辨率：',video.videoWidth+'x'+video.videoHeight,'区域画布：',ret.canvas.width+'x'+ret.canvas.height);
     var lv=await parseLvFromOrangeBlock(ret.canvas);
-    if(lv==null||!Number.isInteger(lv)||lv<10||lv>120){
+    if(lv==null||!Number.isInteger(lv)||lv<10||lv>150){
       appLog('DEBUG', '[LV识别] 本帧未获得可信等级；保留上一帧稳定等级：',lvCurrent);
       return null;
     }
@@ -1694,7 +1753,7 @@
   function cumulativeExpForLevel(lv, exp){
     if(lv==null || exp==null) return null;
     var level=Number(lv), sum=Number(exp);
-    if(!Number.isFinite(level)||!Number.isFinite(sum)||level<1||level>120) return null;
+    if(!Number.isFinite(level)||!Number.isFinite(sum)||level<1||level>150) return null;
     for(var n=1;n<level;n++){ if(CMS079_LEVEL_EXP[n]==null) return null; sum+=CMS079_LEVEL_EXP[n]; }
     return sum;
   }
@@ -1907,13 +1966,13 @@
   }
   function manualAdjustCurrentValues(){
     var old={lv:expState.lv,exp:expState.expVal,pct:expState.expPct,job:currentJob()};
-    var lvText=prompt('人工确认当前等级（1-120）',old.lv==null?'':String(old.lv));
+    var lvText=prompt('人工确认当前等级（1-150）',old.lv==null?'':String(old.lv));
     if(lvText===null)return;
     var expText=prompt('人工确认当前经验值',old.exp==null?'':String(old.exp));
     if(expText===null)return;
     var lv=Number(lvText),exp=Number(expText);
-    if(!Number.isInteger(lv)||lv<1||lv>120||!Number.isFinite(exp)||exp<0){
-      showInlineNotice('等级或经验值无效，请输入 1-120 的整数等级及非负经验值。','error');return;
+    if(!Number.isInteger(lv)||lv<1||lv>150||!Number.isFinite(exp)||exp<0){
+      showInlineNotice('等级或经验值无效，请输入 1-150 的整数等级及非负经验值。','error');return;
     }
     var job=currentJob();
     var confirmed={lv:lv,exp:exp,pct:percentForLevel(lv,exp),job:job};
@@ -1950,10 +2009,10 @@
       var mustConfirm=ocrStart.lv==null||ocrStart.exp==null;
       var shouldAdjust=recentManual?false:(mustConfirm||confirm('开始测速前是否人工调整等级和经验？\n\n点击“确定”进行人工调整；点击“取消”直接采用当前 OCR 识别值。'));
       if(shouldAdjust){
-        var lvText=prompt('确认/输入开始等级（1-120）',startLv==null?'':String(startLv));if(lvText===null)return;
+        var lvText=prompt('确认/输入开始等级（1-150）',startLv==null?'':String(startLv));if(lvText===null)return;
         var expText=prompt('确认/输入开始经验值',startExp==null?'':String(startExp));if(expText===null)return;
         var inputLv=Number(lvText),inputExp=Number(expText);
-        if(!Number.isInteger(inputLv)||inputLv<1||inputLv>120||!Number.isFinite(inputExp)||inputExp<0){showInlineNotice('开始等级或经验值无效，请重新操作。','error');return;}
+        if(!Number.isInteger(inputLv)||inputLv<1||inputLv>150||!Number.isFinite(inputExp)||inputExp<0){showInlineNotice('开始等级或经验值无效，请重新操作。','error');return;}
         startAdjusted=inputLv!==ocrStart.lv||inputExp!==ocrStart.exp;
         startLv=inputLv;startExp=inputExp;startPct=percentForLevel(startLv,startExp);startSource=startAdjusted?'人工调整':(mustConfirm?'人工补录':'人工确认未修改');
       }
@@ -1973,12 +2032,12 @@
     var endLv=endOcr.lv,endExp=endOcr.exp,endPct=endOcr.pct,endSource='采用当前OCR值',endAdjusted=false;
     var wantsManual=confirm('结束测速前是否人工确认/调整结束等级和经验？\n\n点击“确定”进行人工确认；点击“取消”直接采用当前 OCR 识别值。');
     if(wantsManual){
-      var defaultLv=Number.isInteger(endLv)&&endLv>=1&&endLv<=120?endLv:expState.baseLv;
+      var defaultLv=Number.isInteger(endLv)&&endLv>=1&&endLv<=150?endLv:expState.baseLv;
       var defaultExp=Number.isFinite(endExp)&&endExp>=0?endExp:expState.baseExp;
-      var elText=prompt('确认/调整结束等级（1-120）',String(defaultLv==null?'':defaultLv));if(elText===null)return;
+      var elText=prompt('确认/调整结束等级（1-150）',String(defaultLv==null?'':defaultLv));if(elText===null)return;
       var eeText=prompt('确认/调整结束经验值',String(defaultExp==null?'':defaultExp));if(eeText===null)return;
       endLv=Number(elText);endExp=Number(eeText);
-      if(!Number.isInteger(endLv)||endLv<1||endLv>120||!Number.isFinite(endExp)||endExp<0){showInlineNotice('结束等级或经验值无效，本次测速仍在进行中，请重新点击结束测速。','error');return;}
+      if(!Number.isInteger(endLv)||endLv<1||endLv>150||!Number.isFinite(endExp)||endExp<0){showInlineNotice('结束等级或经验值无效，本次测速仍在进行中，请重新点击结束测速。','error');return;}
       endAdjusted=endLv!==endOcr.lv||endExp!==endOcr.exp;
       endPct=percentForLevel(endLv,endExp);
       endSource=endAdjusted?'人工调整':'人工确认未修改';
@@ -1989,10 +2048,10 @@
     if(!Number.isFinite(gained)||gained<0){
       var correction=confirm('当前结束等级/经验无法计算有效的本次经验增量（可能是 OCR 暂时未识别或数字读错）。\n\n点击“确定”手动补录正确的结束等级和经验；点击“取消”结束本次测速但不写入历史。');
       if(correction){
-        var fixLv=prompt('请输入结束等级（1-120）',String(Number.isInteger(endLv)&&endLv>=1&&endLv<=120?endLv:expState.baseLv));if(fixLv===null)return;
+        var fixLv=prompt('请输入结束等级（1-150）',String(Number.isInteger(endLv)&&endLv>=1&&endLv<=150?endLv:expState.baseLv));if(fixLv===null)return;
         var fixExp=prompt('请输入结束经验值',String(Number.isFinite(endExp)&&endExp>=0?endExp:expState.baseExp));if(fixExp===null)return;
         endLv=Number(fixLv);endExp=Number(fixExp);
-        if(!Number.isInteger(endLv)||endLv<1||endLv>120||!Number.isFinite(endExp)||endExp<0){showInlineNotice('结束数据无效，测速仍在进行中；请重新点击结束并输入正确数据。','error');return;}
+        if(!Number.isInteger(endLv)||endLv<1||endLv>150||!Number.isFinite(endExp)||endExp<0){showInlineNotice('结束数据无效，测速仍在进行中；请重新点击结束并输入正确数据。','error');return;}
         endPct=percentForLevel(endLv,endExp);endAdjusted=true;endSource='人工补录/调整';
         endCum=cumulativeExpForLevel(endLv,endExp);gained=(endCum==null||startCum==null)?null:endCum-startCum;
         if(!Number.isFinite(gained)||gained<0){showInlineNotice('结束累计经验仍小于开始累计经验，请检查等级和经验值。测速仍在进行中。','error');return;}
@@ -2021,7 +2080,7 @@
     updateSpeedToggleState();
     try{addSpeedHistory(expState.speedTestSnapshot);}catch(historyError){appLog('ERROR','[测速] 历史归档异常',historyError);showInlineNotice('测速已结束，但历史记录保存时发生异常。请立即导出识别日志并检查浏览器存储。','error');}
     updateExpUI(endLv,endExp,endPct);
-    if(window.__updateExpTranslatorRate)window.__updateExpTranslatorRate(elapsed>0?gained/elapsed*3600:0);
+    if(window.__updateExpEfficiencyRate)window.__updateExpEfficiencyRate(elapsed>0?gained/elapsed*3600:0);
     showInlineNotice('测速已结束：本次获得 '+Math.round(gained).toLocaleString()+' EXP。','');
     appLog('INFO', '[测速] 结束 | 时长='+elapsed.toFixed(1)+'秒 | 累计经验变化='+Math.round(gained)+' | 每小时经验='+Math.round(elapsed>0?gained/elapsed*3600:0));
   };
@@ -2046,18 +2105,53 @@
     const visibilityKey='maple_boss_tracker_section_hidden_v1';
     const voiceKey='maple_boss_voice_enabled_v1';
     const voiceNoticeKey='maple_boss_voice_last_notice_v1';
-    const batStatsKey='maple_bat_hunt_stats_v1';
-    const batStatsDefaults={boat:0,kills:0,scrolls:0,moons:0};
-    let batStats=Object.assign({},batStatsDefaults);
+    const batRecordsKey='maple_bat_hunt_records_v2';
+    let batRecords=[];
     try{
-      const savedStats=JSON.parse(localStorage.getItem(batStatsKey)||'{}');
-      Object.keys(batStatsDefaults).forEach(k=>{const n=Number(savedStats[k]);batStats[k]=Number.isFinite(n)&&n>=0?Math.floor(n):0;});
+      const savedRecords=JSON.parse(localStorage.getItem(batRecordsKey)||'[]');
+      if(Array.isArray(savedRecords))batRecords=savedRecords.filter(x=>x&&Number.isFinite(Number(x.time)));
     }catch(e){}
-    function saveBatStats(){try{localStorage.setItem(batStatsKey,JSON.stringify(batStats));}catch(e){alert('蝙蝠魔统计保存失败，请检查浏览器本地存储空间。');}}
+    let currentBatWindowStart=null;
+    const localDateKey=ts=>{const d=new Date(ts);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+    function saveBatRecords(){
+      try{localStorage.setItem(batRecordsKey,JSON.stringify(batRecords));}
+      catch(e){alert('蝙蝠魔记录保存失败，请检查浏览器本地存储空间。');}
+    }
+    function batRecordTotals(list){
+      return list.reduce((a,r)=>{a.boat+=1;a.kills+=Number(r.kills)||0;a.scrolls+=Number(r.scrolls)||0;a.moons+=Number(r.moons)||0;return a;},{boat:0,kills:0,scrolls:0,moons:0});
+    }
     function renderBatStats(){
+      const today=localDateKey(Date.now()),todayRecords=batRecords.filter(r=>localDateKey(Number(r.time))===today);
+      const totals=batRecordTotals(todayRecords),latest=batRecords.slice().sort((a,b)=>Number(b.time)-Number(a.time))[0];
       const ids={boat:'btfStatBoat',kills:'btfStatKills',scrolls:'btfStatScrolls',moons:'btfStatMoons'};
-      Object.keys(ids).forEach(k=>{const el=$(ids[k]);if(el)el.textContent=batStats[k].toLocaleString('zh-CN');});
-      document.querySelectorAll('[data-btf-stat][data-btf-delta="-1"]').forEach(btn=>{btn.disabled=batStats[btn.getAttribute('data-btf-stat')]<=0;});
+      Object.keys(ids).forEach(k=>{
+        const el=$(ids[k]);if(el)el.textContent=totals[k].toLocaleString('zh-CN');
+        const deltaEl=$('btfDelta'+k.charAt(0).toUpperCase()+k.slice(1));
+        if(deltaEl)deltaEl.textContent=latest?(k==='boat'?'+1':'+'+(Number(latest[k])||0)):'';
+      });
+      $('btfStatsDate').textContent=today+' · '+todayRecords.length+' 次记录';
+    }
+    function renderBatDetails(){
+      const list=$('btfBatDetailsList');
+      const records=batRecords.slice().sort((a,b)=>Number(b.time)-Number(a.time));
+      list.innerHTML=records.length?records.map((r,i)=>{
+        const isEmpty=!!r.empty,editCount=Number(r.edits)||0;
+        return '<div class="btf-record"><div><strong>'+new Date(Number(r.time)).toLocaleString('zh-CN')+' · '+(isEmpty?'空船':'击杀 '+(Number(r.kills)||0)+' 只')+'</strong><small>登船 +1 · 击杀 +'+(Number(r.kills)||0)+' · 卷轴 +'+(Number(r.scrolls)||0)+' · 月牙 +'+(Number(r.moons)||0)+(editCount?' · 已修正 1 次':'')+'</small></div>'+(editCount?'<button type="button" disabled>已修正</button>':'<button type="button" data-bat-edit="'+String(r.id)+'">修正</button>')+'</div>';
+      }).join(''):'<div class="btf-empty">暂无蝙蝠魔记录</div>';
+      list.querySelectorAll('[data-bat-edit]').forEach(btn=>btn.onclick=()=>{
+        const r=batRecords.find(x=>String(x.id)===btn.dataset.batEdit);if(!r||(Number(r.edits)||0)>=1)return;
+        const empty=confirm('这条记录是否应修正为空船？\\n确定 = 空船；取消 = 填写实际击杀和掉落。');
+        let kills=0,scrolls=0,moons=0;
+        if(!empty){
+          const k=prompt('修正蝙蝠魔击杀只数（0–2）',String(Number(r.kills)||0));if(k===null)return;
+          const sc=prompt('修正掉落卷轴张数',String(Number(r.scrolls)||0));if(sc===null)return;
+          const mo=prompt('修正掉落月牙数量',String(Number(r.moons)||0));if(mo===null)return;
+          kills=Number(k);scrolls=Number(sc);moons=Number(mo);
+          if(!Number.isInteger(kills)||kills<0||kills>2||!Number.isInteger(scrolls)||scrolls<0||!Number.isInteger(moons)||moons<0){alert('输入无效：击杀只数必须为 0–2 的整数，卷轴和月牙必须为非负整数。');return;}
+        }
+        r.empty=empty;r.kills=kills;r.scrolls=scrolls;r.moons=moons;r.edits=1;r.editedAt=Date.now();
+        saveBatRecords();renderBatStats();renderBatDetails();
+      });
     }
     let voiceEnabled=false;
     try{voiceEnabled=localStorage.getItem(voiceKey)==='1';}catch(e){}
@@ -2191,6 +2285,7 @@
       const card=$('btfNext'),otherCard=$('btfOtherNext');
       const batPanel=$('btfBatPanel'),normalCards=$('btfNormalCards'),selectedName=$('btfSelectedBossName'),batStatsPanel=$('btfBatStats');
       if(batMode){
+        renderBatStats();
         otherCard.style.display='none';
         if(batStatsPanel)batStatsPanel.style.display='block';
         if(batPanel)batPanel.style.display='block';
@@ -2199,6 +2294,13 @@
         const bat=getBatScheduleCandidate(now),boat=getBoatScheduleCandidate(now);
         const batActive=!!(bat&&now>=bat.start&&now<=bat.end);
         const boatActive=!!(boat&&now>=boat.start&&now<=boat.end);
+        currentBatWindowStart=batActive?bat.start:null;
+        const batAlreadyRecorded=batActive&&batRecords.some(r=>Number(r.windowStart)===Number(bat.start));
+        const recordBtn=$('btfBatRecordOpen'),roundStatus=$('btfBatRoundStatus');
+        if(recordBtn){recordBtn.disabled=!batActive||batAlreadyRecorded;recordBtn.textContent=batAlreadyRecorded?'已记录':'＋ 记录';}
+        if(roundStatus)roundStatus.textContent=batAlreadyRecorded
+                ?(batRecords.find(r=>Number(r.windowStart)===Number(bat.start))?.empty?'空船已记录，等待再次上船':'本次已击杀等待再次上船')
+                :(batActive?'蝙蝠魔正在出现 · 可提交本次收获':'等待蝙蝠魔出现');
         // 两类窗口按时间先后交替显示：蝙蝠魔结束后切换上船，上船结束后切回蝙蝠魔。
         const showBoat=boatActive||(!batActive&&boat&&(!bat||boat.start<bat.start));
         const boatCard=$('btfBoatCard'),batCard=$('btfBatCard');
@@ -2315,15 +2417,44 @@
       updateVoiceButton();
 
     };
-    document.querySelectorAll('[data-btf-stat][data-btf-delta]').forEach(btn=>btn.addEventListener('click',()=>{
-      const field=btn.getAttribute('data-btf-stat'),delta=Number(btn.getAttribute('data-btf-delta'));
-      if(!Object.prototype.hasOwnProperty.call(batStats,field)||!Number.isFinite(delta))return;
-      batStats[field]=Math.max(0,Math.min(Number.MAX_SAFE_INTEGER,batStats[field]+delta));
-      saveBatStats();renderBatStats();
-    }));
     $('btfStatsReset').addEventListener('click',()=>{
-      if(!confirm('确定清除本轮蝙蝠魔收获吗？登船次数、击杀数、卷轴和月牙都会归零。'))return;
-      batStats=Object.assign({},batStatsDefaults);saveBatStats();renderBatStats();
+      if(!batRecords.length){alert('当前没有可清除的蝙蝠魔记录。');return;}
+      if(!confirm('确定清除全部蝙蝠魔记录吗？今日收获和详情都会清空，此操作不可撤销。'))return;
+      batRecords=[];saveBatRecords();renderBatStats();renderBatDetails();
+    });
+    $('btfStatsDetails').addEventListener('click',()=>{
+      renderBatDetails();const dlg=$('btfBatDetailsDialog');
+      if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+    });
+    $('btfBatDetailsClose').addEventListener('click',()=>{const d=$('btfBatDetailsDialog');if(d.close)d.close();else d.removeAttribute('open');});
+    $('btfBatDetailsDialog').addEventListener('click',e=>{if(e.target===$('btfBatDetailsDialog'))$('btfBatDetailsDialog').close();});
+    $('btfBatRecordOpen').addEventListener('click',()=>{
+      if(currentBatWindowStart==null){alert('蝙蝠魔尚未进入出现时间，暂时不能记录。');return;}
+      const exists=batRecords.some(r=>Number(r.windowStart)===Number(currentBatWindowStart));
+      if(exists){alert('本次蝙蝠魔出现窗口已经记录过了，请等待下一次出现。');return;}
+      $('btfBatEmpty').value='yes';$('btfBatLootFields').style.display='none';
+      $('btfBatKillsInput').value='0';$('btfBatScrollsInput').value='0';$('btfBatMoonsInput').value='0';
+      const dlg=$('btfBatRecordDialog');if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+    });
+    $('btfBatEmpty').addEventListener('change',()=>{
+      $('btfBatLootFields').style.display=$('btfBatEmpty').value==='no'?'grid':'none';
+    });
+    $('btfBatRecordClose').addEventListener('click',()=>{const d=$('btfBatRecordDialog');if(d.close)d.close();else d.removeAttribute('open');});
+    $('btfBatRecordDialog').addEventListener('click',e=>{if(e.target===$('btfBatRecordDialog'))$('btfBatRecordDialog').close();});
+    $('btfBatRecordSubmit').addEventListener('click',()=>{
+      if(currentBatWindowStart==null){alert('当前不在蝙蝠魔出现窗口，无法提交。');return;}
+      if(batRecords.some(r=>Number(r.windowStart)===Number(currentBatWindowStart))){alert('本次出现窗口已提交过记录。');return;}
+      const empty=$('btfBatEmpty').value==='yes';
+      const kills=empty?0:Number($('btfBatKillsInput').value);
+      const scrolls=empty?0:Number($('btfBatScrollsInput').value);
+      const moons=empty?0:Number($('btfBatMoonsInput').value);
+      if(!Number.isInteger(kills)||kills<0||kills>2||!Number.isInteger(scrolls)||scrolls<0||!Number.isInteger(moons)||moons<0){alert('输入无效：击杀只数必须为 0–2 的整数，卷轴和月牙必须为非负整数。');return;}
+      batRecords.push({id:String(Date.now())+'_'+Math.random().toString(36).slice(2,8),time:Date.now(),windowStart:currentBatWindowStart,empty,kills,scrolls,moons,edits:0});
+      saveBatRecords();renderBatStats();
+      $('btfBatRecordDialog').close();
+      const status=$('btfBatRoundStatus');
+      if(status)status.textContent=empty?'空船已记录，等待再次上船':'本次已击杀等待再次上船';
+      $('btfBatRecordOpen').disabled=true;$('btfBatRecordOpen').textContent='已记录';
     });
     renderBatStats();
     updateVoiceButton();
@@ -2360,52 +2491,123 @@
     });
     if(location.hash==='#exp-window')document.documentElement.classList.add('exp-window-mode');
 
+    // 怪物基础经验沿用旧工具内置值；等级可编辑，以适配不同怀旧服的怪物等级设定。
     const monsters=[
-      ['蜗牛',2],['蓝蜗牛',4],['蘑菇',6],['树桩',10],['绿水灵',12],
-      ['猪',13],['橘色蘑菇',15],['花蘑猪',19],['绿蘑菇',26],
-      ['泡泡鱼',28],['刺蘑菇',41],['僵尸蘑菇',45],['野猪',46],
-      ['刺眼怪',50],['铁甲猪',52],['火野猪',60],['小幽灵',66],
-      ['青龙',107],['幽灵',122],['幼龙',133],['鳄鱼',146],
-      ['石头人',175],['红龙',211],['野生卡戈',231],['牛魔王',337],
-      ['牛魔王矛兵',429],['小巴洛古',2188],['自定义经验',46]
+      ['蜗牛',2,1],['蓝蜗牛',4,2],['蘑菇',6,2],['树桩',10,4],['绿水灵',12,6],
+      ['猪',13,7],['橘色蘑菇',15,8],['花蘑猪',19,7],['绿蘑菇',26,15],
+      ['泡泡鱼',28,20],['刺蘑菇',41,24],['僵尸蘑菇',45,24],['野猪',46,32],
+      ['刺眼怪',50,25],['铁甲猪',52,42],['火野猪',60,32],['小幽灵',66,35],
+      ['青龙',107,55],['幽灵',122,60],['幼龙',133,65],['鳄鱼',146,52],
+      ['石头人',175,55],['红龙',211,105],['野生卡戈',231,65],['牛魔王',337,100],
+      ['牛魔王矛兵',429,105],['小巴洛古',2188,100],['自定义经验',46,32]
     ];
-    const monsterSel=$('expTransMonster'),monsterExp=$('expTransMonsterExp');
+    const monsterSel=$('effMonster');
     monsters.forEach((m,i)=>{const op=document.createElement('option');op.value=String(i);op.textContent=m[0]+'（'+m[1]+' EXP）';monsterSel.appendChild(op);});
     monsterSel.value=String(monsters.findIndex(m=>m[0]==='野猪'));
+    $('effMonsterLevel').value=monsters[monsterSel.selectedIndex][2];
+    $('effMonsterExp').value=monsters[monsterSel.selectedIndex][1];
+
+    const partyCount=$('effPartyCount'), partyLevels=$('effPartyLevels');
+    function buildPartyInputs(){
+      const count=Number(partyCount.value)||1,old=[];
+      const previousSelf=Number($('effSelfIndex').value)||0,previousKiller=Number($('effKillerIndex').value)||0;
+      partyLevels.querySelectorAll('input[data-party-level]').forEach(el=>old[Number(el.dataset.partyLevel)]=el.value);
+      const defaults=[Number($('effMonsterLevel').value)||46,Math.max(1,(Number($('effMonsterLevel').value)||46)-5)];
+      partyLevels.innerHTML='';
+      $('effSelfIndex').innerHTML='';$('effKillerIndex').innerHTML='';
+      for(let i=0;i<count;i++){
+        const value=old[i]||String(i===0?Math.max(defaults[0],50):Math.max(defaults[1],40));
+        const label=document.createElement('label');label.className='eff-party-level';
+        label.innerHTML='<span>队员 '+(i+1)+' 等级</span><input type="number" min="1" max="200" step="1" data-party-level="'+i+'" value="'+value+'">';
+        partyLevels.appendChild(label);
+        const selfOp=document.createElement('option');selfOp.value=String(i);selfOp.textContent='队员 '+(i+1)+(i===0?'（本人）':'');$('effSelfIndex').appendChild(selfOp);
+        const killOp=document.createElement('option');killOp.value=String(i);killOp.textContent='队员 '+(i+1);$('effKillerIndex').appendChild(killOp);
+      }
+      $('effSelfIndex').value=String(Math.min(previousSelf,count-1));
+      $('effKillerIndex').value=String(Math.min(previousKiller,count-1));
+      partyLevels.querySelectorAll('input').forEach(el=>el.addEventListener('input',update));
+      update();
+    }
+    partyCount.addEventListener('change',buildPartyInputs);
     monsterSel.addEventListener('change',()=>{
       const m=monsters[Number(monsterSel.value)];
-      if(m&&m[0]!=='自定义经验')monsterExp.value=m[1];
+      if(m){$('effMonsterExp').value=m[1];$('effMonsterLevel').value=m[2];}
       update();
     });
-    ['expTransHourly','expTransMonsterExp','expTransMultiplier'].forEach(id=>$(id).addEventListener('input',update));
-    function fmtExp(n){return Number.isFinite(n)?Math.round(n).toLocaleString('zh-CN')+' EXP/h':'-- EXP/h';}
-    function update(){
-      const hourly=Math.max(0,Number($('expTransHourly').value)||0);
-      const monster=Math.max(1,Number(monsterExp.value)||0);
-      const multiplier=Math.max(1,Number($('expTransMultiplier').value)||1);
-      const base=hourly/multiplier;
-      const kills=base/monster;
-      $('expTransKills').textContent=hourly>0?Math.round(kills).toLocaleString('zh-CN')+' 只':'-- 只';
-      $('expTransBase').textContent=fmtExp(base);
-      $('expTrans15').textContent=fmtExp(base*1.5);
-      $('expTrans2').textContent=fmtExp(base*2);
-      $('expTransNote').textContent='按当前每小时经验 ÷ 当前经验卡倍率，还原不开卡经验；击杀数按不开卡基准估算。默认怪物经验参考 MapleStory Classic 启动客户端数据，服务器版本可能不同，可直接修改单只经验。';
-    }
-    window.__updateExpTranslatorRate=function(rate){
-      if(Number.isFinite(Number(rate))&&Number(rate)>=0){
-        $('expTransHourly').value=Math.round(Number(rate));
-        update();
+    ['effHourly','effMonsterLevel','effMonsterExp','effSelfIndex','effKillerIndex','effFlower','effMember','effCard'].forEach(id=>$(id).addEventListener('input',update));
+    ['effMonsterLevel','effMonsterExp'].forEach(id=>$(id).addEventListener('change',update));
+
+    const roundExp=n=>Math.floor(Math.max(0,n)+0.5);
+    const fmtExp=n=>Number.isFinite(n)?Math.round(n).toLocaleString('zh-CN')+' EXP':'--';
+    const groupBonus={1:0,2:.10,3:.15,4:.20,5:.25,6:.30};
+    function calcMemberExp(baseExp,monsterLevel,levels,selfIndex,killerIndex,flower,member,card){
+      const valid=[];
+      levels.forEach((lv,i)=>{if(Number.isFinite(lv)&&lv>=monsterLevel-5)valid.push(i);});
+      const totalLevel=valid.reduce((sum,i)=>sum+levels[i],0),validCount=valid.length;
+      const selfValid=valid.includes(selfIndex),killerValid=valid.includes(killerIndex);
+      let raw=0;
+      if(selfValid){
+        raw=(selfIndex===killerIndex)
+                ?baseExp*(.6+.4*levels[selfIndex]/(totalLevel||1))
+                :baseExp*(.4*levels[selfIndex]/(totalLevel||1));
+      }else if(selfIndex===killerIndex){
+        raw=baseExp*.6;
       }
+      const allocation=roundExp(raw);
+      const party=roundExp(allocation*(groupBonus[validCount]||0));
+      let flowerValue=0;
+      if(flower){
+        const theoretical=allocation*.5,cap=baseExp*1.10;
+        flowerValue=roundExp(Math.max(0,Math.min(theoretical,cap-allocation)));
+      }
+      const memberValue=member?roundExp(allocation*.10):0;
+      const cardValue=card===1.5?roundExp(allocation*.5):(card===2?roundExp(allocation):0);
+      return {total:allocation+party+flowerValue+memberValue+cardValue,allocation,party,flower:flowerValue,member:memberValue,card:cardValue,validCount,valid,killerValid};
+    }
+    function update(){
+      const hourly=Math.max(0,Number($('effHourly').value)||0);
+      const baseExp=Math.max(1,Number($('effMonsterExp').value)||1);
+      const monsterLevel=Math.max(1,Number($('effMonsterLevel').value)||1);
+      const levels=Array.from(partyLevels.querySelectorAll('input[data-party-level]')).map(el=>Math.max(1,Number(el.value)||1));
+      const selfIndex=Number($('effSelfIndex').value)||0,killerIndex=Number($('effKillerIndex').value)||0;
+      const flower=$('effFlower').value==='yes',member=$('effMember').value==='yes',card=Number($('effCard').value)||1;
+      const current=calcMemberExp(baseExp,monsterLevel,levels,selfIndex,killerIndex,flower,member,card);
+      const killsPerHour=current.total>0?hourly/current.total:0;
+      $('effKillsPerHour').textContent=hourly>0&&current.total>0?Math.round(killsPerHour).toLocaleString('zh-CN')+' 只':'-- 只';
+      $('effCurrentPerKill').textContent=current.total>0?fmtExp(current.total):'-- EXP';
+      $('effValidCount').textContent=current.validCount+' 人';
+      $('effCurrentRate').textContent=hourly>0?fmtExp(hourly)+'/h':'-- EXP/h';
+      const scenarios=[
+        {label:'当前选择配置',flower:flower,card:card,member:member,current:true},
+        {label:'相同队伍 · 不开花',flower:false,card:card,member:member},
+        {label:'相同队伍 · 开花',flower:true,card:card,member:member},
+        {label:'相同队伍 · 1.5 倍卡',flower:flower,card:1.5,member:member},
+        {label:'相同队伍 · 2.0 倍卡',flower:flower,card:2,member:member},
+        {label:'单人 · 无花无卡',solo:true,flower:false,card:1,member:false}
+      ];
+      const rows=scenarios.map(sc=>{
+        const scenarioLevels=sc.solo?[levels[selfIndex]]:levels;
+        const scenarioSelf=sc.solo?0:selfIndex,scenarioKiller=sc.solo?0:killerIndex;
+        const result=calcMemberExp(baseExp,monsterLevel,scenarioLevels,scenarioSelf,scenarioKiller,sc.flower,sc.member,sc.card);
+        const rate=killsPerHour>0?Math.round(killsPerHour*result.total):0;
+        return '<div class="eff-compare-row '+(sc.current?'current':'')+'"><span>'+sc.label+'</span><strong>'+fmtExp(result.total)+'/只</strong><strong>'+(hourly>0&&current.total>0?rate.toLocaleString('zh-CN')+' EXP/h':'--')+'</strong></div>';
+      }).join('');
+      $('effCompareResults').innerHTML='<div class="eff-compare-head"><span>配置</span><span>单只获得</span><span>预计每小时</span></div>'+rows;
+      const invalid=levels.map((lv,i)=>lv<monsterLevel-5?'队员 '+(i+1):null).filter(Boolean);
+      $('effRuleNote').textContent='队员按同地图且在线处理；有效分配池 '+current.validCount+'/ '+levels.length+' 人；'+(invalid.length?'不符合等级条件：'+invalid.join('、')+'（不参与等级分摊和组队加成）。':'所有队员均满足等级条件。')+' 本人'+(current.valid.includes(selfIndex)?'在分配池内':'不在分配池内')+'；击杀者'+(current.killerValid?'在':'不在')+'分配池。加成均以分配基准独立计算并分别四舍五入；花仅受“分配基准+花 ≤ 怪物基础经验×1.10”约束。';
+    }
+    window.__updateExpEfficiencyRate=function(rate){
+      if(Number.isFinite(Number(rate))&&Number(rate)>=0){$('effHourly').value=Math.round(Number(rate));update();}
     };
-    // 首次打开时，用最近一条已保存测速记录填充每小时经验，用户仍可手动覆盖。
+    // 首次打开时尝试读取最近一条测速记录的每小时经验。
     try{
       const history=window.speedHistory;
-      if(!$('expTransHourly').value&&Array.isArray(history)&&history.length){
-        const last=history[history.length-1];
-        const duration=Number(last.durationSec),gained=Number(last.gainedExp);
-        if(duration>0&&gained>=0)$('expTransHourly').value=Math.round(gained/duration*3600);
+      if(!$('effHourly').value&&Array.isArray(history)&&history.length){
+        const last=history[history.length-1],duration=Number(last.durationSec),gained=Number(last.gainedExp);
+        if(duration>0&&gained>=0)$('effHourly').value=Math.round(gained/duration*3600);
       }
     }catch(e){}
+    buildPartyInputs();
     update();
   })();
 </script>
