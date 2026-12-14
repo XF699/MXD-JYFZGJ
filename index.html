@@ -355,7 +355,9 @@
             </div>
           </div>
           <div id="btfBatStats" style="display:none" aria-label="蝙蝠魔狩猎统计">
-            <div class="btf-stats-head"><span class="btf-stats-title">今日收获</span><span class="btf-stats-date" id="btfStatsDate"></span></div>
+            <div class="btf-stats-head"><span class="btf-stats-title">蝙蝠魔收获</span><span class="btf-stats-date"
+                                                                                             id="btfStatsDate"></span>
+            </div>
             <div class="btf-stats-grid">
               <div class="btf-stat-item"><div class="btf-stat-label">登船次数</div><div class="btf-stat-value" id="btfStatBoat">0</div><span class="btf-stat-delta" id="btfDeltaBoat"></span></div>
               <div class="btf-stat-item"><div class="btf-stat-label">蝙蝠魔击杀</div><div class="btf-stat-value" id="btfStatKills">0</div><span class="btf-stat-delta" id="btfDeltaKills"></span></div>
@@ -2299,7 +2301,7 @@
         const recordBtn=$('btfBatRecordOpen'),roundStatus=$('btfBatRoundStatus');
         if(recordBtn){recordBtn.disabled=!batActive||batAlreadyRecorded;recordBtn.textContent=batAlreadyRecorded?'已记录':'＋ 记录';}
         if(roundStatus)roundStatus.textContent=batAlreadyRecorded
-                ?(batRecords.find(r=>Number(r.windowStart)===Number(bat.start))?.empty?'空船已记录，等待再次上船':'本次已击杀等待再次上船')
+                ? (batRecords.find(r => Number(r.windowStart) === Number(bat.start))?.empty ? '空船已记录，可以跳船了' : '本次已击杀可以跳船了')
                 :(batActive?'蝙蝠魔正在出现 · 可提交本次收获':'等待蝙蝠魔出现');
         // 两类窗口按时间先后交替显示：蝙蝠魔结束后切换上船，上船结束后切回蝙蝠魔。
         const showBoat=boatActive||(!batActive&&boat&&(!bat||boat.start<bat.start));
@@ -2309,10 +2311,10 @@
         if(showBoat&&boat){
           const remain=boatActive?boat.end-now:boat.start-now;
           const near=!boatActive&&remain<=60000;
-          $('btfBoatState').textContent=boatActive?'正在上船':near?'快上船':'准备上船';
+          $('btfBoatState').textContent = boatActive ? '正在上船' : near ? '上船时间快到了' : '开船中请等待';
           $('btfBoatCount').textContent=fmt(Math.max(0,remain));
           boatCard.classList.toggle('is-active',boatActive);
-          $('btfSummary').textContent=boatActive?'正在上船':near?'快上船':'准备上船';
+          $('btfSummary').textContent = boatActive ? '正在上船' : near ? '上船时间快到了' : '开船中请等待';
         }else if(bat){
           const remain=batActive?bat.end-now:bat.start-now;
           $('btfBatState').textContent=batActive?'蝙蝠魔正在出现':'蝙蝠魔快出现';
@@ -2442,8 +2444,8 @@
     $('btfBatRecordClose').addEventListener('click',()=>{const d=$('btfBatRecordDialog');if(d.close)d.close();else d.removeAttribute('open');});
     $('btfBatRecordDialog').addEventListener('click',e=>{if(e.target===$('btfBatRecordDialog'))$('btfBatRecordDialog').close();});
     $('btfBatRecordSubmit').addEventListener('click',()=>{
-      if(currentBatWindowStart==null){alert('当前不在蝙蝠魔出现窗口，无法提交。');return;}
-      if(batRecords.some(r=>Number(r.windowStart)===Number(currentBatWindowStart))){alert('本次出现窗口已提交过记录。');return;}
+      // if(currentBatWindowStart==null){alert('当前不在蝙蝠魔出现窗口，无法提交。');return;}
+      // if(batRecords.some(r=>Number(r.windowStart)===Number(currentBatWindowStart))){alert('本次出现窗口已提交过记录。');return;}
       const empty=$('btfBatEmpty').value==='yes';
       const kills=empty?0:Number($('btfBatKillsInput').value);
       const scrolls=empty?0:Number($('btfBatScrollsInput').value);
@@ -2539,7 +2541,7 @@
 
     const roundExp=n=>Math.floor(Math.max(0,n)+0.5);
     const fmtExp=n=>Number.isFinite(n)?Math.round(n).toLocaleString('zh-CN')+' EXP':'--';
-    const groupBonus={1:0,2:.10,3:.15,4:.20,5:.25,6:.30};
+    const groupBonus={1:0,2:0.10,3:0.15,4:0.20,5:0.25,6:0.30};
     function calcMemberExp(baseExp,monsterLevel,levels,selfIndex,killerIndex,flower,member,card){
       const valid=[];
       levels.forEach((lv,i)=>{if(Number.isFinite(lv)&&lv>=monsterLevel-5)valid.push(i);});
@@ -2548,10 +2550,10 @@
       let raw=0;
       if(selfValid){
         raw=(selfIndex===killerIndex)
-                ?baseExp*(.6+.4*levels[selfIndex]/(totalLevel||1))
-                :baseExp*(.4*levels[selfIndex]/(totalLevel||1));
+                ?baseExp*(0.6+.4*levels[selfIndex]/(totalLevel||1))
+                :baseExp*(0.4*levels[selfIndex]/(totalLevel||1));
       }else if(selfIndex===killerIndex){
-        raw=baseExp*.6;
+        raw=baseExp*0.6;
       }
       const allocation=roundExp(raw);
       const party=roundExp(allocation*(groupBonus[validCount]||0));
@@ -2560,8 +2562,8 @@
         const theoretical=allocation*.5,cap=baseExp*1.10;
         flowerValue=roundExp(Math.max(0,Math.min(theoretical,cap-allocation)));
       }
-      const memberValue=member?roundExp(allocation*.10):0;
-      const cardValue=card===1.5?roundExp(allocation*.5):(card===2?roundExp(allocation):0);
+      const memberValue=member?roundExp(allocation*0.10):0;
+      const cardValue=card===1.5?roundExp(allocation*0.5):(card===2?roundExp(allocation):0);
       return {total:allocation+party+flowerValue+memberValue+cardValue,allocation,party,flower:flowerValue,member:memberValue,card:cardValue,validCount,valid,killerValid};
     }
     function update(){
