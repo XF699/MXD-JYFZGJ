@@ -65,6 +65,29 @@
       border-radius:9px;background:#fff;color:#315d88;font:inherit;font-size:11px;font-weight:800;
     }
     @media(max-width:520px){#btfBossFilter{max-width:135px}}
+    /* Boss 与频道选择：更醒目的冒险岛频道按钮 */
+    #bossTrackerFull .btf-main-controls #btfBossFilter{font-size:14px;min-height:40px;font-weight:900}
+    #bossTrackerFull .btf-main-controls #btfMainChannel{display:none!important}
+    #btfChannelOpen{min-height:40px;padding:8px 13px;font-size:14px;font-weight:950;background:linear-gradient(135deg,#edf7ff,#dceeff);border-color:#9fc4e4;color:#245b8d}
+    #btfChannelOpen[aria-expanded="true"]{background:linear-gradient(135deg,#ffeaa8,#f4bd50);border-color:#d39a2c;color:#70470b}
+    .btf-channel-dialog{width:min(430px,calc(100% - 24px));max-height:min(82vh,680px);margin:auto;padding:16px;border:1px solid #b9d7ed;border-radius:18px;background:#fffdf6;color:var(--ink);box-shadow:0 18px 60px rgba(26,65,105,.3);overflow:auto}
+    .btf-channel-dialog::backdrop{background:rgba(23,48,77,.48);backdrop-filter:blur(3px)}
+    .btf-channel-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;color:#315d88;font-size:16px;font-weight:950}
+    .btf-channel-dialog-head button{min-height:32px;padding:4px 10px}
+    .btf-channel-picker{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(10, minmax(34px,auto));gap:5px;width:100%;padding:10px;border:1px solid #c7dced;border-radius:12px;background:linear-gradient(145deg,#f4f9ff,#eaf4ff)}
+    .btf-channel-btn{min-width:0;min-height:34px;padding:4px 2px;border:1px solid #b8cee3;border-radius:8px;background:linear-gradient(180deg,#fff,#eaf3fc);color:#315d88;font-size:13px;font-weight:950;box-shadow:inset 0 1px #fff,0 2px 0 #d2e0ee}
+    .btf-channel-btn.is-selected{background:linear-gradient(180deg,#ffeaa8,#f4bd50);border-color:#d39a2c;color:#70470b;box-shadow:inset 0 1px rgba(255,255,255,.8),0 2px 0 #d8a343}
+    .btf-channel-btn:active{transform:translateY(2px);box-shadow:none}
+    .btf-details-toolbar{display:flex;align-items:center;gap:8px;margin-bottom:10px;color:#587493;font-size:12px;font-weight:850}
+    .btf-details-toolbar select{min-height:34px;padding:5px 9px;border:1px solid #c7dced;border-radius:8px;background:#fff;color:#315d88;font:inherit;font-weight:850}
+    .btf-record.is-no-empty-boat{background:linear-gradient(110deg,#e8fff1,#f7fff9);border-color:#8fd4ad}
+    .btf-record.is-no-empty-boat strong{color:#16734b}
+    .btf-record .btf-record-actions-inline{display:flex;gap:5px;flex-shrink:0}
+    .btf-record .btf-record-actions-inline button{min-height:30px;padding:5px 8px}
+    .btf-record .btf-record-clear{background:#fff1ef;border-color:#efc4bd;color:#a34b40}
+    #btfBatVoiceToggle{min-height:34px;padding:6px 10px;font-size:11px;font-weight:900;white-space:nowrap}
+    #btfBatVoiceToggle.is-on{background:linear-gradient(135deg,#e4fff0,#c8f6dc);border-color:#61c997;color:#08764e}
+    @media(max-width:520px){.btf-channel-dialog{padding:12px}.btf-channel-picker{gap:4px;padding:7px}.btf-channel-btn{min-height:32px;font-size:12px}}
 
 
     /* 左侧计时区独立纵向堆叠，避免右侧经验分析变高时把 Boss 卡片推远 */
@@ -385,22 +408,29 @@
           <div class="btf-main-controls" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:12px 12px 0">
             <select id="btfBossFilter" aria-label="选择 Boss"></select>
             <select id="btfMainChannel" aria-label="选择频道"></select>
+            <button type="button" id="btfChannelOpen" aria-expanded="false">频道：1 ▾</button>
             <button type="button" id="btfBatTrackToggle" class="btf-bat-record-btn" aria-pressed="false" style="display:none">○ 开启追踪</button>
+            <button type="button" id="btfBatVoiceToggle" aria-pressed="false" style="display:none">🔇 蝙蝠魔语音：关</button>
             <button type="button" id="btfKillNow" class="captureBtn">☠ 记录击杀</button>
             <button type="button" id="btfVoiceToggle" aria-pressed="false" title="Boss 刷新前 20 秒语音提醒">🔇 语音提醒：关</button>
             <button type="button" id="btfManageOpen">✎ 记录管理</button>
             <button type="button" id="btfRefresh">刷新</button>
           </div>
+          <dialog id="btfChannelDialog" class="btf-channel-dialog" aria-label="选择频道">
+            <div class="btf-channel-dialog-head"><span>选择频道</span><button type="button" id="btfChannelClose" aria-label="关闭频道选择">关闭 ✕</button></div>
+            <div id="btfChannelPicker" class="btf-channel-picker" aria-label="选择频道"></div>
+          </dialog>
           <div class="boss-selected-name" id="btfSelectedBossName">红蜗牛王</div>
           <div id="btfBatPanel" class="btf-bat-panel" style="display:none" aria-live="polite">
             <div id="btfBoatCard" class="btf-bat-card" style="display:none">
               <div class="btf-bat-caption" id="btfBoatState">准备上船</div>
               <div class="btf-bat-countdown" id="btfBoatCount">--:--:--</div>
+              <div class="btf-bat-record-row"><button type="button" id="btfAlreadyBoarded" class="btf-bat-record-btn">✓ 已登船，跳过上船阶段</button></div>
             </div>
             <div id="btfBatCard" class="btf-bat-card" style="display:none">
               <div class="btf-bat-caption" id="btfBatState">蝙蝠魔快出现</div>
               <div class="btf-bat-countdown" id="btfBatCount">--:--:--</div>
-              <div class="btf-bat-record-row"><span id="btfBatRoundStatus">出现窗口内可提交本次收获</span><button type="button" id="btfBatRecordOpen" class="btf-bat-record-btn">＋ 记录</button></div>
+              <div class="btf-bat-record-row"><span id="btfBatRoundStatus">出现窗口内可提交本次收获</span><button type="button" id="btfBatRecordOpen" class="btf-bat-record-btn">＋ 记录</button><button type="button" id="btfBatEditCurrent" class="btf-bat-record-btn" style="display:none">✎ 修改本次记录</button></div>
             </div>
           </div>
           <div id="btfBatStats" style="display:none" aria-label="蝙蝠魔狩猎统计">
@@ -431,7 +461,7 @@
           </dialog>
           <dialog id="btfBatDetailsDialog" class="btf-dialog">
             <div class="btf-dialog-head"><div><div class="btf-dialog-title">蝙蝠魔记录详情</div><div class="btf-dialog-sub">每条记录最多修正一次；统计按记录自动汇总</div></div><button type="button" id="btfBatDetailsClose" class="btf-close" aria-label="关闭">✕</button></div>
-            <div class="btf-dialog-body"><div id="btfBatDetailsList" class="btf-record-list"></div></div>
+            <div class="btf-dialog-body"><div class="btf-details-toolbar"><label for="btfBatDetailsChannel">查看频道</label><select id="btfBatDetailsChannel"><option value="all">全部频道</option></select></div><div id="btfBatDetailsList" class="btf-record-list"></div></div>
           </dialog>
           <dialog id="btfBatEditDialog" class="btf-dialog">
             <div class="btf-dialog-head"><div><div class="btf-dialog-title">修正蝙蝠魔记录</div><div class="btf-dialog-sub">每条记录仅允许修正一次</div></div><button type="button" id="btfBatEditClose" class="btf-close" aria-label="关闭修正">✕</button></div>
@@ -2136,6 +2166,8 @@
     const visibilityKey='maple_boss_tracker_section_hidden_v1';
     const voiceKey='maple_boss_voice_enabled_v1';
     const voiceNoticeKey='maple_boss_voice_last_notice_v1';
+    const batVoiceKey='maple_bat_voice_enabled_v1';
+    const batVoiceNoticeKey='maple_bat_voice_last_notice_v1';
     const batRecordsKey='maple_bat_hunt_records_v2';
     let batRecords=[];
     try{
@@ -2143,6 +2175,9 @@
       if(Array.isArray(savedRecords))batRecords=savedRecords.filter(x=>x&&Number.isFinite(Number(x.time)));
     }catch(e){}
     let currentBatWindowStart=null;
+    const batBoardedOverridesKey='maple_bat_boarded_overrides_v1';
+    let batBoardedOverrides={};
+    try{batBoardedOverrides=JSON.parse(localStorage.getItem(batBoardedOverridesKey)||'{}')||{};}catch(e){batBoardedOverrides={};}
     const batTrackKey='maple_bat_auto_track_v1',batTrackStartKey='maple_bat_auto_track_started_v1',batChannelKey='maple_bat_selected_channel_v1';
     let batTracking=false,batTrackingStartedAt=0;
     try{batTracking=localStorage.getItem(batTrackKey)==='1';batTrackingStartedAt=Number(localStorage.getItem(batTrackStartKey))||0;}catch(e){}
@@ -2188,34 +2223,55 @@
       });
       $('btfStatsDate').textContent=today+' · '+todayRecords.length+' 次记录';
     }
+    function openBatRecordEditor(r){
+      if(!r)return;
+      if((Number(r.edits)||0)>=1){alert('这条记录已经修正过，不能再次修正。');return;}
+      editingBatRecordId=String(r.id);
+      $('btfEditBoarded').value=r.boarded===false?'no':'yes';
+      $('btfEditEmpty').value=r.empty?'yes':'no';
+      $('btfEditKills').value=String(Number(r.kills)||0);$('btfEditScrolls').value=String(Number(r.scrolls)||0);$('btfEditMoons').value=String(Number(r.moons)||0);
+      syncBatEditFields();
+      const dlg=$('btfBatEditDialog');if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+    }
     function renderBatDetails(){
-      const list=$('btfBatDetailsList');
-      const records=batRecords.slice().sort((a,b)=>Number(b.time)-Number(a.time));
-      const channels=[...new Set(records.map(r=>Number(r.channel)||1))].sort((a,b)=>a-b);
-      list.innerHTML=channels.length?channels.map(ch=>{
-        const rows=records.filter(r=>(Number(r.channel)||1)===ch),t=batRecordTotals(rows);
-        return '<section class="btf-channel-group"><div class="btf-channel-group-head"><strong>第 '+ch+' 频道</strong><span>空船 '+t.empty+'/'+t.boat+' · 击杀 '+t.kills+' · 卷轴 '+t.scrolls+' · 月牙 '+t.moons+'</span></div>'+rows.map(r=>{
+      const list=$('btfBatDetailsList'),filter=$('btfBatDetailsChannel');
+      const channels=[...new Set(batRecords.map(r=>Number(r.channel)||1))].sort((a,b)=>a-b);
+      const oldValue=filter.value||'all';
+      filter.innerHTML='<option value="all">全部频道</option>'+Array.from({length:60},(_,i)=>'<option value="'+(i+1)+'">第 '+(i+1)+' 频道</option>').join('');
+      filter.value=oldValue==='all'||(Number(oldValue)>=1&&Number(oldValue)<=60)?oldValue:'all';
+      const records=batRecords.slice().sort((a,b)=>Number(b.time)-Number(a.time)).filter(r=>filter.value==='all'||(Number(r.channel)||1)===Number(filter.value));
+      const grouped=filter.value==='all'?channels:[Number(filter.value)];
+      list.innerHTML=grouped.length?grouped.map(ch=>{
+        const rows=records.filter(r=>(Number(r.channel)||1)===ch);const t=batRecordTotals(rows);
+        return '<section class="btf-channel-group"><div class="btf-channel-group-head"><strong>第 '+ch+' 频道</strong><span>空船 '+t.empty+'/'+t.boat+' · 击杀 '+t.kills+' · 卷轴 '+t.scrolls+' · 月牙 '+t.moons+'</span></div>'+(rows.length?rows.map(r=>{
           const boarded=r.boarded!==false,isEmpty=!!r.empty,editCount=Number(r.edits)||0;
           const desc=!boarded?'未登船':(isEmpty?'空船':'击杀 '+(Number(r.kills)||0)+' 只');
-          return '<div class="btf-record"><div><strong>'+new Date(Number(r.time)).toLocaleString('zh-CN')+' · '+desc+'</strong><small>'+(boarded?'登船 +1 · 空船 '+(isEmpty?'+1':'0'):'未登船 · 不计入登船次数')+' · 击杀 +'+(Number(r.kills)||0)+' · 卷轴 +'+(Number(r.scrolls)||0)+' · 月牙 +'+(Number(r.moons)||0)+(r.auto?' · 自动追踪':'')+(editCount?' · 已修正 1 次':'')+'</small></div>'+(editCount?'<button type="button" disabled>已修正</button>':'<button type="button" data-bat-edit="'+String(r.id)+'">修正</button>')+'</div>';
-        }).join('')+'</section>';
+          const green=boarded&&!isEmpty;
+          return '<div class="btf-record '+(green?'is-no-empty-boat':'')+'"><div><strong>'+new Date(Number(r.time)).toLocaleString('zh-CN')+' · '+desc+'</strong><small>'+(boarded?'登船 +1 · 空船 '+(isEmpty?'+1':'0'):'未登船 · 不计入登船次数')+' · 击杀 +'+(Number(r.kills)||0)+' · 卷轴 +'+(Number(r.scrolls)||0)+' · 月牙 +'+(Number(r.moons)||0)+(r.auto?' · 自动追踪':'')+(editCount?' · 已修正 1 次':'')+'</small></div><div class="btf-record-actions-inline"><button type="button" data-bat-edit="'+String(r.id)+'">修正</button><button type="button" class="btf-record-clear" data-bat-clear="'+String(r.id)+'">清除</button></div></div>';
+        }).join(''):'<div class="btf-empty">该频道暂无蝙蝠魔记录</div>')+'</section>';
       }).join(''):'<div class="btf-empty">暂无蝙蝠魔记录</div>';
       list.querySelectorAll('[data-bat-edit]').forEach(btn=>btn.onclick=()=>{
-        const r=batRecords.find(x=>String(x.id)===btn.dataset.batEdit);if(!r||(Number(r.edits)||0)>=1)return;
-        editingBatRecordId=String(r.id);
-        $('btfEditBoarded').value=r.boarded===false?'no':'yes';
-        $('btfEditEmpty').value=r.empty?'yes':'no';
-        $('btfEditKills').value=String(Number(r.kills)||0);$('btfEditScrolls').value=String(Number(r.scrolls)||0);$('btfEditMoons').value=String(Number(r.moons)||0);
-        syncBatEditFields();
-        const dlg=$('btfBatEditDialog');if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+        const r=batRecords.find(x=>String(x.id)===btn.dataset.batEdit);openBatRecordEditor(r);
+      });
+      list.querySelectorAll('[data-bat-clear]').forEach(btn=>btn.onclick=()=>{
+        const r=batRecords.find(x=>String(x.id)===btn.dataset.batClear);if(!r)return;
+        if(!confirm('确定清除第 '+(Number(r.channel)||1)+' 频道的这条蝙蝠魔记录吗？'))return;
+        batRecords=batRecords.filter(x=>String(x.id)!==String(r.id));saveBatRecords();renderBatStats();renderBatDetails();render();
       });
     }
+    $('btfBatDetailsChannel').addEventListener('change',renderBatDetails);
     let editingBatRecordId=null;
     function syncBatEditFields(){const boarded=$('btfEditBoarded').value==='yes',empty=$('btfEditEmpty').value==='yes';$('btfEditEmpty').disabled=!boarded;$('btfEditQuantities').style.display=boarded&&!empty?'grid':'none';}
     $('btfEditBoarded').addEventListener('change',syncBatEditFields);$('btfEditEmpty').addEventListener('change',syncBatEditFields);
     ['btfEditKills','btfEditScrolls','btfEditMoons'].forEach(id=>{
       const input=$(id),wrap=document.createElement('div');wrap.className='btf-stepper';
       const minus=document.createElement('button');minus.type='button';minus.textContent='−';minus.setAttribute('aria-label','减少');minus.addEventListener('click',()=>{const min=Number(input.min)||0;input.value=String(Math.max(min,(Number(input.value)||0)-1));});
+      const plus=document.createElement('button');plus.type='button';plus.textContent='+';plus.setAttribute('aria-label','增加');plus.addEventListener('click',()=>{const max=input.max?Number(input.max):Infinity;input.value=String(Math.min(max,(Number(input.value)||0)+1));});
+      input.parentNode.insertBefore(wrap,input);wrap.append(minus,input,plus);
+    });
+    ['btfBatKillsInput','btfBatScrollsInput','btfBatMoonsInput'].forEach(id=>{
+      const input=$(id),wrap=document.createElement('div');wrap.className='btf-stepper';
+      const minus=document.createElement('button');minus.type='button';minus.textContent='−';minus.setAttribute('aria-label','减少');minus.addEventListener('click',()=>{input.value=String(Math.max(Number(input.min)||0,(Number(input.value)||0)-1));});
       const plus=document.createElement('button');plus.type='button';plus.textContent='+';plus.setAttribute('aria-label','增加');plus.addEventListener('click',()=>{const max=input.max?Number(input.max):Infinity;input.value=String(Math.min(max,(Number(input.value)||0)+1));});
       input.parentNode.insertBefore(wrap,input);wrap.append(minus,input,plus);
     });
@@ -2230,8 +2286,8 @@
       saveBatRecords();renderBatStats();renderBatDetails();closeBatEdit();
     });
     $('btfBatEditDialog').addEventListener('click',e=>{if(e.target===$('btfBatEditDialog'))closeBatEdit();});
-    let voiceEnabled=false;
-    try{voiceEnabled=localStorage.getItem(voiceKey)==='1';}catch(e){}
+    let voiceEnabled=false,batVoiceEnabled=false;
+    try{voiceEnabled=localStorage.getItem(voiceKey)==='1';batVoiceEnabled=localStorage.getItem(batVoiceKey)==='1';}catch(e){}
     let data={records:{},rules:{}};
     try{
       const saved=JSON.parse(localStorage.getItem(storeKey)||'{}');
@@ -2277,6 +2333,13 @@
         }
       });
       if(changed)save();
+    }
+    function updateBatVoiceButton(){const b=$('btfBatVoiceToggle');if(!b)return;b.textContent=batVoiceEnabled?'🔊 上船/蝙蝠魔语音：开':'🔇 上船/蝙蝠魔语音：关';b.classList.toggle('is-on',batVoiceEnabled);b.setAttribute('aria-pressed',batVoiceEnabled?'true':'false');b.title=batVoiceEnabled?'上船及蝙蝠魔出现时语音提醒已开启':'点击开启上船及蝙蝠魔出现语音提醒';}
+    function announceBatPhase(phase,windowStart){
+      if(!batVoiceEnabled||!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined')return;
+      const id=phase+'|'+windowStart;try{if(localStorage.getItem(batVoiceNoticeKey)===id)return;}catch(e){}
+      if(window.speechSynthesis.speaking||window.speechSynthesis.pending)return;
+      try{const u=new SpeechSynthesisUtterance(phase==='boat'?'上船时间到了':'蝙蝠魔出现了，开魔法盾');u.lang='zh-CN';u.rate=1;u.pitch=1;window.speechSynthesis.speak(u);try{localStorage.setItem(batVoiceNoticeKey,id);}catch(e){}}catch(e){}
     }
     function updateVoiceButton(){
       const btn=$('btfVoiceToggle');if(!btn)return;
@@ -2361,7 +2424,11 @@
       if(refreshBtn)refreshBtn.style.display=batMode?'none':'';
       if(killBtn)killBtn.style.display=(batMode||filter==='all')?'none':'';
       if(channel)channel.style.display=filter==='all'?'none':'';
+      const channelDialog=$('btfChannelDialog'),channelOpen=$('btfChannelOpen');
+      if(filter==='all'){if(channelOpen)channelOpen.style.display='none';if(channelDialog&&channelDialog.open)channelDialog.close();}
+      else if(channelOpen){channelOpen.style.display='';channelOpen.textContent='频道：'+(Number(channel.value)||1)+' ▾';}
       const trackBtn=$('btfBatTrackToggle');if(trackBtn)trackBtn.style.display=batMode?'':'none';
+      const batVoiceBtn=$('btfBatVoiceToggle');if(batVoiceBtn)batVoiceBtn.style.display=batMode?'':'none';
       if(voiceBtn)voiceBtn.style.display=(batMode||filter==='all')?'none':'';
       const card=$('btfNext'),otherCard=$('btfOtherNext');
       const batPanel=$('btfBatPanel'),normalCards=$('btfNormalCards'),selectedName=$('btfSelectedBossName'),batStatsPanel=$('btfBatStats');
@@ -2373,19 +2440,28 @@
         if(normalCards)normalCards.style.display='none';
         if(selectedName)selectedName.style.display='none'; // 蝙蝠魔名称已包含在状态文案中，避免重复
         const bat=getBatScheduleCandidate(now),boat=getBoatScheduleCandidate(now);
+        if(boat&&now>=boat.start&&now<=boat.end)announceBatPhase('boat',boat.start);
+        if(bat&&now>=bat.start&&now<=bat.end)announceBatPhase('bat',bat.start);
         const batActive=!!(bat&&now>=bat.start&&now<=bat.end);
         const boatActive=!!(boat&&now>=boat.start&&now<=boat.end);
         currentBatWindowStart=batActive?bat.start:null;
         const batAlreadyRecorded=batActive&&batRecords.some(r=>Number(r.windowStart)===Number(bat.start)&&Number(r.channel||1)===selectedBatChannel);
         const recordBtn=$('btfBatRecordOpen'),roundStatus=$('btfBatRoundStatus');
+        const editCurrentBtn=$('btfBatEditCurrent');
+        const previousRecord=batRecords.filter(r=>(Number(r.channel)||1)===selectedBatChannel&&Number(r.windowStart)<now&&now>=Number(r.windowStart)+5*60000).sort((a,b)=>Number(b.windowStart)-Number(a.windowStart))[0]||null;
+        if(editCurrentBtn){editCurrentBtn.style.display=!batActive&&previousRecord&&(now-Number(previousRecord.windowStart)<=60*60000)?'':'none';editCurrentBtn.onclick=()=>openBatRecordEditor(previousRecord);editCurrentBtn.disabled=!!(previousRecord&&(Number(previousRecord.edits)||0)>=1);editCurrentBtn.textContent=previousRecord&&Number(previousRecord.edits)>=1?'已修正':'✎ 修改本次记录';}
         if(recordBtn){recordBtn.disabled=!batActive||batAlreadyRecorded;recordBtn.textContent=batAlreadyRecorded?'已记录':'＋ 记录';}
         if(roundStatus)roundStatus.textContent=batAlreadyRecorded
                 ?(batRecords.find(r=>Number(r.windowStart)===Number(bat.start)&&Number(r.channel||1)===selectedBatChannel)?.boarded===false?'未登船记录已生成':(batRecords.find(r=>Number(r.windowStart)===Number(bat.start)&&Number(r.channel||1)===selectedBatChannel)?.empty?'空船已记录':'本次已记录'))
                 :(batActive?'当前窗口可提交本次收获':'等待蝙蝠魔窗口');
         const boatCard=$('btfBoatCard'),batCard=$('btfBatCard');
+        const boardedOverrideKey=bat?String(selectedBatChannel)+'_'+String(bat.start):'';
+        const alreadyBoardedForWindow=!!(boardedOverrideKey&&batBoardedOverrides[boardedOverrideKey]);
         const setPhase=(card,phase)=>{card.classList.remove('phase-wait-boat','phase-board','phase-wait-bat','phase-fight-bat','is-active');card.classList.add(phase);};
         boatCard.style.display='none';batCard.style.display='none';
-        if(boatActive){
+        const boardedBtn=$('btfAlreadyBoarded');
+        if(boardedBtn){boardedBtn.style.display=boatActive&&!alreadyBoardedForWindow?'':'none';boardedBtn.disabled=!boatActive||alreadyBoardedForWindow;}
+        if(boatActive&&!alreadyBoardedForWindow){
           boatCard.style.display='block';setPhase(boatCard,'phase-board');
           $('btfBoatState').textContent='上船';$('btfBoatCount').textContent=fmt(Math.max(0,boat.end-now));
           $('btfSummary').textContent='上船';
@@ -2393,14 +2469,14 @@
           batCard.style.display='block';setPhase(batCard,'phase-fight-bat');
           $('btfBatState').textContent='打蝙蝠魔';$('btfBatCount').textContent=fmt(Math.max(0,bat.end-now));
           $('btfSummary').textContent='打蝙蝠魔';
-        }else if(boat&&(!bat||boat.start<bat.start)){
+        }else if(!alreadyBoardedForWindow&&boat&&(!bat||boat.start<bat.start)){
           boatCard.style.display='block';setPhase(boatCard,'phase-wait-boat');
           $('btfBoatState').textContent='等船';$('btfBoatCount').textContent=fmt(Math.max(0,boat.start-now));
           $('btfSummary').textContent='等船';
         }else if(bat){
           batCard.style.display='block';setPhase(batCard,'phase-wait-bat');
-          $('btfBatState').textContent='等蝙蝠魔';$('btfBatCount').textContent=fmt(Math.max(0,bat.start-now));
-          $('btfSummary').textContent='等蝙蝠魔';
+          $('btfBatState').textContent=alreadyBoardedForWindow?'已登船 · 等蝙蝠魔':'等蝙蝠魔';$('btfBatCount').textContent=fmt(Math.max(0,bat.start-now));
+          $('btfSummary').textContent=alreadyBoardedForWindow?'已登船 · 等蝙蝠魔':'等蝙蝠魔';
         }else{
           batCard.style.display='block';setPhase(batCard,'phase-wait-bat');
           $('btfBatState').textContent='等蝙蝠魔';$('btfBatCount').textContent='--:--:--';
@@ -2448,12 +2524,21 @@
     $('btfBoss').innerHTML=bosses.map(b=>'<option value="'+esc(b.name)+'">'+esc(b.name)+'</option>').join('');
     $('btfChannel').innerHTML=Array.from({length:60},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+' 频道</option>').join('');
     $('btfMainChannel').innerHTML=Array.from({length:60},(_,i)=>'<option value="'+(i+1)+'">'+(i+1)+'</option>').join('');
+    $('btfChannelPicker').innerHTML=Array.from({length:60},(_,i)=>'<button type="button" class="btf-channel-btn" data-channel="'+(i+1)+'">'+(i+1)+'</button>').join('');
+    function syncChannelPicker(){const current=Number($('btfMainChannel').value)||1;$('btfChannelPicker').querySelectorAll('[data-channel]').forEach(b=>{const active=Number(b.dataset.channel)===current;b.classList.toggle('is-selected',active);b.setAttribute('aria-pressed',active?'true':'false');});}
+    $('btfChannelOpen').addEventListener('click',()=>{syncChannelPicker();const dlg=$('btfChannelDialog');if(dlg&&!dlg.open)dlg.showModal();});
+    $('btfChannelDialog').addEventListener('close',()=>$('btfChannelOpen').setAttribute('aria-expanded','false'));
+    $('btfChannelDialog').addEventListener('cancel',()=>$('btfChannelOpen').setAttribute('aria-expanded','false'));
+    $('btfChannelOpen').addEventListener('click',()=>{$('btfChannelOpen').setAttribute('aria-expanded','true');});
+    $('btfChannelClose').addEventListener('click',()=>$('btfChannelDialog').close());
+    $('btfChannelDialog').addEventListener('click',e=>{if(e.target===$('btfChannelDialog'))$('btfChannelDialog').close();});
+    $('btfChannelPicker').addEventListener('click',e=>{const btn=e.target.closest('[data-channel]');if(!btn)return;$('btfMainChannel').value=btn.dataset.channel;$('btfMainChannel').dispatchEvent(new Event('change'));$('btfChannelOpen').textContent='频道：'+btn.dataset.channel+' ▾';$('btfChannelDialog').close();});
     $('btfBossFilter').innerHTML='<option value="all">全部 Boss（仅查看）</option><option value="蝙蝠魔">蝙蝠魔</option>'+bosses.filter(b=>b.name!=='蝙蝠怪').map(b=>'<option value="'+esc(b.name)+'">'+esc(b.name)+'</option>').join('');
     try{
       const savedBoss=localStorage.getItem('maple_boss_tracker_selected_boss_v1');
       $('btfBossFilter').value=savedBoss&&Array.from($('btfBossFilter').options).some(o=>o.value===savedBoss)?savedBoss:'红蜗牛王';
     }catch(e){$('btfBossFilter').value='红蜗牛王';}
-    $('btfMainChannel').value=String(selectedBatChannel);
+    $('btfMainChannel').value=String(selectedBatChannel);syncChannelPicker();
     $('btfBatRecordChannel').value=String(selectedBatChannel);
     $('btfBossFilter').addEventListener('change',()=>{
       const selected=$('btfBossFilter').value;
@@ -2461,7 +2546,7 @@
       if(selected!=='all'&&selected!=='蝙蝠魔')$('btfBoss').value=selected;
       syncRule();render();
     });
-    $('btfMainChannel').addEventListener('change',()=>{$('btfChannel').value=$('btfMainChannel').value;});
+    $('btfMainChannel').addEventListener('change',()=>{$('btfChannel').value=$('btfMainChannel').value;syncChannelPicker();});
     $('btfBoss').onchange=syncRule;
     $('btfSaveRule').onclick=()=>{
       const b=$('btfBoss').value,min=Math.max(1,Math.min(10080,Number($('btfMin').value)||1)),win=Math.max(0,Math.min(10080,Number($('btfWindow').value)||0));
@@ -2502,8 +2587,20 @@
 
     };
     updateBatTrackButton();
-    $('btfMainChannel').addEventListener('change',()=>{const ch=Number($('btfMainChannel').value)||1;$('btfChannel').value=String(ch);selectedBatChannel=ch;if(batTracking){batTrackingStartedAt=Date.now();try{localStorage.setItem(batTrackStartKey,String(batTrackingStartedAt));}catch(e){}}try{localStorage.setItem(batChannelKey,String(selectedBatChannel));}catch(e){}$('btfBatRecordChannel').value=String(selectedBatChannel);renderBatStats();render();});
+    $('btfBatVoiceToggle').addEventListener('click',()=>{batVoiceEnabled=!batVoiceEnabled;try{localStorage.setItem(batVoiceKey,batVoiceEnabled?'1':'0');}catch(e){}if(!batVoiceEnabled&&'speechSynthesis' in window)window.speechSynthesis.cancel();updateBatVoiceButton();});
+    updateBatVoiceButton();
+    $('btfMainChannel').addEventListener('change',()=>{const ch=Number($('btfMainChannel').value)||1;$('btfChannelOpen').textContent='频道：'+ch+' ▾';$('btfChannel').value=String(ch);selectedBatChannel=ch;syncChannelPicker();if(batTracking){batTrackingStartedAt=Date.now();try{localStorage.setItem(batTrackStartKey,String(batTrackingStartedAt));}catch(e){}}try{localStorage.setItem(batChannelKey,String(selectedBatChannel));}catch(e){}$('btfBatRecordChannel').value=String(selectedBatChannel);renderBatStats();render();});
     $('btfBatTrackToggle').addEventListener('click',()=>{batTracking=!batTracking;batTrackingStartedAt=batTracking?Date.now():0;try{localStorage.setItem(batTrackKey,batTracking?'1':'0');localStorage.setItem(batTrackStartKey,String(batTrackingStartedAt));}catch(e){}updateBatTrackButton();render();});
+    $('btfAlreadyBoarded').addEventListener('click',()=>{
+      const now=Date.now(),boat=getBoatScheduleCandidate(now),bat=getBatScheduleCandidate(now);
+      if(!boat||now<boat.start||now>boat.end){alert('当前不在上船时间，无法确认登船。');return;}
+      if(!bat){alert('暂时无法确定对应的蝙蝠魔出现窗口。');return;}
+      const key=String(selectedBatChannel)+'_'+String(bat.start);
+      batBoardedOverrides[key]=true;
+      try{localStorage.setItem(batBoardedOverridesKey,JSON.stringify(batBoardedOverrides));}catch(e){}
+      $('btfBatBoarded').value='yes';$('btfBatEmpty').value='yes';
+      render();
+    });
     $('btfStatsReset').addEventListener('click',()=>{
       if(!batRecords.length){alert('当前没有可清除的蝙蝠魔记录。');return;}
       if(!confirm('确定清除全部蝙蝠魔记录吗？今日收获和详情都会清空，此操作不可撤销。'))return;
@@ -2519,8 +2616,7 @@
       if(currentBatWindowStart==null){alert('蝙蝠魔尚未进入出现时间，暂时不能记录。');return;}
       const exists=batRecords.some(r=>Number(r.windowStart)===Number(currentBatWindowStart)&&Number(r.channel||1)===selectedBatChannel);
       if(exists){alert('本次蝙蝠魔出现窗口已经记录过了，请等待下一次出现。');return;}
-      $('btfBatRecordChannel').value=String(selectedBatChannel);$('btfBatBoarded').value='yes';$('btfBatEmpty').value='yes';$('btfBatEmpty').disabled=false;$('btfBatLootFields').style.display='none';
-      $('btfBatKillsInput').value='0';$('btfBatScrollsInput').value='0';$('btfBatMoonsInput').value='0';
+      $('btfBatRecordChannel').value=String(selectedBatChannel);const confirmedBoarded=!!batBoardedOverrides[String(selectedBatChannel)+'_'+String(currentBatWindowStart)];$('btfBatBoarded').value='yes';$('btfBatBoarded').disabled=confirmedBoarded;$('btfBatEmpty').value='yes';$('btfBatEmpty').disabled=false;$('btfBatLootFields').style.display='none';$('btfBatKillsInput').value='0';$('btfBatScrollsInput').value='0';$('btfBatMoonsInput').value='0';
       const dlg=$('btfBatRecordDialog');if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
     });
     $('btfBatBoarded').addEventListener('change',()=>{const boarded=$('btfBatBoarded').value==='yes';$('btfBatEmpty').disabled=!boarded;$('btfBatLootFields').style.display=boarded&&$('btfBatEmpty').value==='no'?'grid':'none';});
@@ -2536,6 +2632,8 @@
       if(!Number.isInteger(kills)||kills<0||kills>2||!Number.isInteger(scrolls)||scrolls<0||!Number.isInteger(moons)||moons<0){alert('输入无效：击杀只数必须为 0–2 的整数，卷轴和月牙必须为非负整数。');return;}
       if(batRecords.some(r=>Number(r.windowStart)===Number(currentBatWindowStart)&&Number(r.channel||1)===channel)){alert('本频道本次出现窗口已提交过记录。');return;}
       batRecords.push({id:String(Date.now())+'_'+Math.random().toString(36).slice(2,8),time:Date.now(),windowStart:currentBatWindowStart,channel,boarded,empty,kills,scrolls,moons,edits:0});
+      delete batBoardedOverrides[String(channel)+'_'+String(currentBatWindowStart)];
+      try{localStorage.setItem(batBoardedOverridesKey,JSON.stringify(batBoardedOverrides));}catch(e){}
       selectedBatChannel=channel;$('btfMainChannel').value=String(channel);$('btfBatRecordChannel').value=String(channel);try{localStorage.setItem(batChannelKey,String(channel));}catch(e){}
       saveBatRecords();renderBatStats();
       $('btfBatRecordDialog').close();
