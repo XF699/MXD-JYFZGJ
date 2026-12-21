@@ -4,16 +4,201 @@
     <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="theme-color" content="#101b2b"><title>冒险岛 · 死花倒计时</title>
     <style>
-        :root{color-scheme:dark;--bg:#0b1422;--panel:#15253a;--line:#2c425d;--muted:#8fa7c1;--text:#edf5ff;--mint:#65dfb0;--blue:#84baff}
-        *{box-sizing:border-box}body{margin:0;min-height:100vh;padding:22px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 0,#294765 0,#111e31 43%,#09111d 100%);color:var(--text);font-family:Inter,"Segoe UI","Microsoft YaHei",sans-serif}.app{width:min(720px,100%)}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:12px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#315b70,#1a354b);border:1px solid #52758a;font-size:23px}.eyebrow{font-size:10px;letter-spacing:2px;color:#91abc6;font-weight:800}.title{font-size:18px;font-weight:900;margin-top:3px}.pill{border:1px solid #36506a;background:#14273c;border-radius:99px;padding:8px 12px;font-size:11px;color:#a9bfd7}.pill b{color:var(--mint)}.card{position:relative;overflow:hidden;padding:clamp(22px,5vw,40px);border:1px solid #2b415a;border-radius:25px;background:linear-gradient(150deg,#1a2c43f2,#101b2bf2);box-shadow:0 28px 80px #0007}.card:after{content:"";position:absolute;width:300px;height:300px;right:-170px;top:-190px;border-radius:50%;background:#6ac9ff0b;pointer-events:none}.label{text-align:center;color:#91aac5;font-size:11px;letter-spacing:2px;font-weight:800}.ring-wrap{display:grid;place-items:center;margin:24px 0 18px}.ring{width:min(320px,72vw);aspect-ratio:1;border-radius:50%;padding:8px;background:conic-gradient(var(--mint) var(--p,0%),#2b4058 0);box-shadow:0 0 45px #58d6aa1b}.inner{height:100%;border-radius:50%;border:1px solid #3a536d;background:radial-gradient(circle at 50% 30%,#213a53,#101b2a 72%);display:flex;flex-direction:column;align-items:center;justify-content:center}.time{font-size:clamp(44px,10vw,68px);font-weight:950;letter-spacing:2px;font-variant-numeric:tabular-nums;line-height:1.1}.sub{margin-top:10px;color:#8fa9c4;font-size:10px;letter-spacing:2px}.status{text-align:center;min-height:22px;font-size:13px;color:#aec3d9}.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}.btn{cursor:pointer;border:1px solid #3a526d;border-radius:12px;padding:12px 18px;min-height:44px;background:#1c3048;color:#e4efff;font-size:13px;font-weight:850}.btn:hover{filter:brightness(1.12)}.primary{background:linear-gradient(135deg,#65dfb0,#36b98c);border-color:#8aebc8;color:#09281e;min-width:168px}.settings{margin-top:26px;padding:15px 16px;border:1px solid #2d435d;border-radius:15px;background:#0d1929aa;display:flex;align-items:center;justify-content:space-between;gap:14px}.stitle{font-size:12px;font-weight:850}.hint{margin-top:5px;color:#839bb6;font-size:10px}.stepper{display:flex;align-items:center;gap:8px}.stepper .btn{width:34px;height:34px;min-height:34px;padding:0}.cycle{min-width:84px;text-align:center;font-size:17px;font-weight:900;color:var(--blue);font-variant-numeric:tabular-nums}.foot{display:flex;justify-content:space-between;gap:12px;margin-top:14px;color:#8298b2;font-size:10px}.foot label{display:flex;align-items:center;gap:7px;cursor:pointer}.foot input{accent-color:var(--mint)}.note{text-align:center;color:#7189a5;font-size:10px;line-height:1.6;margin-top:19px}
-        @media(max-width:520px){body{padding:13px}.title{font-size:16px}.settings{align-items:flex-start;flex-direction:column}.stepper{width:100%;justify-content:space-between}.foot{flex-direction:column}}
+        :root{--bg:#101b2b;--card:#17263a;--line:#30445d;--text:#eaf3ff;--muted:#91a7c2;--mint:#5ce0b3;--gold:#f2c66d;--red:#ff7784}
+        *{box-sizing:border-box}
+        html,body{margin:0;padding:0;width:100%;min-width:300px;background:var(--bg);color:var(--text);font-family:system-ui,"Microsoft YaHei",sans-serif;font-size:12px}
+        body{padding:6px}
+        .mini-app{width:100%;max-width:360px;margin:0 auto;padding:10px 11px 8px;border:1px solid #2c4661;border-radius:12px;background:linear-gradient(145deg,#1b2b41,#111e30);box-shadow:0 4px 15px #0003}
+        .mini-head{display:flex;align-items:center;gap:7px;font-size:13px;margin-bottom:7px}
+        .flower{font-size:16px}.state{margin-left:auto;padding:3px 7px;border:1px solid #34536c;border-radius:20px;color:var(--mint);font-size:10px;white-space:nowrap}.state.due{color:var(--red);border-color:#804b58}
+        .timer-row{display:flex;align-items:center;justify-content:space-between;gap:7px}
+        .timer-main{flex:1;min-width:0;text-align:center}
+        .time{font-size:33px;line-height:1.1;font-weight:900;letter-spacing:1px;font-variant-numeric:tabular-nums;color:#f3f8ff}
+        .sub{font-size:10px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        button{border:1px solid #354d68;border-radius:7px;background:#20334a;color:#dcecff;padding:6px 9px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
+        button:hover{background:#2b4562}button:disabled{opacity:.35;cursor:default}
+        button.primary{background:#175a50;border-color:#318c7b;color:#c9fff0}
+        .tiny{padding:7px 8px;min-width:35px}
+        .progress{height:4px;background:#263b53;border-radius:8px;overflow:hidden;margin:8px 0}
+        #progressFill{height:100%;width:0;background:linear-gradient(90deg,#40c9a2,#8be3a4);border-radius:8px}
+        .control-row{display:flex;align-items:center;gap:6px}.control-row #toggle{flex:1}
+        .voice{display:flex;align-items:center;gap:3px;color:var(--muted);font-size:10px;white-space:nowrap}.voice input{margin:0;accent-color:var(--mint)}
+        .cycle-settings{margin-top:8px;border-top:1px solid #2a3e55;padding-top:7px;color:var(--muted);font-size:10px}
+        .cycle-settings summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:7px}.cycle-settings summary::-webkit-details-marker{display:none}
+        .cycle-settings b{color:var(--gold);font-size:11px}.cycle-settings summary span{margin-left:auto}
+        .cycle-controls{display:flex;gap:5px;justify-content:space-between;margin-top:7px}.cycle-controls button{padding:5px 6px;font-size:10px}
+        dialog{width:min(300px,calc(100% - 18px));margin:auto;padding:14px;border:1px solid #38516c;border-radius:12px;background:#17263a;color:var(--text);box-shadow:0 10px 40px #0008}
+        dialog::backdrop{background:#050b13aa}dialog h3{font-size:13px;margin:0 0 12px;text-align:center}
+        .pickers{display:flex;justify-content:center;gap:8px}.pickers label,dialog>label{display:flex;flex-direction:column;gap:5px;font-size:11px;color:var(--muted);margin:8px 0}
+        select,input:not([type=range]){min-width:0;width:100%;padding:7px;border:1px solid #344b65;border-radius:7px;background:#0e1a29;color:var(--text)}
+        dialog>label input,dialog>label select{margin-top:2px}
+        input[type=range]{width:100%;accent-color:var(--mint)}#volumeText{color:var(--mint)}
+        .dialog-actions{display:flex;justify-content:flex-end;gap:6px;margin-top:13px}
+        @media(max-width:330px){.mini-app{padding:8px}.time{font-size:29px}.cycle-controls{gap:3px}.cycle-controls button{padding:5px 4px}}
     </style>
 </head>
-<body><main class="app">
-    <header class="top"><div class="brand"><div class="logo">🌸</div><div><div class="eyebrow">MAPLESTORY · QUICK TOOL</div><div class="title">死花倒计时</div></div></div><div class="pill" id="state">● <b>待机中</b></div></header>
-    <section class="card"><div class="label">NEXT FLOWER TIMER</div><div class="ring-wrap"><div class="ring" id="ring"><div class="inner"><div class="time" id="time">01:57.3</div><div class="sub">COUNTDOWN</div></div></div></div><div class="status" id="status">准备就绪 · 点击开始计时</div><div class="actions"><button class="btn primary" id="toggle">▶ 开始计时</button><button class="btn" id="reset">↺ 重置</button></div>
-        <div class="settings"><div><div class="stitle">循环周期</div><div class="hint">默认 1 分 57.3 秒，可按实际节奏微调</div></div><div class="stepper"><button class="btn" id="minus">−</button><div class="cycle" id="cycle">01:57.3</div><button class="btn" id="plus">＋</button></div></div>
-        <div class="foot"><label><input type="checkbox" id="voice" checked> 到点语音提醒</label><span>设置自动保存在当前浏览器</span></div></section><div class="note">建议保持页面开启。浏览器后台节流可能影响语音提醒的准时程度。</div></main>
+<body>
+<main class="mini-app" id="mini-app">
+    <header class="mini-head">
+        <span class="flower">🌸</span>
+        <strong>死花倒计时</strong>
+        <span class="state" id="state">待机</span>
+    </header>
+    <section class="timer-row">
+        <button class="tiny" id="adjustMinus" title="当前剩余时间减 1 秒" disabled>−1</button>
+        <div class="timer-main">
+            <div class="time" id="time">01:57.3</div>
+            <div class="sub" id="status">点击开始 · 当前周期 01:57.3</div>
+        </div>
+        <button class="tiny" id="adjustPlus" title="当前剩余时间加 1 秒" disabled>+1</button>
+    </section>
+    <div class="progress"><div id="progressFill"></div></div>
+    <div class="control-row">
+        <button class="primary" id="toggle">▶ 开始</button>
+        <button id="reset">↺ 重置</button>
+        <label class="voice"><input type="checkbox" id="voice" checked>语音</label>
+        <button id="voiceSettings" title="语音提醒设置">⚙</button>
+        <button id="floatBtn" title="打开浏览器悬浮小窗">↗ 悬浮</button>
+    </div>
+    <details class="cycle-settings">
+        <summary>循环周期 <b id="cycle">01:57.3</b> <span>修改不影响当前倒计时</span></summary>
+        <div class="cycle-controls">
+            <button id="minus">−1秒</button><button id="minusTenth">−0.1</button>
+            <button id="cyclePicker">精确设置</button>
+            <button id="plusTenth">+0.1</button><button id="plus">+1秒</button>
+        </div>
+    </details>
+</main>
+<dialog id="cycleDialog">
+    <h3>设置循环周期</h3>
+    <div class="pickers"><label>分<select id="cycleMin"></select></label><label>秒<select id="cycleSec"></select></label><label>十分秒<select id="cycleTenth"></select></label></div>
+    <div class="dialog-actions"><button id="cycleCancel">取消</button><button class="primary" id="cycleApply">确定</button></div>
+</dialog>
+<dialog id="voiceDialog">
+    <h3>语音提醒设置</h3>
+    <label>10 秒提醒内容<input id="voiceLead" maxlength="40" value="死花倒计时"></label>
+    <label>音色<select id="voiceProfile"><option value="normal">默认</option><option value="shota">偏高音</option><option value="mature">偏低音</option><option value="gentle">温柔、偏慢</option></select></label>
+    <label>系统中文语音<select id="voiceName"><option value="">自动选择</option></select></label>
+    <label>音量 <span id="volumeText">100%</span><input id="volume" type="range" min="0" max="100" step="5" value="100"></label>
+    <div class="dialog-actions"><button id="voiceTest">试听</button><button id="voiceCancel">取消</button><button class="primary" id="voiceSave">保存</button></div>
+</dialog>
 <script>
-    (()=>{const $=id=>document.getElementById(id);let cycle=117300,remaining=cycle,deadline=0,running=false,voice=true,raf=0,alerted=false;const fmt=n=>{n=Math.max(0,n);return String(Math.floor(n/60000)).padStart(2,'0')+':'+String(Math.floor(n%60000/1000)).padStart(2,'0')+'.'+Math.floor(n%1000/100)};function save(){try{localStorage.setItem('maple_deadflower_standalone_v1',JSON.stringify({cycle,voice}))}catch(e){}}function draw(){let left=running?Math.max(0,deadline-Date.now()):remaining;$('time').textContent=fmt(left);$('cycle').textContent=fmt(cycle);$('ring').style.setProperty('--p',((1-left/cycle)*100)+'%');$('state').innerHTML=running?'● <b>计时中</b>':'● <b>待机中</b>';$('toggle').textContent=running?'■ 停止计时':'▶ 开始计时';if(running&&left<=0){running=false;remaining=cycle;$('status').textContent='🌸 死花时间到！准备下一轮';if(voice&&'speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('死花时间到');u.lang='zh-CN';speechSynthesis.speak(u)}draw();return}if(running)raf=requestAnimationFrame(draw)}function toggle(){if(running){running=false;cancelAnimationFrame(raf);remaining=cycle;$('status').textContent='已停止 · 可以重新开始'}else{running=true;deadline=Date.now()+remaining;$('status').textContent='计时进行中 · 到点将提醒'}draw()}function adjust(delta){cycle=Math.max(1000,Math.min(3600000,cycle+delta));if(running){let left=Math.max(0,deadline-Date.now());remaining=Math.max(0,left+delta);deadline=Date.now()+remaining}else remaining=cycle;save();draw()}$('toggle').onclick=toggle;$('reset').onclick=()=>{running=false;cancelAnimationFrame(raf);remaining=cycle;$('status').textContent='已重置 · 准备就绪';draw()};$('minus').onclick=()=>adjust(-1000);$('plus').onclick=()=>adjust(1000);$('voice').onchange=e=>{voice=e.target.checked;save()};try{let v=JSON.parse(localStorage.getItem('maple_deadflower_standalone_v1')||'null');if(v){cycle=Math.max(1000,Number(v.cycle)||cycle);voice=v.voice!==false}}catch(e){}$('voice').checked=voice;remaining=cycle;draw()})();
-</script></body></html>
+    (()=>{
+        const $=id=>document.getElementById(id);
+        const KEY='maple_deadflower_standalone_v3',VOICE_KEY='maple_deadflower_voice_v1';
+        let cycle=117.3,deadline=0,running=false,voice=true,tickHandle=null;
+        let prefs={leadText:'死花倒计时',profile:'normal',voiceURI:'',volume:1};
+        let spoken={},roundDeadline=0;
+        const fmt=(sec,decimal=false)=>{
+            sec=Math.max(0,sec);
+            const m=Math.floor(sec/60),s=sec-m*60;
+            const st=decimal&&Math.abs(s-Math.round(s))>.001?s.toFixed(1):String(Math.floor(s)).padStart(2,'0');
+            return String(m).padStart(2,'0')+':'+(decimal?String(st).padStart(2,'0'):st);
+        };
+        const left=()=>running?Math.max(0,(deadline-Date.now())/1000):cycle;
+        function save(){try{localStorage.setItem(KEY,JSON.stringify({cycle,voice}));localStorage.setItem(VOICE_KEY,JSON.stringify(prefs));}catch(e){}}
+        function speak(text,force=false){
+            if((!voice&&!force)||!('speechSynthesis'in window)||typeof SpeechSynthesisUtterance==='undefined')return;
+            const all=window.speechSynthesis.getVoices();
+            const zh=all.filter(v=>/^zh([_-]|$)/i.test(v.lang||'')||/Chinese|中文|Mandarin|普通话/i.test(v.name||''));
+            const v=zh.find(v=>prefs.voiceURI&&v.voiceURI===prefs.voiceURI)||zh.find(v=>/^zh-CN$/i.test(v.lang||''))||zh[0];
+            const u=new SpeechSynthesisUtterance(text),style={normal:[1,1.12],shota:[1.42,1.08],mature:[.82,1],gentle:[1.08,.88]}[prefs.profile]||[1,1.12];
+            u.lang=v?.lang||'zh-CN';if(v)u.voice=v;u.pitch=style[0];u.rate=style[1];u.volume=prefs.volume;
+            window.speechSynthesis.resume();window.speechSynthesis.speak(u);
+        }
+        function announce(rem){
+            if(roundDeadline!==deadline){roundDeadline=deadline;spoken={};}
+            if(!voice)return;
+            if(rem<=10&&rem>9&&!spoken.lead){spoken.lead=true;speak((prefs.leadText.trim()||'死花倒计时')+'，10秒');}
+            [5,4,3,2,1].forEach(n=>{if(rem<=n&&rem>n-1&&!spoken[n]){spoken[n]=true;speak(String(n));}});
+            if(rem<=0&&!spoken.due){spoken.due=true;speak('死花时间到');}
+        }
+        function draw(){
+            let rem=left();
+            $('time').textContent=fmt(rem,rem>Math.floor(cycle)&&cycle%1>0);
+            $('cycle').textContent=fmt(cycle,cycle%1>0);
+            $('progressFill').style.width=Math.max(0,Math.min(100,(cycle-rem)/cycle*100))+'%';
+            $('state').textContent=running?(rem<=5?'即将刷新':'计时中'):'待机';
+            $('state').className='state'+(running&&rem<=5?' due':'');
+            $('toggle').textContent=running?'■ 停止':'▶ 开始';
+            $('adjustMinus').disabled=$('adjustPlus').disabled=!running;
+            $('status').textContent=running?'下次刷新 '+new Date(deadline).toLocaleTimeString():'点击开始 · 当前周期 '+fmt(cycle,cycle%1>0);
+            if(running){
+                announce(rem);
+                if(rem<=0){
+                    // 以真实截止时刻为基准进入下一轮，避免浏览器短暂卡顿造成周期漂移。
+                    deadline+=cycle*1000;
+                    while(deadline<=Date.now())deadline+=cycle*1000;
+                    roundDeadline=deadline;spoken={};
+                }
+            }
+        }
+        function start(){running=true;deadline=Date.now()+cycle*1000;roundDeadline=deadline;spoken={};if(tickHandle)clearInterval(tickHandle);tickHandle=setInterval(draw,100);draw();}
+        function stop(){running=false;if(tickHandle)clearInterval(tickHandle);tickHandle=null;if('speechSynthesis'in window)window.speechSynthesis.cancel();draw();}
+        // 只更新“循环周期”设置。绝不修改当前 deadline；新周期从下一次刷新后才生效。
+        function setCycle(value){cycle=Math.max(1,Math.min(3600,Math.round(value*10)/10));save();draw();syncPicker();}
+        function adjustCurrent(delta){if(running){deadline+=delta*1000;deadline=Math.max(Date.now()+100,deadline);draw();}}
+        function syncPicker(){const n=Math.round(cycle*10);$('cycleMin').value=Math.floor(n/600);$('cycleSec').value=Math.floor(n%600/10);$('cycleTenth').value=n%10;}
+        for(let i=0;i<=60;i++)$('cycleMin').add(new Option(String(i).padStart(2,'0'),i));
+        for(let i=0;i<60;i++)$('cycleSec').add(new Option(String(i).padStart(2,'0'),i));
+        for(let i=0;i<10;i++)$('cycleTenth').add(new Option(i,i));
+        $('toggle').onclick=()=>running?stop():start();
+        $('reset').onclick=()=>{stop();deadline=0;draw();};
+        $('adjustMinus').onclick=()=>adjustCurrent(-1);$('adjustPlus').onclick=()=>adjustCurrent(1);
+        $('minus').onclick=()=>setCycle(cycle-1);$('plus').onclick=()=>setCycle(cycle+1);
+        $('minusTenth').onclick=()=>setCycle(cycle-.1);$('plusTenth').onclick=()=>setCycle(cycle+.1);
+        $('voice').onchange=e=>{voice=e.target.checked;save();};
+        $('cyclePicker').onclick=()=>{syncPicker();$('cycleDialog').showModal();};
+        $('cycleCancel').onclick=()=>$('cycleDialog').close();
+        $('cycleApply').onclick=()=>{setCycle(Number($('cycleMin').value)*60+Number($('cycleSec').value)+Number($('cycleTenth').value)/10);$('cycleDialog').close();};
+        function refreshVoices(){const sel=$('voiceName'),old=prefs.voiceURI;sel.innerHTML='<option value="">自动选择</option>';if('speechSynthesis'in window)window.speechSynthesis.getVoices().filter(v=>/^zh([_-]|$)/i.test(v.lang||'')||/Chinese|中文|Mandarin|普通话/i.test(v.name||'')).forEach(v=>sel.add(new Option(v.name+' · '+v.lang,v.voiceURI)));sel.value=old;}
+        $('voiceSettings').onclick=()=>{$('voiceLead').value=prefs.leadText;$('voiceProfile').value=prefs.profile;$('volume').value=Math.round(prefs.volume*100);$('volumeText').textContent=$('volume').value+'%';refreshVoices();$('voiceDialog').showModal();};
+        $('volume').oninput=e=>$('volumeText').textContent=e.target.value+'%';
+        $('voiceTest').onclick=()=>{prefs={leadText:$('voiceLead').value.trim()||'死花倒计时',profile:$('voiceProfile').value,voiceURI:$('voiceName').value,volume:Number($('volume').value)/100};speak(prefs.leadText+'，语音试听',true);};
+        $('voiceCancel').onclick=()=>$('voiceDialog').close();
+        $('voiceSave').onclick=()=>{prefs={leadText:$('voiceLead').value.trim()||'死花倒计时',profile:$('voiceProfile').value,voiceURI:$('voiceName').value,volume:Number($('volume').value)/100};save();$('voiceDialog').close();};
+        try{let v=JSON.parse(localStorage.getItem(KEY)||'null');if(v){cycle=Math.max(1,Math.min(3600,Number(v.cycle)||117.3));voice=v.voice!==false;}let q=JSON.parse(localStorage.getItem(VOICE_KEY)||'null');if(q)prefs={leadText:q.leadText||'死花倒计时',profile:['normal','shota','mature','gentle'].includes(q.profile)?q.profile:'normal',voiceURI:q.voiceURI||'',volume:Math.max(0,Math.min(1,Number(q.volume)||1))};}catch(e){}
+        $('voice').checked=voice;syncPicker();refreshVoices();if('speechSynthesis'in window)window.speechSynthesis.onvoiceschanged=refreshVoices;draw();
+
+        // Chrome/Edge Document Picture-in-Picture：将同一计时器节点移入独立悬浮窗，
+        // 原有事件和计时状态不变。是否置顶由浏览器的 PiP 窗口机制管理。
+        const app=document.querySelector('.mini-app'), pipButton=$('floatBtn');
+        let pipWindow=null;
+        if(!('documentPictureInPicture' in window)){
+            pipButton.textContent='悬浮不支持';
+            pipButton.disabled=true;
+            pipButton.title='请使用最新版 Chrome 或 Edge 的桌面版';
+        }else{
+            pipButton.onclick=async()=>{
+                if(pipWindow&&!pipWindow.closed){pipWindow.close();return;}
+                try{
+                    pipWindow=await window.documentPictureInPicture.requestWindow({width:360,height:190});
+                    const pipDoc=pipWindow.document;
+                    pipDoc.title='冒险岛 · 死花倒计时';
+                    const style=pipDoc.createElement('style');
+                    style.textContent=[...document.querySelectorAll('style')].map(s=>s.textContent).join('\\n')
+                        +'\\nhtml,body{width:100%;height:auto;overflow:auto;background:#101b2b!important;margin:0;padding:4px!important}'
+                        +'body .mini-app{max-width:none;width:100%;margin:0;box-shadow:none}'
+                        +'body .cycle-settings summary span{display:none}';
+                    pipDoc.head.appendChild(style);
+                    pipDoc.body.appendChild(app);
+                    pipDoc.body.classList.add('pip-mode');
+                    pipButton.textContent='↙ 返回';
+                    pipButton.title='关闭悬浮窗并返回原页面';
+                    pipWindow.addEventListener('pagehide',()=>{
+                        document.body.appendChild(app);
+                        pipButton.textContent='↗ 悬浮';
+                        pipButton.title='打开浏览器悬浮小窗';
+                        pipWindow=null;
+                        draw();
+                    });
+                    draw();
+                }catch(e){
+                    $('status').textContent='悬浮窗无法打开，请确认浏览器支持并允许窗口操作';
+                }
+            };
+        }
+
+    })();
+</script>
+</body></html>
