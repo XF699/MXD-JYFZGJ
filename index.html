@@ -148,6 +148,49 @@
     .btf-stepper button{height:32px;border:1px solid #bfd5e8;border-radius:8px;background:#f2f8fd;color:#315e8e;font-size:19px;font-weight:900;line-height:1}
     .btf-stepper input{width:100%;min-width:0;min-height:32px;border:1px solid #c7dced;border-radius:8px;text-align:center;color:#284f76;font:inherit}
 
+
+    .feature-collapsed>.section-body,.feature-collapsed>.tip-text,.feature-collapsed>.calc-info,.feature-collapsed>.button-row,.feature-collapsed>.runtime-log-controls,.feature-collapsed>#efficiencyScenarioPanel{display:none!important}
+    .profile-panel.feature-collapsed .profile-grid{display:none!important}
+    .charlie-cost-audit{margin:12px 0 4px;padding:13px;border:1px solid #cfe0ee;border-radius:13px;background:linear-gradient(145deg,#f7fbff,#edf6fd);box-shadow:0 5px 16px rgba(42,91,130,.055)}
+    .charlie-audit-title{font-size:12px;font-weight:950;color:#315d88;margin-bottom:5px}
+    .charlie-audit-hint{margin:0 0 10px;color:#7890a5;font-size:10px;line-height:1.6}
+    .charlie-audit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .charlie-audit-grid label{display:flex;flex-direction:column;gap:5px;font-size:11px;font-weight:850;color:#68819b}
+    .charlie-audit-grid input{width:100%;min-width:0;min-height:37px;padding:7px 9px;border:1px solid #c9d9e9;border-radius:9px;background:#fff;color:#315d88;font:inherit;font-size:12px}
+    .charlie-audit-grid input:disabled{background:#eef3f7;color:#8093a5}
+    .charlie-audit-stat{display:flex;flex-direction:column;justify-content:center;gap:5px;min-width:0;padding:8px 10px;border:1px solid #d9e6f1;border-radius:9px;background:rgba(255,255,255,.85);font-size:10px;color:#68819b}
+    .charlie-audit-stat strong{font-size:15px;color:#245c9e;overflow-wrap:anywhere}
+    .charlie-audit-grid button{min-height:37px;border:1px solid #8bb9dc;border-radius:9px;background:linear-gradient(135deg,#e9f5ff,#dceeff);color:#245b8d;font-size:11px;font-weight:900}
+    .charlie-audit-grid button:disabled{opacity:.45;cursor:not-allowed}
+    .charlie-audit-results{margin-top:10px;padding:11px 12px;border:1px dashed #cbddea;border-radius:10px;background:#fff;font-size:11px;line-height:1.75;color:#55728f}
+    .charlie-audit-results .audit-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+    .charlie-audit-results .audit-metric{padding:8px;border-radius:8px;background:#f4f8fc}
+    .charlie-audit-results .audit-metric span{display:block;color:#7890a5;font-size:10px}
+    .charlie-audit-results .audit-metric strong{display:block;margin-top:2px;color:#245c91;font-size:15px;overflow-wrap:anywhere}
+    .charlie-audit-results .audit-verdict{margin-top:9px;padding:9px 10px;border-radius:8px;background:#edf7ff;color:#245b8d;font-weight:900}
+    .charlie-start-gold input{width:116px!important}
+    @media(max-width:600px){#charlieTrackerFull .charlie-inputs{justify-content:flex-start}.charlie-start-gold input{width:130px!important}}
+    @media(max-width:520px){.charlie-audit-grid{grid-template-columns:1fr}.charlie-audit-results .audit-summary{grid-template-columns:1fr 1fr}}
+    \n
+      /* Charlie compact inline input + four aligned result metrics */
+    #charlieTrackerFull .charlie-inputs { display:flex; align-items:flex-end; gap:10px 14px; flex-wrap:wrap; }
+    #charlieTrackerFull .charlie-field { display:flex; flex-direction:column; gap:5px; font-size:12px; color:#64748b; }
+    #charlieTrackerFull .charlie-field input { width:100px; min-height:34px; border-radius:7px; }
+    #charlieTrackerFull .charlie-cost input { width:108px; }
+    #charlieTrackerFull .charlie-start-gold input,
+    #charlieTrackerFull .charlie-remaining-gold input { width:118px; }
+    #charlieTrackerFull .charlie-field small { font-size:10px; }
+    #charlieTrackerFull #charlieAuditStartBtn { min-height:34px; padding:0 16px; border:0; border-radius:7px; background:#2878bd; color:white; font-size:12px; font-weight:800; }
+    #charlieTrackerFull .charlie-results.charlie-cost-results { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px 18px; margin-top:12px; padding-top:10px; border-top:1px solid rgba(188,210,229,.55); }
+    #charlieTrackerFull .charlie-cost-results .charlie-result { display:flex; flex-direction:column; align-items:flex-start; gap:4px; min-width:0; }
+    #charlieTrackerFull .charlie-cost-results .charlie-result span { color:#71869a; font-size:11px; }
+    #charlieTrackerFull .charlie-cost-results .charlie-result strong { font-size:17px; line-height:1.3; overflow-wrap:anywhere; }
+    #charlieTrackerFull .charlie-audit-results:empty { display:none; }
+    @media(max-width:650px) {
+      #charlieTrackerFull .charlie-results.charlie-cost-results { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      #charlieTrackerFull .charlie-inputs { gap:9px 10px; }
+    }
+
   </style>
 
   <style>
@@ -639,7 +682,7 @@
     </div>
   </header>
   <section class="panel profile-panel">
-    <div class="profile-top"><div class="section-title"><span class="emoji">🧙</span>角色属性</div><div style="display:flex;align-items:center;gap:10px"><div style="font-size:11px;color:#7b91a7">职业首次识别一次；等级和经验可手动填写、OCR 识别或人工校准</div><button type="button" id="profileManualInputBtn" class="section-visibility-btn">✎ 手动填写</button></div></div>
+    <div class="profile-top"><div class="section-title"><span class="emoji">🧙</span>角色属性</div><div style="display:flex;align-items:center;gap:10px"><div style="font-size:11px;color:#7b91a7">职业首次识别一次；等级和经验可手动填写、OCR 识别或人工校准</div><button type="button" id="profileSectionToggle" class="section-visibility-btn" aria-expanded="true">隐藏</button><button type="button" id="profileManualInputBtn" class="section-visibility-btn">✎ 手动填写</button></div></div>
     <div class="profile-grid">
       <div class="profile-item"><div class="profile-label">职业 · OCR识别 / 手动选择</div><select class="profile-job" id="jobDisplay" aria-label="选择当前职业"><option value="">等待识别 / 请选择职业</option></select></div>
       <div class="profile-item"><div class="profile-label">等级 LV</div><div class="profile-value" id="profileLv">--</div><input type="text" id="lvInput" disabled placeholder="--"></div>
@@ -668,7 +711,6 @@
         <div class="section-body" id="charlieBody">
           <div class="charlie-content">
             <div class="charlie-config">
-              <div class="charlie-config-title">兑换参数</div>
               <div class="charlie-inputs">
                 <label class="charlie-field">
                   <span>目标等级</span>
@@ -678,21 +720,39 @@
                 <label class="charlie-field charlie-cost">
                   <span>每组价格</span>
                   <input id="charlieGroupCost" aria-label="每组兑换价格" min="0" step="1" type="number" value="17000">
-                  <small>游戏币 / 100 个</small>
+                  <small>金币/100个</small>
                 </label>
+                <label class="charlie-field charlie-start-gold">
+                  <span>准备金币</span>
+                  <input id="charlieStartingGold" aria-label="开始前准备的金币" min="0" step="1" type="number" placeholder="输入金额">
+                </label>
+                <label class="charlie-field charlie-remaining-gold" id="charlieRemainingGoldWrap" style="display:none">
+                  <span>剩余金币</span>
+                  <input id="charlieRemainingGold" aria-label="结束后剩余金币" type="number" min="0" step="1" placeholder="输入余额" disabled>
+                </label>
+                <button type="button" id="charlieAuditStartBtn">开始记录</button>
+                <span id="charliePlannedCost" hidden>--</span>
               </div>
             </div>
-            <div class="charlie-results" aria-live="polite">
+            <div class="charlie-results charlie-cost-results" aria-live="polite">
               <div class="charlie-result">
-                <span>需要准备的物品</span>
+                <span>还需交付物品</span>
                 <strong id="charlieItems">--</strong>
               </div>
               <div class="charlie-result">
-                <span>预计总花费</span>
+                <span>预计材料总花费</span>
                 <strong id="charlieTotalMesos">--</strong>
               </div>
+              <div class="charlie-result">
+                <span>实际消耗</span>
+                <strong id="charlieActualSpent">--</strong>
+              </div>
+              <div class="charlie-result">
+                <span>成本差异</span>
+                <strong id="charlieCostDifference">--</strong>
+              </div>
             </div>
-            <p class="charlie-note" id="charlieNote">数据自动读取顶部角色属性；每组 100 个兑换 500 EXP，不足一组按整组准备。</p>
+            <div class="charlie-audit-results" id="charlieAuditResults" aria-live="polite"></div>
           </div>
         </div>
       </div>
@@ -819,7 +879,7 @@
 
   </div>
   <section class="panel exp-panel">
-    <div class="header"><div class="title">📊 经验效率分析</div><div class="status-dot" id="expStatusDot"></div></div>
+    <div class="header"><div class="title">📊 经验效率分析</div><div style="display:flex;align-items:center;gap:9px"><div class="status-dot" id="expStatusDot"></div><button type="button" id="expSectionToggle" class="section-visibility-btn" aria-expanded="true">隐藏</button></div></div>
     <div class="tip-text">捕获游戏窗口后自动识别。开始测速后显示效率分析，结束后保留本次成绩。</div>
     <div class="calc-info" id="calcText" aria-live="polite"></div>
     <div class="button-row"><button class="captureBtn" id="captureToggle">▣ 捕获窗口 · 开始识别</button><button id="speedToggle" class="speed-toggle idle">▶ 开始测速</button><button type="button" id="expWindowBtn">↗ 窗口化测速</button><button type="button" id="manualAdjustBtn">✎ 人工校准</button><button type="button" id="ocrLogExportBtn">⇩ 导出识别日志</button><button type="button" id="historyOpenBtn" class="history-open-btn">📈 测速历史 <span id="historyCount">0</span></button></div>
@@ -2148,12 +2208,30 @@
     return sum;
   }
 
+  function formatGold(value) {
+    var n = Math.round(Number(value) || 0);
+    if (!Number.isFinite(n)) return '--';
+    var sign = n < 0 ? '-' : ''; n = Math.abs(n);
+    if (n < 10000) return sign + String(n);
+    var yi = Math.floor(n / 100000000);
+    var wan = Math.floor((n % 100000000) / 10000);
+    var rest = n % 10000;
+    if (yi) {
+      var out = yi + '亿';
+      if (wan || rest) out += String(wan).padStart(4, '0') + '万';
+      if (rest) out += String(rest).padStart(4, '0');
+      return sign + out;
+    }
+    return sign + wan + '万' + (rest ? String(rest).padStart(4, '0') : '');
+  }
+
   // 查理中士兑换
-  var charlieLastLv = null, charlieLastExp = null;
+  var charlieLastLv = null, charlieLastExp = null, charliePlannedCost = null, charliePlanGroups = null, charlieCurrentEstimatedCost = null;
 
   function updateCharliePlan(lv, expVal) {
     charlieLastLv = lv;
     charlieLastExp = expVal;
+    charlieCurrentEstimatedCost = null;
     var currentStatus = document.getElementById('charlieCurrentStatus');
     if (currentStatus) {
       currentStatus.textContent = lv == null || expVal == null
@@ -2192,8 +2270,10 @@
       return;
     }
     var groups = Math.ceil(expNeed / 500), items = groups * 100, total = groups * groupCost;
+    charlieCurrentEstimatedCost = Math.round(total);
     itemEl.textContent = items.toLocaleString() + ' 个';
-    totalEl.textContent = Math.round(total).toLocaleString() + ' 游戏币';
+    totalEl.textContent = formatGold(total) + ' 金币';
+    charliePlanGroups = groups;
     note.textContent = '从 Lv.' + cur + ' 到 Lv.' + target + '；每组 100 个兑换 500 EXP，不足一组按整组准备。';
   }
 
@@ -2531,6 +2611,102 @@
   document.getElementById('manualAdjustCancelBtn').addEventListener('click', function () {
     document.getElementById('manualAdjustDialog').close();
   });
+  function bindFeatureToggle(panel, button, key) {
+    if (!panel || !button) return;
+    var hidden = false;
+    try { hidden = localStorage.getItem(key) === '1'; } catch (e) {}
+    function apply(value) {
+      hidden = !!value; panel.classList.toggle('feature-collapsed', hidden);
+      button.textContent = hidden ? '显示' : '隐藏';
+      button.setAttribute('aria-expanded', hidden ? 'false' : 'true');
+      button.title = (hidden ? '显示' : '隐藏') + '此功能区';
+      try { localStorage.setItem(key, hidden ? '1' : '0'); } catch (e) {}
+    }
+    button.addEventListener('click', function(){ apply(!hidden); }); apply(hidden);
+  }
+  bindFeatureToggle(document.querySelector('.profile-panel'), document.getElementById('profileSectionToggle'), 'maple_profile_hidden_v1');
+  bindFeatureToggle(document.querySelector('.exp-panel'), document.getElementById('expSectionToggle'), 'maple_exp_hidden_v1');
+  bindFeatureToggle(document.querySelector('.exp-table-panel'), document.getElementById('expTableSectionToggle'), 'maple_exp_table_hidden_v1');
+
+  var charlieAuditStartedGold = null, charlieAuditPlannedCost = null, charlieAuditSettled = false;
+  var charlieStartingGold = document.getElementById('charlieStartingGold');
+  var charlieRemainingGold = document.getElementById('charlieRemainingGold');
+  var charlieAuditResults = document.getElementById('charlieAuditResults');
+  var charlieAuditStartBtn = document.getElementById('charlieAuditStartBtn');
+  var charlieAuditSettleBtn = document.getElementById('charlieAuditSettleBtn');
+  var charlieTargetInput = document.getElementById('charlieTargetLv');
+  var charlieGroupCostInput = document.getElementById('charlieGroupCost');
+
+  function resetCharlieAudit() {
+    charlieAuditStartedGold = null;
+    charlieAuditPlannedCost = null;
+    charlieAuditSettled = false;
+    charlieStartingGold.disabled = false;
+    charlieTargetInput.disabled = false;
+    charlieGroupCostInput.disabled = false;
+    charlieRemainingGold.value = '';
+    charlieRemainingGold.disabled = true;
+    document.getElementById('charlieRemainingGoldWrap').style.display = 'none';
+    charlieAuditStartBtn.textContent = '开始记录';
+    document.getElementById('charliePlannedCost').textContent = '--';
+    charlieAuditResults.textContent = '';
+    document.getElementById('charlieActualSpent').textContent = '--';
+    document.getElementById('charlieCostDifference').textContent = '--';
+    document.getElementById('charlieCostDifference').style.color = '';
+  }
+
+  function settleCharlieAudit() {
+    if (charlieAuditStartedGold == null || charlieAuditPlannedCost == null) return;
+    if (charlieRemainingGold.value === '' || !Number.isFinite(Number(charlieRemainingGold.value)) || Number(charlieRemainingGold.value) < 0) {
+      charlieRemainingGold.focus();
+      return;
+    }
+    var remaining = Number(charlieRemainingGold.value);
+    var spent = charlieAuditStartedGold - remaining;
+    var diff = spent - charlieAuditPlannedCost;
+    document.getElementById('charlieActualSpent').textContent = formatGold(spent);
+    document.getElementById('charlieCostDifference').textContent =
+            (diff > 0 ? '+' : diff < 0 ? '−' : '') + formatGold(Math.abs(diff));
+    document.getElementById('charlieCostDifference').style.color =
+            diff > 0 ? '#c45b45' : diff < 0 ? '#21845b' : '';
+    charlieAuditResults.textContent = '';
+    charlieAuditSettled = true;
+    charlieAuditStartBtn.textContent = '重新记录';
+    charlieRemainingGold.disabled = true;
+  }
+
+  charlieAuditStartBtn.addEventListener('click', function() {
+    if (charlieAuditSettled) {
+      resetCharlieAudit();
+      return;
+    }
+    if (charlieAuditStartedGold != null) {
+      settleCharlieAudit();
+      return;
+    }
+    var starting = Number(charlieStartingGold.value);
+    if (charlieStartingGold.value === '' || !Number.isFinite(starting) || starting < 0) {
+      charlieStartingGold.focus(); return;
+    }
+    if (charlieCurrentEstimatedCost == null || !Number.isFinite(charlieCurrentEstimatedCost)) {
+      charlieStartingGold.focus(); return;
+    }
+    charlieAuditStartedGold = starting;
+    charlieAuditPlannedCost = Math.round(charlieCurrentEstimatedCost);
+    charlieAuditSettled = false;
+    charlieStartingGold.disabled = true;
+    charlieTargetInput.disabled = true;
+    charlieGroupCostInput.disabled = true;
+    charlieRemainingGold.disabled = false;
+    charlieRemainingGold.value = '';
+    document.getElementById('charlieRemainingGoldWrap').style.display = '';
+    document.getElementById('charliePlannedCost').textContent = formatGold(charlieAuditPlannedCost);
+    charlieAuditStartBtn.textContent = '完成结算';
+    document.getElementById('charlieActualSpent').textContent = '--';
+    document.getElementById('charlieCostDifference').textContent = '--';
+    document.getElementById('charlieCostDifference').style.color = '';
+  });
+
   // 查理中士使用与死花倒计时相同的标题栏“显示 / 隐藏”交互。
   var charlieSectionHidden = false;
   var charlieSectionToggle = document.getElementById('charlieSectionToggle');
