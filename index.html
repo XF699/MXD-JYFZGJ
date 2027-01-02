@@ -2261,12 +2261,21 @@
         expNeed = 0;
       }
     }
-    var itemEl = document.getElementById('charlieItems'), totalEl = document.getElementById('charlieTotalMesos'),
-            note = document.getElementById('charlieNote');
+    var itemEl = document.getElementById('charlieItems');
+    var totalEl = document.getElementById('charlieTotalMesos');
+
+    // 检查必要的显示元素是否存在
+    if (!itemEl || !totalEl ) {
+      console.error('查理中士模块缺少必要的 HTML 元素：', {
+        charlieItems: !!itemEl,
+        charlieTotalMesos: !!totalEl,
+      });
+      return;
+    }
+
     if (expNeed == null) {
       itemEl.textContent = '--';
       totalEl.textContent = '--';
-      note.textContent = '等待识别当前等级和经验；目标等级需在有效等级范围内。';
       return;
     }
     var groups = Math.ceil(expNeed / 500), items = groups * 100, total = groups * groupCost;
@@ -2274,7 +2283,6 @@
     itemEl.textContent = items.toLocaleString() + ' 个';
     totalEl.textContent = formatGold(total) + ' 金币';
     charliePlanGroups = groups;
-    note.textContent = '从 Lv.' + cur + ' 到 Lv.' + target + '；每组 100 个兑换 500 EXP，不足一组按整组准备。';
   }
 
   ['charlieTargetLv', 'charlieGroupCost'].forEach(function (id) {
@@ -2648,7 +2656,9 @@
     charlieRemainingGold.disabled = true;
     document.getElementById('charlieRemainingGoldWrap').style.display = 'none';
     charlieAuditStartBtn.textContent = '开始记录';
-    document.getElementById('charliePlannedCost').textContent = '--';
+    if (charlieAuditResults) {
+      charlieAuditResults.textContent = '';
+    }
     charlieAuditResults.textContent = '';
     document.getElementById('charlieActualSpent').textContent = '--';
     document.getElementById('charlieCostDifference').textContent = '--';
@@ -2700,7 +2710,6 @@
     charlieRemainingGold.disabled = false;
     charlieRemainingGold.value = '';
     document.getElementById('charlieRemainingGoldWrap').style.display = '';
-    document.getElementById('charliePlannedCost').textContent = formatGold(charlieAuditPlannedCost);
     charlieAuditStartBtn.textContent = '完成结算';
     document.getElementById('charlieActualSpent').textContent = '--';
     document.getElementById('charlieCostDifference').textContent = '--';
